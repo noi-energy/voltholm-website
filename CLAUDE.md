@@ -12,6 +12,8 @@ Static site for Voltholm, a NOI Energy Inc. company (grid services for utilities
 
 ## Working on it
 - Preview locally: `python3 -m http.server 8080 -d site` (or the `voltholm-site` launch config).
-- Deploy: `./deploy.sh` is a dry run; `./deploy.sh --go` publishes. Deploying is outward-facing: only run `--go` when asked.
+- Deploy: every push to `main` that touches `site/`, `deploy.sh` or the workflow auto-deploys via GitHub Actions (`.github/workflows/deploy.yml`). So pushing to main is publishing: only push to main when asked.
+- Manual: `./deploy.sh` is a dry run; `./deploy.sh --go` publishes from this Mac.
+- CI auth: keyless Workload Identity Federation. Pool `github`, provider `noi-energy` (only the noi-energy org), service account `voltholm-deployer@joinnoi.iam.gserviceaccount.com` with objectAdmin on this bucket only, usable only from `refs/heads/main` of noi-energy/voltholm-website.
 - HTML is cached 5 minutes, other assets 1 day. Renamed assets beat cache (see hashed font names).
 - Brand: follow the `noi-design` skill for look and tone. No em-dashes.

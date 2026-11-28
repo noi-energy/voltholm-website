@@ -1,0 +1,40 @@
+name: Deploy voltholm.com
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "deploy.sh", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-voltholm
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Keyless auth. Only pushes to main of noi-energy/voltholm-website may use this account,
+      # and it can only write to gs://noi-voltholm-site.
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/486606557680/locations/global/workloadIdentityPools/github/providers/noi-energy
+          service_account: voltholm-deployer@joinnoi.iam.gserviceaccount.com
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Publish site
+        run: ./deploy.sh --go
+
+      - name: Smoke test
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://voltholm.com/)
+          echo "voltholm.com returned $code"
+          test "$code" = 200
