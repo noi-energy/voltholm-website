@@ -1,0 +1,17 @@
+# Voltholm website (voltholm.com)
+
+Static site for Voltholm, a NOI Energy Inc. company (grid services for utilities).
+
+## Where it lives
+- Source: `site/` in this folder. This is the only copy; the bucket was the source of truth until November 28, 2026.
+- Hosting: GCS bucket `gs://noi-voltholm-site`, GCP project `joinnoi`.
+- Served by the shared NOI load balancer: url-map `noi-website-https`, backend bucket `voltholm-backend`, IP `8.232.59.134` (also serves noi.ventures, heynoi.com, noisolar.com, fambes.com, greatweek.com). Do not change the shared url-map or cert map without asking.
+- TLS: Certificate Manager cert `voltholm-cert` in map `noi-website-certmap`.
+- `www.voltholm.com` redirects to the apex.
+- DNS: Hostinger (dns-parking.com nameservers).
+
+## Working on it
+- Preview locally: `python3 -m http.server 8080 -d site` (or the `voltholm-site` launch config).
+- Deploy: `./deploy.sh` is a dry run; `./deploy.sh --go` publishes. Deploying is outward-facing: only run `--go` when asked.
+- HTML is cached 5 minutes, other assets 1 day. Renamed assets beat cache (see hashed font names).
+- Brand: follow the `noi-design` skill for look and tone. No em-dashes.
