@@ -18,16 +18,16 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Keyless auth. Only pushes to main of noi-energy/voltholm-website may use this account,
       # and it can only write to gs://noi-voltholm-site.
-      - uses: google-github-actions/auth@v2
+      - uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/486606557680/locations/global/workloadIdentityPools/github/providers/noi-energy
           service_account: voltholm-deployer@joinnoi.iam.gserviceaccount.com
 
-      - uses: google-github-actions/setup-gcloud@v2
+      - uses: google-github-actions/setup-gcloud@v3
 
       - name: Publish site
         run: ./deploy.sh --go
