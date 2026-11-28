@@ -3,7 +3,7 @@
 Static site for Voltholm, a NOI Energy Inc. company (grid services for utilities).
 
 ## Where it lives
-- Source: `site/` in this folder. This is the only copy; the bucket was the source of truth until November 28, 2026.
+- Source: `site/` in this folder, pushed to private repo github.com/dbessmert-netizen/voltholm-website (branch main). The bucket was the source of truth until November 28, 2026.
 - Hosting: GCS bucket `gs://noi-voltholm-site`, GCP project `joinnoi`.
 - Served by the shared NOI load balancer: url-map `noi-website-https`, backend bucket `voltholm-backend`, IP `8.232.59.134` (also serves noi.ventures, heynoi.com, noisolar.com, fambes.com, greatweek.com). Do not change the shared url-map or cert map without asking.
 - TLS: Certificate Manager cert `voltholm-cert` in map `noi-website-certmap`.
