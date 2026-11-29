@@ -1,19 +1,59 @@
 {
   "title": "NOI explainer",
   "brand": "noi",
-  "draft": "November 29, 2026. Wording taken from noisun.com (home, how it works, about); not yet approved.",
+  "approved": "November 29, 2026",
   "voice": "en-US-Chirp3-HD-Charon",
   "speakingRate": 1.0,
-  "pronounce": { "BESS": "Bess", "HOA": "H.O.A.", "EV": "E.V." },
+  "pronounce": {
+    "BESS": "Bess",
+    "HOA": "H.O.A.",
+    "EV": "E.V."
+  },
   "scenes": [
-    { "id": "gap", "title": "The gap", "text": "Demand for power is growing. The grid is not keeping up." },
-    { "id": "two-sides", "title": "One partner", "text": "NOI helps multifamily, HOA, commercial and not-for-profit properties lower their energy costs. One partner for the whole building, not six contractors." },
-    { "id": "faults", "title": "Find the waste", "text": "It starts with a free energy audit that finds the waste: old units, old fixtures, heat leaking out of the building, and short spikes that drive up the bill." },
-    { "id": "drones", "title": "Aerial thermal", "text": "Drones survey the building from the air and show where the heat leaks out." },
-    { "id": "bess", "title": "Battery storage (BESS)", "text": "Then cut the peaks with a battery energy storage system, or BESS. On many commercial bills, part of the cost is set by the single busiest moment of the month: the peak. A battery charges when power is cheap and delivers it at the peak, so it lowers the peak power the building draws from the grid." },
-    { "id": "microgrid", "title": "Generate and store", "text": "Then generate and store: solar, batteries and EV charging, sized to the building's new, lower load." },
-    { "id": "recap", "title": "Recap", "text": "Cut the waste. Generate. Store. Lower energy costs, and one partner for the whole building." },
-    { "id": "group", "title": "The name", "text": "Our name is the metric we build around: net operating income. NOI manages energy as an operating asset, not a disconnected project." },
-    { "id": "close", "title": "Close", "text": "Start with one utility bill. Get your free energy audit at noisun.com." }
+    {
+      "id": "gap",
+      "title": "The gap",
+      "text": "Demand for power is growing. The grid is not keeping up."
+    },
+    {
+      "id": "two-sides",
+      "title": "One partner",
+      "text": "NOI helps multifamily, HOA, commercial and not-for-profit properties lower their energy costs. One partner for the whole building, not six contractors."
+    },
+    {
+      "id": "faults",
+      "title": "Find the waste",
+      "text": "It starts with a free energy audit that finds the waste: old units, old fixtures, heat leaking out of the building, and short spikes that drive up the bill."
+    },
+    {
+      "id": "drones",
+      "title": "Aerial thermal",
+      "text": "Drones survey the building from the air and show where the heat leaks out."
+    },
+    {
+      "id": "bess",
+      "title": "Battery storage (BESS)",
+      "text": "Then cut the peaks with a battery energy storage system, or BESS. On many commercial bills, part of the cost is set by the single busiest moment of the month: the peak. A battery charges when power is cheap and delivers it at the peak, so it lowers the peak power the building draws from the grid."
+    },
+    {
+      "id": "microgrid",
+      "title": "Generate and store",
+      "text": "Then generate and store: solar, batteries and EV charging, sized to the building's new, lower load."
+    },
+    {
+      "id": "recap",
+      "title": "Recap",
+      "text": "Cut the waste. Generate. Store. Lower energy costs, and one partner for the whole building."
+    },
+    {
+      "id": "group",
+      "title": "The name",
+      "text": "Our name is the metric we build around: net operating income. NOI manages energy as an operating asset, not a disconnected project."
+    },
+    {
+      "id": "close",
+      "title": "Close",
+      "text": "Start with one utility bill. Get your free energy audit at noisun.com."
+    }
   ]
 }
