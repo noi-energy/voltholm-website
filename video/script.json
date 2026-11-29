@@ -1,0 +1,58 @@
+{
+  "title": "Voltholm explainer",
+  "approved": "November 29, 2026",
+  "voice": "en-US-Chirp3-HD-Charon",
+  "speakingRate": 1.0,
+  "scenes": [
+    {
+      "id": "gap",
+      "title": "The gap",
+      "text": "Demand for power is growing. The grid is not keeping up."
+    },
+    {
+      "id": "two-sides",
+      "title": "Two sides, one partner",
+      "text": "Voltholm helps commercial and industrial customers lower their energy costs. At the same time, we work closely with our utility partners to decentralize the load on grid infrastructure."
+    },
+    {
+      "id": "bess",
+      "title": "Battery storage (BESS)",
+      "text": "It starts with a battery energy storage system, or BESS. On many commercial bills, part of the cost is set by the single busiest moment of the month: the peak. A battery charges when energy is low-cost and delivers it at the peak, so it lowers the peak power the site draws from the grid."
+    },
+    {
+      "id": "vpp",
+      "title": "Virtual power plant (VPP)",
+      "text": "Connect batteries across many sites, and they can work together as a virtual power plant, delivering stored energy when the grid needs it most."
+    },
+    {
+      "id": "microgrid",
+      "title": "Microgrid",
+      "text": "Pair storage with on-site generation and controls, and a site becomes a microgrid: a local energy system that works with the grid."
+    },
+    {
+      "id": "faults",
+      "title": "Measure, locate",
+      "text": "Sensors on overhead lines read the grid and flag a fault when it happens, with its location."
+    },
+    {
+      "id": "drones",
+      "title": "Drones",
+      "text": "Drones inspect the lines and install the sensors on them."
+    },
+    {
+      "id": "recap",
+      "title": "Recap",
+      "text": "BESS. Virtual power plants. Microgrids. Lower costs for customers, less load on the grid. One partner."
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "text": "Voltholm is part of NOI Energy Inc., which finances and builds solar, battery and EV systems. Voltholm brings that work to utilities."
+    },
+    {
+      "id": "close",
+      "title": "Close",
+      "text": "Close the energy gap. Talk to Voltholm at voltholm.com."
+    }
+  ]
+}
