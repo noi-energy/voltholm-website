@@ -1,0 +1,103 @@
+1
+00:00:00,500 --> 00:00:02,861
+Demand for power is growing.
+
+2
+00:00:02,861 --> 00:00:05,210
+The grid is not keeping up.
+
+3
+00:00:06,460 --> 00:00:10,501
+Voltholm helps commercial and industrial customers lower their energy
+
+4
+00:00:10,501 --> 00:00:14,369
+costs. At the same time, we work closely with our utility partners
+
+5
+00:00:14,369 --> 00:00:17,290
+to decentralize the load on grid infrastructure.
+
+6
+00:00:18,540 --> 00:00:21,715
+It starts with a battery energy storage system, or BESS.
+
+7
+00:00:21,715 --> 00:00:25,725
+On many commercial bills, part of the cost is set by the single busiest
+
+8
+00:00:25,725 --> 00:00:26,894
+moment of the month:
+
+9
+00:00:26,894 --> 00:00:30,681
+the peak. A battery charges when energy is low-cost and delivers it
+
+10
+00:00:30,681 --> 00:00:34,730
+at the peak, so it lowers the peak power the site draws from the grid.
+
+11
+00:00:35,980 --> 00:00:39,953
+Connect batteries across many sites, and they can work together as
+
+12
+00:00:39,953 --> 00:00:43,986
+a virtual power plant, delivering stored energy when the grid needs
+
+13
+00:00:43,986 --> 00:00:44,610
+it most.
+
+14
+00:00:45,860 --> 00:00:49,694
+Pair storage with on-site generation and controls, and a site becomes
+
+15
+00:00:49,694 --> 00:00:53,130
+a microgrid: a local energy system that works with the grid.
+
+16
+00:00:54,380 --> 00:00:58,659
+Sensors on overhead lines read the grid and flag a fault when it happens,
+
+17
+00:00:58,659 --> 00:00:59,850
+with its location.
+
+18
+00:01:01,100 --> 00:01:04,450
+Drones inspect the lines and install the sensors on them.
+
+19
+00:01:05,700 --> 00:01:07,852
+BESS. Virtual power plants.
+
+20
+00:01:07,852 --> 00:01:12,618
+Microgrids. Lower costs for customers, less load on the grid.
+
+21
+00:01:12,618 --> 00:01:13,690
+One partner.
+
+22
+00:01:14,940 --> 00:01:19,656
+Voltholm is part of NOI Energy Inc., which finances and builds solar,
+
+23
+00:01:19,656 --> 00:01:21,273
+battery and EV systems.
+
+24
+00:01:21,273 --> 00:01:24,050
+Voltholm brings that work to utilities.
+
+25
+00:01:25,300 --> 00:01:27,092
+Close the energy gap.
+
+26
+00:01:27,092 --> 00:01:29,930
+Talk to Voltholm at voltholm.com.

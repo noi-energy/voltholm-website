@@ -2,6 +2,7 @@
 // Auth: the local gcloud login (gcloud auth print-access-token).
 //
 //   node tts.mjs                                  all scenes, voice from script.json "voice"
+//   node tts.mjs --brand noi                      the NOI version (noi/script.json)
 //   node tts.mjs --voice en-US-Chirp3-HD-Kore     override voice
 //   node tts.mjs --scenes gap,two-sides --out samples/kore   only some scenes, custom folder
 //
@@ -16,18 +17,24 @@ const here = dirname(fileURLToPath(import.meta.url));
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((a, v, i, all) => (v.startsWith("--") ? [...a, [v.slice(2), all[i + 1]]] : a), [])
 );
-const script = JSON.parse(readFileSync(join(here, "script.json"), "utf8"));
+// --brand noi reads noi/script.json and writes noi/audio + noi/timings.json
+const base = args.brand ? join(here, args.brand) : here;
+const script = JSON.parse(readFileSync(join(base, "script.json"), "utf8"));
 const voice = args.voice || script.voice;
 if (!voice) throw new Error("No voice: set \"voice\" in script.json or pass --voice");
 const only = args.scenes ? new Set(args.scenes.split(",")) : null;
 const scenes = script.scenes.filter((s) => !only || only.has(s.id));
-const out = join(here, args.out || "audio");
+const out = args.out ? join(here, args.out) : join(base, "audio");
 mkdirSync(out, { recursive: true });
 
 const PROJECT = "joinnoi";
 const LEAD = 0.5;  // seconds of picture before the narration starts in each scene
 const TAIL = 0.9;  // seconds after it ends
 const RATE = Number(args.rate || script.speakingRate || 1.0);
+// Spoken forms: the narration text stays as written (captions), the voice reads these instead.
+// "BESS" is said as one word, "Bess", every time.
+const SAY = Object.entries(script.pronounce || {});
+const spoken = (text) => SAY.reduce((t, [w, s]) => t.replace(new RegExp(`\\b${w}\\b`, "g"), s), text);
 
 const token = execFileSync("gcloud", ["auth", "print-access-token"], { encoding: "utf8" }).trim();
 
@@ -52,7 +59,7 @@ let t = 0;
 const timings = [];
 for (const s of scenes) {
   const file = join(out, `${s.id}.wav`);
-  writeFileSync(file, await synth(s.text));
+  writeFileSync(file, await synth(spoken(s.text)));
   const d = duration(file);
   const len = +(LEAD + d + TAIL).toFixed(3);
   timings.push({ id: s.id, start: +t.toFixed(3), voiceStart: +(t + LEAD).toFixed(3), voice: +d.toFixed(3), length: len, text: s.text });
@@ -60,4 +67,4 @@ for (const s of scenes) {
   console.log(`${s.id.padEnd(10)} ${d.toFixed(2)}s`);
 }
 console.log(`total ${t.toFixed(2)}s  voice ${voice}  rate ${RATE}`);
-if (!only) writeFileSync(join(here, "timings.json"), JSON.stringify({ voice, rate: RATE, total: +t.toFixed(3), scenes: timings }, null, 2));
+if (!only) writeFileSync(join(base, "timings.json"), JSON.stringify({ voice, rate: RATE, total: +t.toFixed(3), scenes: timings }, null, 2));

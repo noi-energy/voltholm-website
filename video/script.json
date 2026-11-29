@@ -3,6 +3,9 @@
   "approved": "November 29, 2026",
   "voice": "en-US-Chirp3-HD-Charon",
   "speakingRate": 1.0,
+  "pronounce": {
+    "BESS": "Bess"
+  },
   "scenes": [
     {
       "id": "gap",
