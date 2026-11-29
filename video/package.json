@@ -1,0 +1,14 @@
+{
+  "name": "voltholm-explainer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tts": "node tts.mjs",
+    "stills": "node render.mjs --stills",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "playwright": "1.65.1"
+  }
+}
