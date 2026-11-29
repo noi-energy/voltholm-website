@@ -22,4 +22,5 @@ Every render also writes `out/voltholm-explainer.srt`.
 - Only say what voltholm.com or an approved script says. No figures without a source.
 - The charts in scenes 3 and 4 are illustrative and unitless. They're labeled on screen and must stay that way unless real data replaces them.
 - No em-dashes. Solar orange is never used for small text on cream.
+- Pronunciation: `pronounce` in script.json maps a written word to how the voice says it. BESS is spoken as one word, "Bess", everywhere. Captions keep the written form.
 - Text-to-Speech pricing (checked November 29, 2026): Chirp 3 HD is free for the first 1 million characters a month, then US$30 per 1 million. The full script is 1,250 characters.
