@@ -18,6 +18,14 @@ node render.mjs --captions  # out/voltholm-explainer-captions.mp4
 ```
 Every render also writes `out/voltholm-explainer.srt`.
 
+## NOI version
+The same animation in NOI Energy branding (noisun.com): NOI logo, Fraunces headlines, wording taken from noisun.com. `scenes.html?brand=noi` switches the brand; `noi/script.json` holds the narration (9 scenes: no VPP scene; the audit and aerial thermal scenes replace the line sensor and drone install scenes).
+```bash
+node tts.mjs --brand noi
+node render.mjs --brand noi              # out/noi-explainer.mp4
+node render.mjs --brand noi --captions   # out/noi-explainer-captions.mp4
+```
+
 ## Content rules
 - Only say what voltholm.com or an approved script says. No figures without a source.
 - The charts in scenes 3 and 4 are illustrative and unitless. They're labeled on screen and must stay that way unless real data replaces them.
