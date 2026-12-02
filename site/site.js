@@ -39,7 +39,7 @@
   }
   function check() {
     var first = null;
-    ['name', 'email', 'utility'].forEach(function (name) {
+    ['name', 'email', 'company'].forEach(function (name) {
       var el = form.elements[name];
       var bad = !value(name) || (name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value(name)));
       if (bad) { el.setAttribute('aria-invalid', 'true'); first = first || el; }
@@ -53,20 +53,20 @@
     var endpoint = form.getAttribute('data-endpoint') || '';
     var bad = check();
     if (bad) {
-      say('error', 'Please fill in your name, work email and utility.');
+      say('error', 'Please fill in your name, work email and company.');
       bad.focus();
       return;
     }
     // Honeypot: a filled hidden field gets a quiet success and sends nothing.
     if (value('website')) { say('ok', 'Thank you. Your message is on its way.'); form.reset(); return; }
     var data = {
-      name: value('name'), email: value('email'), utility: value('utility'), role: value('role'),
+      name: value('name'), email: value('email'), company: value('company'), role: value('role'),
       interest: value('interest'), message: value('message'), page: location.href.slice(0, 1000)
     };
     if (!endpoint) {
-      var body = 'Name: ' + data.name + '\nUtility: ' + data.utility + '\nRole: ' + data.role +
+      var body = 'Name: ' + data.name + '\nCompany: ' + data.company + '\nRole: ' + data.role +
         '\nEmail: ' + data.email + '\nNeed: ' + data.interest + '\n\n' + data.message;
-      location.href = 'mailto:' + mailto + '?subject=' + encodeURIComponent('Voltholm inquiry from ' + data.utility) +
+      location.href = 'mailto:' + mailto + '?subject=' + encodeURIComponent('Voltholm quote request from ' + data.company) +
         '&body=' + encodeURIComponent(body);
       say('ok', 'Your email app should open with the message. If it does not, email ' + mailto + '.');
       return;
