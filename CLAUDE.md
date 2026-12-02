@@ -1,6 +1,6 @@
 # Voltholm website (voltholm.com)
 
-Static site for Voltholm, a NOI Energy Inc. company (grid services for utilities).
+Static site for Voltholm, a NOI Energy Inc. company (battery backup as a managed service for commercial and industrial sites; grid services for utilities until December 2, 2026).
 
 ## Where it lives
 - Source: `site/` in this folder, pushed to PUBLIC repo github.com/noi-energy/voltholm-website (branch main). The bucket was the source of truth until November 28, 2026.
