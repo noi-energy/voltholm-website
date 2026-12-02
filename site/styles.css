@@ -60,14 +60,11 @@ a{color:inherit}a:hover{color:inherit}
 @keyframes vh-laba{0%,48%{opacity:1}52%,100%{opacity:0}}
 @keyframes vh-labb{0%,48%{opacity:0}52%,96%{opacity:1}100%{opacity:0}}
 @keyframes vh-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-.vh-chart-reveal{transform-box:fill-box;transform-origin:left center;animation:vh-reveal 14s linear infinite}
-.vh-chart-cursor{animation:vh-cursor 14s linear infinite}
-@keyframes vh-reveal{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
-@keyframes vh-cursor{0%{transform:translateX(0);opacity:1}55%{transform:translateX(848px);opacity:1}60%,100%{transform:translateX(848px);opacity:0}}
+.vh-chart-dot{transform-box:fill-box;transform-origin:center;animation:vh-dot 2.4s ease-in-out infinite}
+@keyframes vh-dot{0%,100%{transform:scale(.7);opacity:.45}50%{transform:scale(1.3);opacity:1}}
 @keyframes vh-tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){
-.vh-pulse,.vh-ring,.vh-level,.vh-lab-a,.vh-lab-b,.vh-caret,.vh-ticker,.vh-chart-reveal,.vh-chart-cursor{animation:none}
-.vh-chart-cursor{opacity:0}
+.vh-pulse,.vh-ring,.vh-level,.vh-lab-a,.vh-lab-b,.vh-caret,.vh-ticker,.vh-chart-dot{animation:none}
 .vh-pulse{opacity:0}
 .vh-ticker{width:auto!important;justify-content:center;padding-left:0!important}
 .vh-dup{display:none}
