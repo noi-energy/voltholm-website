@@ -196,6 +196,8 @@ const fade = (el, t, d = .6, to = 1) => tl.fromTo(el, { autoAlpha: 0 }, { autoAl
 const pop = (el, t, d = .55) => tl.fromTo(el, { autoAlpha: 0, scale: .55, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: d, ease: "back.out(1.8)" }, t);
 function draw(el, t, d = 1.2, ease = "power2.inOut") {
   const L = el.getTotalLength(); el.style.strokeDasharray = `${L} ${L}`;
+  // round line caps show as dots at offset L, so keep the line hidden until it starts drawing
+  tl.set(el, { visibility: "hidden" }, 0); tl.set(el, { visibility: "visible" }, t);
   tl.fromTo(el, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease }, t);
 }
 function wipe(el, box, t, d = 1.2, id) { // left-to-right reveal of a filled shape
