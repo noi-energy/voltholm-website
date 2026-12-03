@@ -15,6 +15,7 @@ Static site for Voltholm, a NOI Energy Inc. company: behind-the-meter battery st
 - Deploy: every push to `main` that touches `site/`, `deploy.sh` or the workflow auto-deploys via GitHub Actions (`.github/workflows/deploy.yml`). So merging to main is publishing: only merge when asked.
 - `main` is protected (ruleset "Protect main"): no direct pushes, no force pushes, no deletion, no bypass. Work on a branch and open a pull request (0 approvals required); merging deploys.
 - The repo is public: never commit secrets, client data or anything confidential.
+- Contact form: posts to Cloud Run service `voltholm-leads` (source in `leads/`, see its README). Emails hello@voltholm.com. Deployed separately with gcloud, not by the site workflow.
 - Manual: `./deploy.sh` is a dry run; `./deploy.sh --go` publishes from this Mac.
 - CI auth: keyless Workload Identity Federation. Pool `github`, provider `noi-energy` (only the noi-energy org), service account `voltholm-deployer@joinnoi.iam.gserviceaccount.com` with objectAdmin on this bucket only, usable only from `refs/heads/main` of noi-energy/voltholm-website.
 - Cache: HTML 5 min; CSS, JS and fonts 1 year (immutable); other files 1 day. deploy.sh rewrites `?v=` on CSS/JS links in a staging copy from a content hash, so CSS/JS edits reach visitors without manual bumps. A changed font must get a new file name.

@@ -1,0 +1,8 @@
+{
+  "name": "voltholm-leads",
+  "private": true,
+  "description": "Voltholm contact form endpoint: emails lead alerts through Gmail.",
+  "main": "server.js",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server.js" }
+}
