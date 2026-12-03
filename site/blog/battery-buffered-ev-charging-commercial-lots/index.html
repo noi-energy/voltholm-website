@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery-Buffered EV Charging for Commercial Lots | Voltholm</title>
+<meta name="description" content="Plan commercial EV charging around capacity and demand charges. How a battery can buffer charger load and when it helps avoid a service upgrade.">
+<link rel="canonical" href="https://voltholm.com/blog/battery-buffered-ev-charging-commercial-lots/">
+<meta name="theme-color" content="#1A1714">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Voltholm">
+<meta property="og:title" content="Battery-Buffered EV Charging for Commercial Lots | Voltholm">
+<meta property="og:description" content="Plan commercial EV charging around capacity and demand charges. How a battery can buffer charger load and when it helps avoid a service upgrade.">
+<meta property="og:url" content="https://voltholm.com/blog/battery-buffered-ev-charging-commercial-lots/">
+<meta property="og:image" content="https://voltholm.com/img/og.png">
+<meta property="og:image:alt" content="Voltholm: battery storage for commercial and multifamily buildings">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/tomato-grotesk-semibold.bac6e684.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=d5eef52573">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://voltholm.com/#org", "name": "Voltholm", "url": "https://voltholm.com/", "description": "Voltholm provides behind-the-meter battery energy storage systems (BESS) and Battery-as-a-Service for commercial, industrial and multifamily properties. A NOI Energy Inc. company.", "parentOrganization": {"@type": "Organization", "name": "NOI Energy Inc.", "url": "https://noi.ventures/"}, "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "State", "name": "New York"}, {"@type": "State", "name": "Massachusetts"}, {"@type": "State", "name": "Connecticut"}, {"@type": "State", "name": "Florida"}], "knowsAbout": ["Battery energy storage systems", "Battery-as-a-Service", "Peak shaving", "Demand charge reduction", "Virtual power plants"], "logo": {"@type": "ImageObject", "url": "https://voltholm.com/img/logo.png", "width": 512, "height": 512}, "image": "https://voltholm.com/img/og.png", "email": "hello@voltholm.com", "address": {"@type": "PostalAddress", "streetAddress": "249 Castle Ave", "addressLocality": "Fairfield", "addressRegion": "CT", "postalCode": "06825", "addressCountry": "US"}, "location": [{"@type": "Place", "name": "Voltholm Connecticut headquarters", "address": {"@type": "PostalAddress", "streetAddress": "249 Castle Ave", "addressLocality": "Fairfield", "addressRegion": "CT", "postalCode": "06825", "addressCountry": "US"}}, {"@type": "Place", "name": "Voltholm Florida office", "address": {"@type": "PostalAddress", "streetAddress": "1200 N Federal Hwy, Suite 300", "addressLocality": "Boca Raton", "addressRegion": "FL", "postalCode": "33432", "addressCountry": "US"}}, {"@type": "Place", "name": "Voltholm California office", "address": {"@type": "PostalAddress", "streetAddress": "4210 Del Rey Ave", "addressLocality": "Marina Del Rey", "addressRegion": "CA", "postalCode": "90292", "addressCountry": "US"}}]}, {"@type": "BlogPosting", "headline": "Battery-Buffered EV Charging: Planning Chargers Around Capacity and Demand", "description": "Plan commercial EV charging around capacity and demand charges. How a battery can buffer charger load and when it helps avoid a service upgrade.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "Voltholm", "url": "https://voltholm.com/"}, "publisher": {"@id": "https://voltholm.com/#org"}, "mainEntityOfPage": "https://voltholm.com/blog/battery-buffered-ev-charging-commercial-lots/", "image": "https://voltholm.com/img/og.png", "articleSection": "Planning", "inLanguage": "en-US"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a battery let me add EV chargers without a service upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "In many cases it can help, by buffering charger load so the building's measured peak stays inside the existing service. Whether it works depends on your load data and electrical equipment."}}, {"@type": "Question", "name": "Which charger level suits an apartment or office?", "acceptedAnswer": {"@type": "Answer", "text": "Level 2. It suits places where cars park for hours, with a lower cost and lower load per port than DC fast."}}, {"@type": "Question", "name": "Why does the tariff matter for chargers?", "acceptedAnswer": {"@type": "Answer", "text": "Several chargers starting at once can set a new demand peak for the month, which can raise the demand charge."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://voltholm.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://voltholm.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Battery-Buffered EV Charging for Commercial Lots", "item": "https://voltholm.com/blog/battery-buffered-ev-charging-commercial-lots/"}]}]}</script>
+</head>
+<body>
+<a class="vh-skip" href="#main">Skip to content</a>
+<div class="vh-root" style="container-type: inline-size; container-name: vhpage; width: 100%; background: #F4EFE6; color: #1A1714; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: clip">
+<header class="vh-dark vh-header" style="background: #1A1714; color: #F4EFE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 5.5cqw, 80px)">
+<a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#E8541C"></rect><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"></path></svg>
+<span style="font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em; color: #F4EFE6">Voltholm</span>
+</a>
+<nav class="vh-navpill" aria-label="Main" style="display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(244,239,230,.16); border-radius: 999px; background: rgba(36,32,28,.85); font-size: 15px; font-weight: 500">
+<a class="vh-navlink" href="/commercial-industrial-bess/">Commercial &amp; industrial</a>
+<a class="vh-navlink" href="/multifamily-battery-storage/">Multifamily</a>
+<a class="vh-navlink" href="/battery-as-a-service/">BaaS</a>
+<a class="vh-navlink" href="/markets/">Markets</a>
+<a class="vh-navlink" href="/blog/">Blog</a>
+<a class="vh-navlink" href="/calculator/">Calculator</a>
+<a class="vh-navlink" href="/#faq">FAQ</a>
+</nav>
+<a class="vh-headbtn vh-btn-t" href="/estimate/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244,239,230,.6); background: transparent; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap">Get an estimate</a>
+</header>
+<main id="main">
+<section class="vh-dark" style="position: relative; background-color: #1A1714; background-image: linear-gradient(rgba(244,239,230,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(244,239,230,.045) 1px, transparent 1px); background-size: 72px 72px; color: #F4EFE6; display: flex; flex-direction: column">
+<div class="vh-pagehero">
+<nav class="vh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Battery-Buffered EV Charging for Commercial Lots</li></ol></nav>
+<p class="vh-eye" style="color: #F8C9B4">Planning</p>
+<h1 class="vh-h1p">Battery-Buffered EV Charging: Planning Chargers Around Capacity and Demand</h1>
+<p class="vh-lead" style="color: #D2C9BB">The charger is rarely the hard part. The panel, the trench and the demand charge decide whether EV charging earns money or quietly costs it. A battery can help manage the last two.</p>
+<p class="vh-meta">December 3, 2026 &middot; 4 min read &middot; Voltholm team</p>
+
+</div>
+</section>
+<section class="vh-sec vh-paper" style="padding-top: clamp(48px, 6cqw, 88px)">
+<div class="vh-in">
+<div class="vh-art">
+<article class="vh-post">
+<div class="vh-take"><p>Key takeaways</p><ul><li>Check capacity at the parking area, the route from panel to spaces, and the tariff before choosing hardware.</li><li>Several chargers starting together can set a new monthly demand peak.</li><li>A battery on the building side can buffer that load, and in many cases help avoid a service upgrade.</li><li>Confirm incentives for your territory before the design is final, as programs change often.</li></ul></div>
+<p>EV chargers are an electrical project before they are an amenity. For an owner of a commercial lot, an apartment community or an office park, the first questions are about capacity and cost of power, not about which charger to buy. This post sets out how to plan, and where a battery can buffer the load.</p>
+<h2>Start with capacity, not chargers</h2>
+<p>Every charger draws from a panel that was sized for the building as it was. Before choosing hardware, check three things.</p>
+<ul>
+<li><strong>Service and panel capacity at the parking area.</strong> Our post on battery versus electrical service upgrade covers what to look for in the main electrical room.</li>
+<li><strong>The distance and route from the panel to the spaces.</strong> Trenching and conduit often cost more than the chargers.</li>
+<li><strong>The tariff.</strong> Several chargers starting at once can set a new demand peak for the month, and that peak can drive the bill.</li>
+</ul>
+<h2>Level 2 or DC fast</h2>
+<p>Level 2 suits places where cars park for hours: apartments, offices and hotels. It carries a lower cost per port and a lower load per port. DC fast suits short stops such as retail, fleets and highway sites. It brings much higher load, which usually calls for a service upgrade or careful demand management. Most multifamily and workplace sites are Level 2 sites.</p>
+<h2>Load management, from two directions</h2>
+<p>Networked chargers can share a fixed amount of capacity, slowing each car when many are plugged in. That lets more ports run on the same service and keeps the peak under control.</p>
+<p>A battery does a related job from the building side. It discharges when chargers and the rest of the building would otherwise set a high peak, and it recharges when the building's load is lower. Used together, charger-side load management and a battery can let you add ports without the service upgrade in many cases. Whether that holds for your site depends on the measured load, the equipment in the electrical room and the utility.</p>
+<aside class="vh-leadbox" aria-label="Get a savings estimate">
+<p class="vh-lbh">What would a battery save at your building?</p>
+<p class="vh-lbt">Enter three numbers from your utility bill. The calculator runs in your browser. Or send us your bills and we size the system for you, with zero upfront capital under Battery-as-a-Service.</p>
+<div class="vh-ctas">
+<a class="vh-cta vh-btn" href="/calculator/">Calculate your savings
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="vh-cta2" href="/estimate/">Get a savings estimate</a>
+</div>
+</aside>
+<h3>What to ask before you commit to a design</h3>
+<ul>
+<li>How many ports do you want today, and how many in the next few years?</li>
+<li>When will cars be plugged in, and for how long? Overnight charging has a different load shape than a lunchtime lot.</li>
+<li>What does your tariff charge for demand, and does it have time-of-use windows?</li>
+<li>Is there room in the electrical room for a battery and its connection point?</li>
+<li>Who will operate the chargers, and who will bill drivers?</li>
+</ul>
+<p>The answers decide whether charger load management alone is enough, whether a battery helps, or whether a service upgrade is the better path.</p>
+<h2>Make-ready now, ports later</h2>
+<p>Running conduit and capacity to more spaces than you equip today is far cheaper than trenching twice. Install ports as demand grows. If a battery is part of the plan, locate it and its connection point at the same time, so the electrical design handles both in one pass.</p>
+<h2>Who pays and who earns</h2>
+<ul>
+<li><strong>Owner-operated.</strong> The property sets a charging price and keeps the margin over the cost of the energy.</li>
+<li><strong>Included in rent or parking.</strong> Charging becomes an amenity that supports leasing and retention.</li>
+<li><strong>Third-party operated.</strong> A provider installs and runs the chargers and shares revenue or pays rent for the spaces.</li>
+</ul>
+<p>Demand charges matter in every model. A battery that holds the peak down protects the margin, or the amenity budget, from the cost of charging at busy times. It does not make charging free, and it does not create charger revenue on its own.</p>
+<h2>Incentives</h2>
+<p>Many utilities and states fund make-ready work or charger hardware. Programs, eligibility and amounts change often. Confirm what is open for your territory with the utility or program administrator before the design is final. We do not quote program amounts in this post.</p>
+<h2>How Voltholm helps and what to do next</h2>
+<p>Voltholm installs and operates behind-the-meter batteries at commercial, industrial and multifamily buildings. Our <a href="/battery-as-a-service/">Battery-as-a-Service</a> offer means no upfront capital from you: we arrange financing through financing partners, then install, insure and operate the battery. You can also buy outright. See <a href="/multifamily-battery-storage/">multifamily battery storage</a> for apartment communities.</p>
+<p>Send us twelve months of bills and the planned charger count. Try the <a href="/calculator/">savings calculator</a> or <a href="/estimate/">request a savings estimate</a>.</p>
+<h2>Frequently asked questions</h2>
+<div class="vh-faqs">
+<details class="vh-faq"><summary>Can a battery let me add EV chargers without a service upgrade?</summary><p>In many cases it can help, by buffering charger load so the building&#x27;s measured peak stays inside the existing service. Whether it works depends on your load data and electrical equipment.</p></details>
+<details class="vh-faq"><summary>Which charger level suits an apartment or office?</summary><p>Level 2. It suits places where cars park for hours, with a lower cost and lower load per port than DC fast.</p></details>
+<details class="vh-faq"><summary>Why does the tariff matter for chargers?</summary><p>Several chargers starting at once can set a new demand peak for the month, which can raise the demand charge.</p></details>
+</div>
+<h2>Sources</h2>
+<ol class="vh-src">
+<li>Voltholm project guidance on commercial EV charging. General planning guidance, December 3, 2026. No outside figures cited; confirm incentives with your utility or program administrator.</li>
+</ol>
+<p class="vh-note">Written by the Voltholm team. Rules and rates as we understand them on December 3, 2026. Confirm with your utility, the program administrator and your tax or legal advisor before you rely on them.</p>
+</article>
+<aside aria-label="Next steps">
+<div class="vh-side">
+<p class="vh-eye">Zero upfront capital</p>
+<p class="vh-h3">See your savings in two minutes.</p>
+<p class="vh-muted">Use the numbers on your own bill. Nothing is sent unless you choose to.</p>
+<a class="vh-cta vh-btn" href="/calculator/">Calculate your savings <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="vh-tlink" href="/estimate/">Or request an estimate <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<section class="vh-sec vh-deep">
+<div class="vh-in">
+<div class="vh-head">
+<p class="vh-eye">Keep reading</p>
+<h2 class="vh-h2">More guides <em>for owners.</em></h2>
+</div>
+<div class="vh-grid">
+<article class="vh-tile vh-postcard">
+<span class="vh-pill">Planning</span>
+<h3 class="vh-h3"><a href="/blog/battery-vs-electrical-service-upgrade/">Battery or Service Upgrade? What to Check Before You Add Load</a></h3>
+<p class="vh-muted">Can a commercial battery delay or shrink an electrical service upgrade? What to check in your switchgear first, and what a battery cannot fix.</p>
+<p class="vh-meta">December 3, 2026 &middot; 4 min read</p>
+</article>
+<article class="vh-tile vh-postcard">
+<span class="vh-pill">Planning</span>
+<h3 class="vh-h3"><a href="/blog/commercial-battery-installation-timeline/">Commercial Battery Timeline: What to Expect From Sizing to Commissioning</a></h3>
+<p class="vh-muted">What to expect from sizing to commissioning for a commercial battery: interconnection, permits, inspection and the variables that move your date.</p>
+<p class="vh-meta">December 3, 2026 &middot; 4 min read</p>
+</article>
+<article class="vh-tile vh-postcard">
+<span class="vh-pill">Planning</span>
+<h3 class="vh-h3"><a href="/blog/multi-property-battery-storage-rollout/">Rolling Out Battery-as-a-Service Across a Multi-Property Portfolio</a></h3>
+<p class="vh-muted">How to roll out Battery-as-a-Service across many properties: organize contracts, use one master agreement, and rank sites by tariff, load and service.</p>
+<p class="vh-meta">December 3, 2026 &middot; 4 min read</p>
+</article>
+</div>
+</div>
+</section>
+<section class="vh-sec vh-deep">
+<div class="vh-in" style="gap: 32px">
+<h2 class="vh-h2">Pay less for power. <em>Start with your bills.</em></h2>
+<ul class="vh-proof">
+<li><strong>Zero upfront capital</strong><span>Under Battery-as-a-Service</span></li>
+<li><strong>Installed and operated</strong><span>By Voltholm, end to end</span></li>
+<li><strong>Built for your asset class</strong><span>Commercial, industrial and multifamily</span></li>
+</ul>
+<div class="vh-ctas">
+<a class="vh-cta vh-btn" href="/estimate/">Get a savings estimate
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="vh-cta2" href="/calculator/">Calculate your savings</a>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="vh-dark" style="background: #1A1714; color: #F4EFE6; padding: clamp(56px, 6cqw, 88px) clamp(20px, 5.5cqw, 80px) 0">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#E8541C"></rect><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"></path></svg>
+<span style="font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em">Voltholm</span>
+</a>
+<p style="margin: 0; max-width: 320px; color: #D2C9BB">Zero-CapEx battery energy storage for commercial, industrial and multifamily properties. A NOI Energy Inc. company.</p>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D2C9BB">Voltholm</p>
+<a class="vh-flink" href="/commercial-industrial-bess/" style="min-height: 44px; display: inline-flex; align-items: center">Commercial &amp; industrial BESS</a>
+<a class="vh-flink" href="/multifamily-battery-storage/" style="min-height: 44px; display: inline-flex; align-items: center">Multifamily battery storage</a>
+<a class="vh-flink" href="/battery-as-a-service/" style="min-height: 44px; display: inline-flex; align-items: center">Battery-as-a-Service</a>
+<a class="vh-flink" href="/calculator/" style="min-height: 44px; display: inline-flex; align-items: center">Savings calculator</a>
+<a class="vh-flink" href="/markets/" style="min-height: 44px; display: inline-flex; align-items: center">Markets</a>
+<a class="vh-flink" href="/blog/" style="min-height: 44px; display: inline-flex; align-items: center">Blog</a>
+<a class="vh-flink" href="/utilities/" style="min-height: 44px; display: inline-flex; align-items: center">Utility grid services</a>
+<a class="vh-flink" href="/#noi" style="min-height: 44px; display: inline-flex; align-items: center">About</a>
+<a class="vh-flink" href="/estimate/" style="min-height: 44px; display: inline-flex; align-items: center">Contact</a>
+</nav>
+</div>
+<div class="vh-offices" aria-label="Offices">
+<address><strong>Connecticut headquarters</strong>249 Castle Ave<br>Fairfield, CT 06825</address>
+<address><strong>Florida office</strong>1200 N Federal Hwy, Suite 300<br>Boca Raton, FL 33432</address>
+<address><strong>California office</strong>4210 Del Rey Ave<br>Marina Del Rey, CA 90292</address>
+</div>
+<p style="margin: 0; color: #D2C9BB; line-height: 1.6"><strong style="color: #F4EFE6">Part of NOI Energy Inc.</strong> <a class="vh-flink" href="https://noi.ventures" style="color: #F8C9B4">noi.ventures</a> &middot; We lower what properties pay for energy, turn the savings into operating profit and show the math behind every number.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #D2C9BB">&copy; 2026 NOI Energy Inc. All rights reserved.</p>
+</div>
+<p aria-hidden="true" style="margin: clamp(32px, 3cqw, 48px) 0 0; font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 16.4cqw; line-height: 0.78; letter-spacing: -0.03em; text-transform: uppercase; text-align: center; white-space: nowrap; color: #F4EFE6; padding-bottom: 0.06em">Voltholm</p>
+</footer>
+</div>
+<script src="/site.js?v=d5eef52573" defer></script>
+</body>
+</html>
