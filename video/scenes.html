@@ -62,6 +62,8 @@ const BRAND = params.get("brand") === "noi" ? "noi" : "voltholm", NOI = BRAND ==
 const TM = window.TIMINGS || await (await fetch(NOI ? "noi/timings.json" : "timings.json")).json();
 const T = Object.fromEntries(TM.scenes.map(s => [s.id, s]));
 const NUM = Object.fromEntries(TM.scenes.map((s, i) => [s.id, i + 1]));
+// V2: Voltholm BESS and Battery-as-a-Service positioning (December 3, 2026). The grid services cut had a "faults" scene.
+const V2 = !NOI && !T.faults;
 const cue = (id, phrase, off = 0) => {
   const s = T[id], i = s.text.indexOf(phrase);
   if (i < 0) throw new Error(`cue not found: ${id} / ${phrase}`);
@@ -220,8 +222,35 @@ for (const r of [180, 330, 500, 690, 900, 1130]) S("circle", { cx: 1560, cy: 118
 tl.fromTo(bgArcs, { rotation: 0, svgOrigin: "1560 1180" }, { rotation: 8, svgOrigin: "1560 1180", duration: TM.total, ease: "none" }, 0);
 
 // =================================================================
+// 01 V2: billed on your highest peak
+if (V2) {
+  const id = "gap", s = T[id], { art, layer } = scene(id);
+  const h = head(layer, id, 1, "The peak", ["Billed on your", '<span class="o">highest peak.</span>']);
+  const sky = S("g", {}, art); let x = -10, seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  while (x < 1930) { const w = 70 + rnd() * 90, hh = 90 + rnd() * 190; S("rect", { x, y: 1080 - hh, width: w, height: hh + 4, fill: C.ink2, stroke: C.paper, "stroke-opacity": .14, "stroke-width": 2 }, sky); x += w + 8 + rnd() * 14; }
+  const box = { x0: 1000, x1: 1800, y0: 240, y1: 700 };
+  const X = t => box.x0 + (box.x1 - box.x0) * t, Y = v => box.y1 - (box.y1 - box.y0) * v;
+  const f = t => .28 + .1 * Math.sin(t * 38) * Math.sin(t * 7) + .08 * Math.sin(t * 91) + .5 * Math.exp(-((t - .66) ** 2) / .00018);
+  let d = "", a = `M${X(0)} ${Y(0)}`; for (let i = 0; i <= 400; i++) { const t = i / 400; d += (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(f(t)).toFixed(1); a += "L" + X(t).toFixed(1) + " " + Y(f(t)).toFixed(1); } a += `L${X(1)} ${Y(0)}Z`;
+  const pk = Math.max(...Array.from({ length: 401 }, (_, i) => f(i / 400)));
+  const ch = S("g", {}, art);
+  S("line", { x1: box.x0, y1: box.y1, x2: box.x1, y2: box.y1, stroke: C.paper, "stroke-opacity": .35, "stroke-width": 2 }, ch);
+  const area = S("path", { d: a, fill: C.paper, "fill-opacity": .1 }, ch);
+  const line = S("path", { d, stroke: C.paper, "stroke-width": 3, fill: "none", "stroke-linejoin": "round" }, ch);
+  const pkG = S("g", {}, ch);
+  S("line", { x1: box.x0, y1: Y(pk), x2: box.x1, y2: Y(pk), stroke: C.solar, "stroke-width": 3, "stroke-dasharray": "12 10" }, pkG);
+  S("circle", { cx: X(.66), cy: Y(pk), r: 12, fill: C.solar, stroke: C.ink, "stroke-width": 4 }, pkG);
+  tx(pkG, X(.66), Y(pk) - 30, "HIGHEST PEAK SETS THE DEMAND CHARGE", "m", "middle", { fill: C.soft });
+  const lUse = tx(ch, box.x0 + 10, box.y1 - 24, "TOTAL USE", "m");
+  const lMon = tx(ch, box.x0, box.y1 + 40, "ONE MONTH OF DEMAND", "ms"), lIll = tx(ch, box.x1, box.y1 + 40, "ILLUSTRATIVE", "ms", "end");
+  rise(h.k, s.start + .2); rise(h.lines[0], s.voiceStart);
+  draw(line, s.voiceStart, 2.6, "power1.inOut"); fade(lMon, s.voiceStart + .4); fade(lIll, s.voiceStart + .4);
+  rise(h.lines[1], cue(id, "highest peak", -.2)); fade(pkG, cue(id, "highest peak", -.2), .5);
+  tl.fromTo(pkG.querySelector("circle"), { attr: { r: 4 } }, { attr: { r: 12 }, duration: .5, ease: "back.out(3)" }, cue(id, "highest peak", -.2));
+  fade(area, cue(id, "total use", -.2), .8); fade(lUse, cue(id, "total use"));
+}
 // 01 THE GAP
-{
+if (!V2) {
   const id = "gap", s = T[id], { art, layer } = scene(id);
   const h = head(layer, id, 1, "The gap", ["Demand is growing.", '<span class="o">The grid is not</span>', '<span class="o">keeping up.</span>']);
   const sky = S("g", {}, art); let x = -10, seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -252,8 +281,24 @@ tl.fromTo(bgArcs, { rotation: 0, svgOrigin: "1560 1180" }, { rotation: 8, svgOri
 }
 
 // =================================================================
+// 02 V2: who it is for
+if (V2) {
+  const id = "two-sides", s = T[id], { art, layer } = scene(id);
+  const h = head(layer, id, 2, "Who it is for", ["Commercial and multifamily."], 120, 110);
+  const card = (x, label) => { const g = S("g", {}, art); S("rect", { x, y: 330, width: 760, height: 640, rx: 28, fill: C.ink2, stroke: C.paper, "stroke-opacity": .12, "stroke-width": 2 }, g); tx(g, x + 50, 400, label, "m", "start", { fill: C.soft }); return g; };
+  const L = card(120, "COMMERCIAL AND INDUSTRIAL"); iconBuilding(L, 180, 470, 170, 300); iconFactory(L, 370, 610, 1);
+  const lb = S("g", {}, L); iconBESS(lb, 620, 660, 200, 100);
+  const R2 = card(1040, "MULTIFAMILY"); iconBuilding(R2, 1100, 440, 200, 330); iconBuilding(R2, 1320, 540, 150, 230);
+  const rb = S("g", {}, R2); iconBESS(rb, 1540, 660, 200, 100);
+  const lt = H("div", "big", "Warehouses, factories, retail", layer, { left: "170px", top: "866px", fontSize: "40px" });
+  const rt = H("div", "big", "Apartments, condos, mixed-use", layer, { left: "1090px", top: "866px", fontSize: "40px" });
+  rise(h.k, s.start + .2); rise(h.lines[0], cue(id, "commercial", -.2));
+  rise(L, cue(id, "commercial", -.1), .8); rise(lt, cue(id, "industrial"));
+  rise(R2, cue(id, "multifamily", -.2), .8); rise(rt, cue(id, "multifamily", .2));
+  pop(lb, cue(id, "a battery")); pop(rb, cue(id, "a battery", .15));
+}
 // 02 TWO SIDES, ONE PARTNER
-{
+if (!V2) {
   const id = "two-sides", s = T[id], { art, layer } = scene(id);
   const h = head(layer, id, 2, NOI ? "One partner" : "Two sides, one partner", [NOI ? "Lower costs. One partner." : "Two sides. One partner."], 120, 110);
   // left card: C&I
@@ -318,7 +363,7 @@ tl.fromTo(bgArcs, { rotation: 0, svgOrigin: "1560 1180" }, { rotation: 8, svgOri
   tx(tgG, box.x1, P.Y(TG) - 16, "LOWER PEAK FROM THE GRID", "mk", "end");
   const arr = S("path", { d: `M${P.X(17.2)} ${P.Y(peakV) + 6} V${P.Y(TG) - 14} M${P.X(17.2) - 14} ${P.Y(TG) - 30} L${P.X(17.2)} ${P.Y(TG) - 12} L${P.X(17.2) + 14} ${P.Y(TG) - 30}`, stroke: C.ink, "stroke-width": 4, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, tgG);
   const lChg = tx(card, P.X(3), P.Y(.5), "BATTERY CHARGES", "mk", "middle"); const lChg2 = tx(card, P.X(3), P.Y(.5) + 28, "LOW-COST HOURS", "mi", "middle");
-  const lBat = tx(card, P.X(9.2), P.Y(.86), "BATTERY DELIVERS", "mk", "middle"); const lBat2 = tx(card, P.X(9.2), P.Y(.86) + 28, "AT THE PEAK", "mi", "middle");
+  const lBat = tx(card, P.X(9.2), P.Y(.86), V2 ? "BATTERY DISCHARGES" : "BATTERY DELIVERS", "mk", "middle"); const lBat2 = tx(card, P.X(9.2), P.Y(.86) + 28, "AT THE PEAK", "mi", "middle");
   const lead = S("path", { d: `M${P.X(10.5)} ${P.Y(.8)} L${P.X(12.4)} ${P.Y(.68)}`, stroke: C.ink, "stroke-width": 2, fill: "none" }, card);
   const leg = S("g", {}, card);
   const lg1 = swatch(leg, 230, 975, C.stone, "From the grid", .55), lg2 = swatch(leg, 520, 975, C.green, "Battery charging", .9), lg3 = swatch(leg, 850, 975, C.solar, "From the battery", .9);
@@ -327,25 +372,46 @@ tl.fromTo(bgArcs, { rotation: 0, svgOrigin: "1560 1180" }, { rotation: 8, svgOri
   smallB.querySelectorAll("rect")[0].setAttribute("fill", C.deep);
   // animation
   rise(h.k, s.start + .2); pop(intro, s.voiceStart, .7);
-  const c1 = cue(id, "On many");
+  const BQ = V2 ? { c1: ["The battery", -.9], pk: "peak spikes", c3: "charges when", c4: "discharges", c5: "so the utility" } : { c1: ["On many", 0], pk: ": the peak", c3: "A battery charges", c4: "delivers it", c5: "so it lowers" };
+  const c1 = cue(id, BQ.c1[0], BQ.c1[1]);
   tl.to(intro, { autoAlpha: 0, scale: .4, x: 560, y: -260, transformOrigin: "50% 50%", duration: .7, ease: "power2.in" }, c1 - .4);
   rise(card, c1 - .2, .8); fade(smallB, c1 + .3);
   wipe(areaLoad, box, c1 + .2, 1.6, "wA1"); draw(lineLoad, c1 + .2, 1.6);
-  fade(peakG, cue(id, ": the peak"), .5); tl.fromTo(peakG.querySelector("circle"), { attr: { r: 4 } }, { attr: { r: 11 }, duration: .5, ease: "back.out(3)" }, cue(id, ": the peak"));
-  const c3 = cue(id, "A battery charges");
+  fade(peakG, cue(id, BQ.pk), .5); tl.fromTo(peakG.querySelector("circle"), { attr: { r: 4 } }, { attr: { r: 11 }, duration: .5, ease: "back.out(3)" }, cue(id, BQ.pk));
+  const c3 = cue(id, BQ.c3);
   fade(areaChg, c3, .8); fade(lChg, c3 + .2); fade(lChg2, c3 + .2); fade(lg2, c3);
-  const c4 = cue(id, "delivers it");
+  const c4 = cue(id, BQ.c4);
   fade(areaBat, c4, .8, .9); fade(lBat, c4 + .2); fade(lBat2, c4 + .2); fade(lead, c4 + .2); fade(lg3, c4);
-  const c5 = cue(id, "so it lowers");
+  const c5 = cue(id, BQ.c5);
   fade(tgG, c5, .6); tl.to(peakG, { autoAlpha: .35, duration: .6 }, c5); rise(h.lines[0], c5 - .2);
   tl.set([lg1, leg.children[0]], { autoAlpha: 1 }, c1);
+}
+
+// =================================================================
+// V2: Battery-as-a-Service
+if (T.baas) {
+  const id = "baas", s = T[id], { art, layer } = scene(id);
+  const h = head(layer, id, 4, "Battery-as-a-Service", ["Pay nothing upfront."], 120, 110);
+  const big = H("div", "h1", '<span class="o">$0</span>', layer, { left: "120px", top: "360px", fontSize: "300px", lineHeight: "1" });
+  const up = H("div", "k", "Upfront capital", layer, { left: "132px", top: "690px", color: "#F8C9B4" });
+  const steps = [["FINANCING", "financing"], ["INSTALL", "installs"], ["INSURE", "insures"], ["OPERATE", "operates"]];
+  const chips = steps.map(([t], i) => { const g = S("g", {}, art), x = 840, y = 360 + i * 150;
+    S("rect", { x, y, width: 960, height: 120, rx: 22, fill: C.ink2, stroke: C.paper, "stroke-opacity": .12, "stroke-width": 2 }, g);
+    S("circle", { cx: x + 70, cy: y + 60, r: 28, fill: C.solar }, g); tx(g, x + 70, y + 68, String(i + 1), "mk", "middle", { "font-size": 24 });
+    tx(g, x + 130, y + 70, t, "ti", "start", { style: "font-size:44px" }); return g; });
+  const by = H("div", "body", "Voltholm does it.", layer, { left: "840px", top: "960px", color: "#ADA392" });
+  rise(h.k, s.start + .2); rise(h.lines[0], cue(id, "you pay nothing", -.2));
+  pop(big, cue(id, "nothing upfront", -.2), .7); fade(up, cue(id, "upfront"));
+  steps.forEach(([, w], i) => rise(chips[i], cue(id, w, -.25)));
+  fade(by, cue(id, "operates", .3));
 }
 
 // =================================================================
 // 04 VPP + chart B (grid evening peak flattened by many batteries)
 if (T.vpp) {
   const id = "vpp", s = T[id], { art, layer } = scene(id);
-  const h = head(layer, id, 4, "Virtual power plant (VPP)", ["Many batteries.", "One power plant."], 120, 110);
+  const h = head(layer, id, 4, "Virtual power plant (VPP)", V2 ? ["Grid payouts,", "shared with you."] : ["Many batteries.", "One power plant."], 120, 110);
+  const VQ = V2 ? { con: "Our energy", tog: "dispatches", vp: "virtual power", del: "and splits" } : { con: "Connect", tog: "work together", vp: "virtual power", del: "delivering" };
   const sites = [[220, 520], [420, 470], [620, 540], [260, 740], [470, 700], [690, 760]];
   const hub = [460, 900];
   const net = S("g", {}, art);
@@ -373,10 +439,10 @@ if (T.vpp) {
   const note = tx(card, 1750, 1004, "Illustrative.", "note", "end");
   rise(h.k, s.start + .2); rise(h.lines[0], s.voiceStart);
   siteG.forEach((g, i) => pop(g, s.voiceStart + .2 + i * .18));
-  links.forEach((l, i) => draw(l, cue(id, "Connect", .3 + i * .1), .8)); pop(hubG, cue(id, "work together", -.3));
-  rise(h.lines[1], cue(id, "virtual power"));
+  links.forEach((l, i) => draw(l, cue(id, VQ.con, .3 + i * .1), .8)); pop(hubG, cue(id, VQ.tog, -.3));
+  rise(h.lines[1], cue(id, V2 ? "splits" : VQ.vp));
   rise(card, s.voiceStart + .4, .8); wipe(aDem, box, s.voiceStart + .8, 1.4, "wB1"); draw(lDem, s.voiceStart + .8, 1.4);
-  const c3 = cue(id, "delivering");
+  const c3 = cue(id, VQ.del);
   bands.forEach((b, i) => { fade(b, c3 - 1.2 + i * .32, .4); tl.fromTo(siteG[i], { scale: 1 }, { scale: 1.12, duration: .2, yoyo: true, repeat: 1, transformOrigin: "50% 50%" }, c3 - 1.2 + i * .32); });
   fade(lab, c3 - 1.1); draw(after, c3 + .8, .8); fade(lAfter, c3 + 1.2);
 }
@@ -385,28 +451,29 @@ if (T.vpp) {
 // 05 MICROGRID
 {
   const id = "microgrid", s = T[id], { art, layer } = scene(id);
-  const h = head(layer, id, 5, NOI ? "Generate and store" : "Microgrid", [NOI ? "Generate and store." : "A local energy system."], 120, 110);
+  const h = head(layer, id, 5, NOI ? "Generate and store" : V2 ? "EV charging" : "Microgrid", [NOI ? "Generate and store." : V2 ? "Add EV charging." : "A local energy system."], 120, 110);
   const cx = 820, cy = 660, R = 330;
   const boundFill = S("circle", { cx, cy, r: R, fill: C.paper, "fill-opacity": .035 }, art);
   const bound = S("circle", { cx, cy, r: R, fill: "none", stroke: C.soft, "stroke-width": 4, "stroke-dasharray": "16 14" }, art);
-  const lMG = tx(art, cx, cy - R - 26, NOI ? "ONE BUILDING, ONE SYSTEM" : "MICROGRID", "m", "middle", { fill: C.soft });
+  const lMG = tx(art, cx, cy - R - 26, NOI ? "ONE BUILDING, ONE SYSTEM" : V2 ? "YOUR BUILDING" : "MICROGRID", "m", "middle", { fill: C.soft });
   const bus = S("g", { stroke: C.paper, "stroke-opacity": .6, "stroke-width": 4, fill: "none" }, art);
   const bl = [S("path", { d: `M${cx} ${cy - 10} H${cx - 190}` }, bus), S("path", { d: `M${cx} ${cy - 10} H${cx + 170}` }, bus), S("path", { d: `M${cx} ${cy - 10} V${cy + 140}` }, bus)];
   const bld = S("g", {}, art); iconBuilding(bld, cx - 70, cy - 170, 140, 230);
   const sol = S("g", {}, art); iconSolar(sol, cx - 300, cy - 70, .8); iconSun(sol, cx - 200, cy - 175, 24);
   const bat = S("g", {}, art); iconBESS(bat, cx + 120, cy - 60, 170, 90);
-  const ctl = S("g", {}, art); if (NOI) iconEV(ctl, cx - 40, cy + 120, .8); else iconController(ctl, cx - 60, cy + 150);
+  const ctl = S("g", {}, art); if (NOI || V2) iconEV(ctl, cx - 40, cy + 120, .8); else iconController(ctl, cx - 60, cy + 150);
   const lab = (x, y, t, a = "middle") => tx(art, x, y, t, "ms", a);
-  const lSol = lab(cx - 170, cy + 110, NOI ? "SOLAR" : "ON-SITE GENERATION"), lBat = lab(cx + 205, cy + 80, NOI ? "BATTERIES" : "STORAGE"), lCtl = lab(cx + (NOI ? 60 : 0), cy + (NOI ? 205 : 285), NOI ? "EV CHARGING" : "CONTROLS", NOI ? "start" : "middle");
+  const lSol = lab(cx - 170, cy + 110, NOI ? "SOLAR" : "ON-SITE GENERATION"), lBat = lab(cx + 205, cy + 80, NOI ? "BATTERIES" : V2 ? "BATTERY" : "STORAGE"), lCtl = lab(cx + (NOI || V2 ? 60 : 0), cy + (NOI || V2 ? 205 : 285), NOI ? "EV CHARGING" : V2 ? "EV CHARGERS" : "CONTROLS", NOI || V2 ? "start" : "middle");
   const grid = S("g", {}, art); iconTower(grid, 1600, 520, 1.3);
   const link = S("g", { stroke: C.solar, "stroke-width": 6, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, art);
   S("path", { d: "M1170 640 H1470 M1445 620 L1472 640 L1445 660" }, link); S("path", { d: "M1470 690 H1170 M1195 670 L1168 690 L1195 710" }, link);
-  const lW = tx(art, 1320, 610, NOI ? "LOWER LOAD" : "WORKS WITH THE GRID", "m", "middle");
-  const q = NOI ? { head: "Then generate", bat: "batteries", sol: "solar", ctl: "EV charging", mg: "sized", gr: "lower load" } : { head: "a microgrid", bat: "Pair storage", sol: "on-site", ctl: "and controls", mg: "a microgrid", gr: "works with" };
+  const lW = tx(art, 1320, 610, NOI ? "LOWER LOAD" : V2 ? "EXISTING SERVICE" : "WORKS WITH THE GRID", "m", "middle");
+  if (V2) { tl.set([sol, lSol, bl[0]], { autoAlpha: 0 }, 0); const ev2 = S("g", {}, art); iconEV(ev2, cx - 260, cy - 20, .8); bl[0].setAttribute("d", `M${cx} ${cy - 10} H${cx - 170}`); tl.set(bl[0], { autoAlpha: 1 }, 0); window._ev2 = ev2; }
+  const q = NOI ? { head: "Then generate", bat: "batteries", sol: "solar", ctl: "EV charging", mg: "sized", gr: "lower load" } : V2 ? { head: "Adding EV", bat: "On-site batteries", sol: "EV chargers", ctl: "EV chargers", mg: "buffer peak", gr: "existing electrical" } : { head: "a microgrid", bat: "Pair storage", sol: "on-site", ctl: "and controls", mg: "a microgrid", gr: "works with" };
   rise(h.k, s.start + .2); rise(h.lines[0], cue(id, q.head, -.2));
   pop(bld, s.voiceStart - .1);
   pop(bat, cue(id, q.bat)); fade(lBat, cue(id, q.bat, .3)); draw(bl[1], cue(id, q.bat), .5);
-  pop(sol, cue(id, q.sol)); fade(lSol, cue(id, q.sol, .3)); draw(bl[0], cue(id, q.sol), .5);
+  if (V2) { pop(window._ev2, cue(id, q.sol, .2)); draw(bl[0], cue(id, q.sol, .2), .5); } else { pop(sol, cue(id, q.sol)); fade(lSol, cue(id, q.sol, .3)); draw(bl[0], cue(id, q.sol), .5); }
   pop(ctl, cue(id, q.ctl)); fade(lCtl, cue(id, q.ctl, .3)); draw(bl[2], cue(id, q.ctl), .5);
   draw(bound, cue(id, q.mg), 1.0); fade(boundFill, cue(id, q.mg), 1.0); fade(lMG, cue(id, q.mg, .4));
   pop(grid, cue(id, q.gr, -.4)); fade(link, cue(id, q.gr)); fade(lW, cue(id, q.gr, .2));
@@ -423,7 +490,7 @@ function poles(art, y0 = 420) {
   return { g, wire };
 }
 // 06 MEASURE, LOCATE
-if (!NOI) {
+if (!NOI && T.faults) {
   const id = "faults", s = T[id], { art, layer } = scene(id);
   const h = head(layer, id, 6, "Measure, locate", ["Measure. Locate."], 120, 110);
   const { g, wire } = poles(art);
@@ -445,7 +512,7 @@ if (!NOI) {
   fade(lbl, cue(id, "with its location", -.3));
 }
 // 07 DRONES
-if (!NOI) {
+if (!NOI && T.faults) {
   const id = "drones", s = T[id], { art, layer } = scene(id);
   const h = head(layer, id, 7, "Drones", ["Inspect. Install."], 120, 110);
   const { g, wire } = poles(art);
@@ -514,8 +581,27 @@ if (NOI) {
 }
 
 // =================================================================
+// 08 V2 RECAP: four ways it pays
+if (V2) {
+  const id = "recap", s = T[id], { art, layer } = scene(id);
+  const k = H("div", "k", `${String(NUM[id]).padStart(2, "0")} &middot; Four ways it pays`, layer, { left: "120px", top: "110px" });
+  const items = [["PEAK", "Cut demand charges", "Cut peak"], ["BaaS", "Zero upfront", "Zero upfront"], ["EV", "Add EV charging", "Add EV"], ["VPP", "Earn VPP revenue", "Earn VPP"]];
+  const tiles = items.map(([m, t], i) => { const x = 120 + i * 430, g = S("g", {}, art);
+    S("rect", { x, y: 200, width: 400, height: 400, rx: 26, fill: C.ink2, stroke: C.paper, "stroke-opacity": .12, "stroke-width": 2 }, g);
+    tx(g, x + 36, 260, m, "m", "start", { fill: C.soft });
+    if (i === 0) { S("path", { d: `M${x + 40} 470 L${x + 120} 440 L${x + 170} 460 L${x + 200} 330 L${x + 230} 450 L${x + 360} 440`, stroke: C.paper, "stroke-width": 4, fill: "none", "stroke-linejoin": "round" }, g); S("line", { x1: x + 40, y1: 400, x2: x + 360, y2: 400, stroke: C.solar, "stroke-width": 4 }, g); }
+    if (i === 1) tx(g, x + 40, 470, "$0", "ti", "start", { style: "font-size:150px", fill: C.solar });
+    if (i === 2) iconEV(g, x + 150, 300, .9);
+    if (i === 3) for (let j = 0; j < 4; j++) { S("rect", { x: x + 40 + j * 80, y: 340, width: 56, height: 90, rx: 8, fill: "none", stroke: C.paper, "stroke-width": 3 }, g); S("rect", { x: x + 50 + j * 80, y: 360, width: 36, height: 60, rx: 4, fill: C.solar }, g); }
+    tx(g, x + 36, 560, t, "ti", "start", { style: "font-size:34px" }); return g; });
+  const one = S("g", {}, art); logo(one, 120, 720, 120);
+  const oneT = H("div", "h1", 'One battery. <span class="o">Four ways it pays.</span>', layer, { left: "280px", top: "728px" });
+  rise(k, s.start + .2);
+  items.forEach(([, , w], i) => rise(tiles[i], cue(id, w, -.2)));
+  pop(one, cue(id, "One battery", -.2)); rise(oneT, cue(id, "One battery"));
+}
 // 08 RECAP
-{
+if (!V2) {
   const id = "recap", s = T[id], { art, layer } = scene(id);
   const k = H("div", "k", `${String(NUM[id]).padStart(2, "0")} &middot; ${NOI ? "Recap" : "One partner"}`, layer, { left: "120px", top: "110px" });
   const tiles = (NOI ? [["AUDIT", "Cut the waste"], ["SOLAR", "Generate"], ["BESS", "Store"]] : [["BESS", "Battery energy storage"], ["VPP", "Virtual power plants"], ["MICROGRID", "Microgrids"]]).map(([m, t], i) => {
@@ -536,8 +622,24 @@ if (NOI) {
 }
 
 // =================================================================
+// 09 V2 GROUP
+if (V2) {
+  const id = "group", s = T[id], { art, layer } = scene(id);
+  const h = head(layer, id, 9, "NOI Energy Inc.", ["Part of NOI Energy Inc."], 120, 110);
+  const c1 = S("g", {}, art); S("rect", { x: 120, y: 360, width: 620, height: 380, rx: 26, fill: C.ink2, stroke: C.paper, "stroke-opacity": .12, "stroke-width": 2 }, c1);
+  bill(c1, 190, 430); S("path", { d: "M400 450 V600 M372 574 L400 604 L428 574", stroke: C.solar, "stroke-width": 8, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, c1);
+  tx(c1, 170, 700, "WHAT PROPERTIES PAY FOR ENERGY", "m", "start", { fill: C.soft });
+  const arrow = S("path", { d: "M790 550 H930 M904 524 L932 550 L904 576", stroke: C.solar, "stroke-width": 7, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, art);
+  const c2 = S("g", {}, art); S("rect", { x: 980, y: 360, width: 820, height: 380, rx: 26, fill: C.ink2, stroke: C.solar, "stroke-width": 3 }, c2);
+  S("path", { d: "M1060 640 L1200 560 L1300 600 L1460 470", stroke: C.green, "stroke-width": 8, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, c2);
+  S("path", { d: "M1420 466 L1462 468 L1458 510", stroke: C.green, "stroke-width": 8, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, c2);
+  tx(c2, 1030, 700, "OPERATING PROFIT", "m", "start", { fill: C.soft });
+  const vt = H("div", "big", "Savings, turned into operating profit.", layer, { left: "120px", top: "820px" });
+  rise(h.k, s.start + .2); rise(h.lines[0], s.voiceStart);
+  rise(c1, cue(id, "lower what", -.2)); draw(arrow, cue(id, "turn the savings"), .5); rise(c2, cue(id, "turn the savings", .2)); rise(vt, cue(id, "operating profit"));
+}
 // 09 GROUP
-{
+if (!V2) {
   const id = "group", s = T[id], { art, layer } = scene(id);
   const h = head(layer, id, 9, NOI ? "Our name" : "NOI Energy Inc.", [NOI ? 'Net <span class="o">operating</span> income.' : "Part of NOI Energy Inc."], 120, 110);
   const sub = H("div", "body", NOI ? "Our name is the metric we build around." : "NOI Energy finances and builds", layer, { left: "120px", top: "330px" });
@@ -561,12 +663,12 @@ if (NOI) {
 // 10 CLOSE
 {
   const id = "close", s = T[id], { art, layer } = scene(id);
-  const h1 = H("div", "h1", NOI ? 'Start with one <span class="o">utility bill.</span>' : 'Close the <span class="o">energy gap.</span>', layer, { left: "0", width: "1920px", textAlign: "center", top: "300px", fontSize: "120px" });
+  const h1 = H("div", "h1", NOI ? 'Start with one <span class="o">utility bill.</span>' : V2 ? 'Cut your <span class="o">peak demand charges.</span>' : 'Close the <span class="o">energy gap.</span>', layer, { left: "0", width: "1920px", textAlign: "center", top: "300px", fontSize: V2 ? "96px" : "120px" });
   const lg = S("g", {}, art); logo(lg, NOI ? 640 : 700, 520, 110);
   const wm = H("div", "h2", NOI ? "NOI" : "Voltholm", layer, NOI ? { left: "780px", top: "522px", fontSize: "120px", fontWeight: 600, letterSpacing: "-.03em" } : { left: "840px", top: "538px", fontSize: "96px" });
   const url = H("div", "big", NOI ? '<span style="color:#E8541C">noisun.com</span>&nbsp;&nbsp;&middot;&nbsp;&nbsp;(203) 903-4091' : '<span style="color:#E8541C">voltholm.com</span>&nbsp;&nbsp;&middot;&nbsp;&nbsp;hello@voltholm.com', layer, { left: "0", width: "1920px", textAlign: "center", top: "720px" });
-  const co = H("div", "k", NOI ? "Free energy audit &middot; hello@noisun.com" : "A NOI Energy Inc. company", layer, { left: "0", width: "1920px", textAlign: "center", top: "820px", color: "#ADA392" });
-  rise(h1, s.voiceStart - .2); const q = NOI ? ["Get your", "noisun.com"] : ["Talk to", "voltholm.com"];
+  const co = H("div", "k", NOI ? "Free energy audit &middot; hello@noisun.com" : V2 ? "Get a savings estimate &middot; A NOI Energy Inc. company" : "A NOI Energy Inc. company", layer, { left: "0", width: "1920px", textAlign: "center", top: "820px", color: "#ADA392" });
+  rise(h1, s.voiceStart - .2); const q = NOI ? ["Get your", "noisun.com"] : V2 ? ["Get a savings", "voltholm.com"] : ["Talk to", "voltholm.com"];
   pop(lg, cue(id, q[0], -.3)); rise(wm, cue(id, q[0], -.1)); rise(url, cue(id, q[1], -.2)); rise(co, cue(id, q[1], .2));
   tl.to("#brand", { autoAlpha: 0, duration: .4 }, s.start);
 }

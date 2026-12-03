@@ -1,61 +1,18 @@
 {
   "title": "Voltholm explainer",
-  "approved": "November 29, 2026",
+  "draft": "December 3, 2026. Rewritten for the BESS and Battery-as-a-Service positioning; wording from voltholm.com. Not yet approved.",
   "voice": "en-US-Chirp3-HD-Charon",
   "speakingRate": 1.0,
-  "pronounce": {
-    "BESS": "Bess"
-  },
+  "pronounce": { "BESS": "Bess", "EV": "E.V.", "VPP": "V.P.P." },
   "scenes": [
-    {
-      "id": "gap",
-      "title": "The gap",
-      "text": "Demand for power is growing. The grid is not keeping up."
-    },
-    {
-      "id": "two-sides",
-      "title": "Two sides, one partner",
-      "text": "Voltholm helps commercial and industrial customers lower their energy costs. At the same time, we work closely with our utility partners to decentralize the load on grid infrastructure."
-    },
-    {
-      "id": "bess",
-      "title": "Battery storage (BESS)",
-      "text": "It starts with a battery energy storage system, or BESS. On many commercial bills, part of the cost is set by the single busiest moment of the month: the peak. A battery charges when energy is low-cost and delivers it at the peak, so it lowers the peak power the site draws from the grid."
-    },
-    {
-      "id": "vpp",
-      "title": "Virtual power plant (VPP)",
-      "text": "Connect batteries across many sites, and they can work together as a virtual power plant, delivering stored energy when the grid needs it most."
-    },
-    {
-      "id": "microgrid",
-      "title": "Microgrid",
-      "text": "Pair storage with on-site generation and controls, and a site becomes a microgrid: a local energy system that works with the grid."
-    },
-    {
-      "id": "faults",
-      "title": "Measure, locate",
-      "text": "Sensors on overhead lines read the grid and flag a fault when it happens, with its location."
-    },
-    {
-      "id": "drones",
-      "title": "Drones",
-      "text": "Drones inspect the lines and install the sensors on them."
-    },
-    {
-      "id": "recap",
-      "title": "Recap",
-      "text": "BESS. Virtual power plants. Microgrids. Lower costs for customers, less load on the grid. One partner."
-    },
-    {
-      "id": "group",
-      "title": "Group",
-      "text": "Voltholm is part of NOI Energy Inc., which finances and builds solar, battery and EV systems. Voltholm brings that work to utilities."
-    },
-    {
-      "id": "close",
-      "title": "Close",
-      "text": "Close the energy gap. Talk to Voltholm at voltholm.com."
-    }
+    { "id": "gap", "title": "The peak", "text": "On a commercial electric bill, demand charges are billed on your highest peak, not on your total use." },
+    { "id": "two-sides", "title": "Who it is for", "text": "Voltholm installs and operates a battery at commercial, industrial and multifamily buildings." },
+    { "id": "bess", "title": "Battery storage (BESS)", "text": "It is a battery energy storage system, or BESS. The battery charges when energy is low-cost and discharges during peak spikes, so the utility sees a lower peak, and your electric bill drops." },
+    { "id": "baas", "title": "Battery-as-a-Service", "text": "With Battery-as-a-Service, you pay nothing upfront. Voltholm arranges the financing, then installs, insures and operates the battery." },
+    { "id": "vpp", "title": "Virtual power plant (VPP)", "text": "Our energy management system also dispatches the battery into utility virtual power plant events, and splits net savings and grid payouts with you." },
+    { "id": "microgrid", "title": "EV charging", "text": "Adding EV chargers? On-site batteries buffer peak charger draw, using your existing electrical service." },
+    { "id": "recap", "title": "Four ways it pays", "text": "Cut peak demand charges. Zero upfront capital. Add EV charging. Earn VPP revenue. One battery, four ways it pays." },
+    { "id": "group", "title": "Group", "text": "Voltholm is part of NOI Energy Inc. We lower what properties pay for energy, and turn the savings into operating profit." },
+    { "id": "close", "title": "Close", "text": "Cut your peak demand charges. Get a savings estimate at voltholm.com." }
   ]
 }

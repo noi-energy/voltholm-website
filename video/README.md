@@ -18,6 +18,10 @@ node render.mjs --captions  # out/voltholm-explainer-captions.mp4
 ```
 Every render also writes `out/voltholm-explainer.srt`.
 
+## Versions
+- Voltholm, BESS and Battery-as-a-Service (current, December 3, 2026): `script.json`. Output goes on the homepage as `site/media/voltholm-bess-explainer.mp4`.
+- Voltholm grid services (November 29, 2026): the earlier cut with the line sensor and drone scenes. Its MP4 stays on `/utilities/` as `site/media/voltholm-explainer.mp4`; the script is in git history (`git show eb110e6:video/script.json`). The scene code still renders it when a script has a `faults` scene.
+
 ## NOI version
 The same animation in NOI Energy branding (noisun.com): NOI logo, Fraunces headlines, wording taken from noisun.com. `scenes.html?brand=noi` switches the brand; `noi/script.json` holds the narration (9 scenes: no VPP scene; the audit and aerial thermal scenes replace the line sensor and drone install scenes).
 ```bash
