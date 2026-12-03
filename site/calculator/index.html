@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery Storage Savings Calculator | Voltholm</title>
+<meta name="description" content="Estimate how much a battery could cut the peak demand charges on your commercial or multifamily electric bill, using the numbers on your own bill.">
+<link rel="canonical" href="https://voltholm.com/calculator/">
+<meta name="theme-color" content="#1A1714">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Voltholm">
+<meta property="og:title" content="Battery Storage Savings Calculator | Voltholm">
+<meta property="og:description" content="Estimate how much a battery could cut the peak demand charges on your commercial or multifamily electric bill, using the numbers on your own bill.">
+<meta property="og:url" content="https://voltholm.com/calculator/">
+<meta property="og:image" content="https://voltholm.com/img/og.png">
+<meta property="og:image:alt" content="Voltholm: battery storage for commercial and multifamily buildings">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/tomato-grotesk-semibold.bac6e684.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=d5eef52573">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://voltholm.com/#org", "name": "Voltholm", "url": "https://voltholm.com/", "description": "Voltholm provides behind-the-meter battery energy storage systems (BESS) and Battery-as-a-Service for commercial, industrial and multifamily properties. A NOI Energy Inc. company.", "parentOrganization": {"@type": "Organization", "name": "NOI Energy Inc.", "url": "https://noi.ventures/"}, "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "State", "name": "New York"}, {"@type": "State", "name": "Massachusetts"}, {"@type": "State", "name": "Connecticut"}, {"@type": "State", "name": "Florida"}], "knowsAbout": ["Battery energy storage systems", "Battery-as-a-Service", "Peak shaving", "Demand charge reduction", "Virtual power plants"]}, {"@type": "WebApplication", "name": "Voltholm battery savings calculator", "url": "https://voltholm.com/calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "provider": {"@id": "https://voltholm.com/#org"}}]}</script>
+</head>
+<body>
+<a class="vh-skip" href="#main">Skip to content</a>
+<div class="vh-root" style="container-type: inline-size; container-name: vhpage; width: 100%; background: #F4EFE6; color: #1A1714; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: clip">
+<header class="vh-dark vh-header" style="background: #1A1714; color: #F4EFE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 5.5cqw, 80px)">
+<a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#E8541C"></rect><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"></path></svg>
+<span style="font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em; color: #F4EFE6">Voltholm</span>
+</a>
+<nav class="vh-navpill" aria-label="Main" style="display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(244,239,230,.16); border-radius: 999px; background: rgba(36,32,28,.85); font-size: 15px; font-weight: 500">
+<a class="vh-navlink" href="/commercial-industrial-bess/">Commercial &amp; industrial</a>
+<a class="vh-navlink" href="/multifamily-battery-storage/">Multifamily</a>
+<a class="vh-navlink" href="/battery-as-a-service/">Battery-as-a-Service</a>
+<a class="vh-navlink" href="/calculator/">Calculator</a>
+<a class="vh-navlink" href="/#faq">FAQ</a>
+</nav>
+<a class="vh-headbtn vh-btn-t" href="/estimate/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244,239,230,.6); background: transparent; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap">Get an estimate</a>
+</header>
+<main id="main">
+<section class="vh-dark" style="position: relative; background-color: #1A1714; background-image: linear-gradient(rgba(244,239,230,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(244,239,230,.045) 1px, transparent 1px); background-size: 72px 72px; color: #F4EFE6; display: flex; flex-direction: column">
+<div class="vh-pagehero">
+<p class="vh-eye" style="color: #F8C9B4">Savings calculator</p>
+<h1 class="vh-h1p">What could a battery <span style="color: #E8541C">save your building?</span></h1>
+<p class="vh-lead" style="color: #D2C9BB">Use the numbers on your own utility bill. The math runs in your browser, and nothing is sent unless you choose to.</p>
+
+</div>
+</section>
+<section class="vh-sec vh-paper" id="calculator">
+<div class="vh-in">
+<div class="vh-head">
+<p class="vh-eye">Calculator</p>
+<h2 class="vh-h2">Your bill. <em>Your numbers.</em></h2>
+</div>
+<div class="vh-calc">
+<form id="vh-calc" class="vh-tile vh-calc-in" novalidate aria-label="Battery savings calculator">
+<fieldset class="vh-cset">
+<legend>Building type</legend>
+<label class="vh-radio"><input type="radio" name="type" value="Commercial and industrial property" checked> Commercial or industrial</label>
+<label class="vh-radio"><input type="radio" name="type" value="Multifamily or condo property"> Multifamily or condo</label>
+</fieldset>
+<div class="vh-cf">
+<label for="c-peak">Peak demand</label>
+<div class="vh-cin"><input class="vh-field" id="c-peak" name="c-peak" type="text" inputmode="decimal" autocomplete="off" aria-describedby="c-peak-h"><span class="vh-cunit" aria-hidden="true">kW</span></div>
+<p class="vh-chint" id="c-peak-h">Your highest monthly peak. Look for "kW" or "demand" on your utility bill.</p>
+</div>
+
+<div class="vh-cf">
+<label for="c-rate">Demand charge</label>
+<div class="vh-cin"><input class="vh-field" id="c-rate" name="c-rate" type="text" inputmode="decimal" autocomplete="off" aria-describedby="c-rate-h"><span class="vh-cunit" aria-hidden="true">$ / kW / month</span></div>
+<p class="vh-chint" id="c-rate-h">The price per kW on your bill. Use the total if your bill lists more than one.</p>
+</div>
+
+<div class="vh-cf">
+<label for="c-cut">Peak reduction</label>
+<div class="vh-cin"><input class="vh-field" id="c-cut" name="c-cut" type="text" inputmode="decimal" autocomplete="off" aria-describedby="c-cut-h"><span class="vh-cunit" aria-hidden="true">kW</span></div>
+<p class="vh-chint" id="c-cut-h">How many kW the battery takes off your peak. One Voltholm cabinet is rated 125 kW.</p>
+</div>
+
+<div class="vh-cf">
+<label for="c-months">Months per year</label>
+<div class="vh-cin"><input class="vh-field" id="c-months" name="c-months" type="text" inputmode="decimal" autocomplete="off" aria-describedby="c-months-h" value="12"><span class="vh-cunit" aria-hidden="true">months</span></div>
+<p class="vh-chint" id="c-months-h">How many months the battery holds that reduction. 12 means every month.</p>
+</div>
+
+<details class="vh-cmore">
+<summary>Add Virtual Power Plant payments (optional)</summary>
+<div class="vh-cf">
+<label for="c-vpp">VPP payment</label>
+<div class="vh-cin"><input class="vh-field" id="c-vpp" name="c-vpp" type="text" inputmode="decimal" autocomplete="off" aria-describedby="c-vpp-h"><span class="vh-cunit" aria-hidden="true">$ / kW / year</span></div>
+<p class="vh-chint" id="c-vpp-h">From your utility's program terms. Leave blank to skip.</p>
+</div>
+
+<div class="vh-cf">
+<label for="c-vppkw">Enrolled capacity</label>
+<div class="vh-cin"><input class="vh-field" id="c-vppkw" name="c-vppkw" type="text" inputmode="decimal" autocomplete="off" aria-describedby="c-vppkw-h"><span class="vh-cunit" aria-hidden="true">kW</span></div>
+<p class="vh-chint" id="c-vppkw-h">Leave blank to use your peak reduction.</p>
+</div>
+
+</details>
+</form>
+<div class="vh-calc-out vh-dark" id="vh-calc-out">
+<p class="vh-eye">Your estimate</p>
+<div aria-live="polite">
+<p class="vh-calc-empty" id="vh-calc-empty">Enter your peak demand, demand charge and peak reduction to see the estimate.</p>
+<div id="vh-calc-res" hidden>
+<p class="vh-calc-big"><span id="r-total"></span> <span class="vh-calc-unit">a year</span></p>
+<p class="vh-calc-sub">Estimated value before any Battery-as-a-Service split.</p>
+<div class="vh-bars" aria-hidden="true">
+<div class="vh-bar"><span>Peak today</span><i><b id="b-now" style="width: 100%"></b></i><em id="t-now"></em></div>
+<div class="vh-bar vh-bar2"><span>With battery</span><i><b id="b-new"></b></i><em id="t-new"></em></div>
+</div>
+<dl class="vh-calc-dl">
+<div><dt>Demand charge today</dt><dd id="r-now"></dd></div>
+<div><dt>Demand charge with battery</dt><dd id="r-after"></dd></div>
+<div><dt>Demand charge savings</dt><dd id="r-dc"></dd></div>
+<div id="r-vpp-row" hidden><dt>VPP payments</dt><dd id="r-vpp"></dd></div>
+</dl>
+<div class="vh-calc-math"><p class="vh-eye">The math</p><ol id="r-math"></ol></div>
+<p class="vh-calc-warn" id="r-warn" hidden></p>
+<button type="button" class="vh-cta vh-btn" id="vh-calc-send" style="border: 0; cursor: pointer; font-family: Inter, system-ui, sans-serif">Send these numbers to Voltholm
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</button>
+</div>
+</div>
+<p class="vh-note">Estimate only. It uses only the numbers you enter and runs in your browser. Actual savings depend on your tariff, load profile, battery size and duration, and your agreement. Under Battery-as-a-Service, net savings and grid payouts are split with you.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="vh-sec vh-ink vh-dark">
+<div class="vh-in">
+<div class="vh-head">
+<p class="vh-eye">How the math works</p>
+<h2 class="vh-h2">Three lines <em>on your bill.</em></h2>
+</div>
+<div class="vh-grid">
+<div class="vh-row"><span class="vh-num">01</span><h3 class="vh-h3">Demand charge today</h3><p class="vh-muted">Your peak demand in kW times your demand charge per kW. This is the part of the bill a battery targets.</p></div>
+<div class="vh-row"><span class="vh-num">02</span><h3 class="vh-h3">Demand charge with the battery</h3><p class="vh-muted">The battery discharges during your peaks, so the utility bills a lower one. Savings are the kW removed times the same rate.</p></div>
+<div class="vh-row"><span class="vh-num">03</span><h3 class="vh-h3">Grid payments</h3><p class="vh-muted">Where a utility Virtual Power Plant (VPP) program is available, enrolled kW can earn a payment on top of the bill savings.</p></div>
+</div>
+</div>
+</section>
+<section class="vh-sec vh-deep">
+<div class="vh-in" style="gap: 28px">
+<h2 class="vh-h2">Get a proposal built on <em>your real load data.</em></h2>
+<p class="vh-lead">The calculator uses one peak for the whole year. We use your 15-minute interval data to size the system and check every month. See how <a href="/battery-as-a-service/">Battery-as-a-Service</a> works.</p>
+<div class="vh-ctas">
+<a class="vh-cta vh-btn" href="/estimate/">Get a savings estimate
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="vh-cta2" href="/battery-as-a-service/">Explore Zero-CapEx BaaS</a>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="vh-dark" style="background: #1A1714; color: #F4EFE6; padding: clamp(56px, 6cqw, 88px) clamp(20px, 5.5cqw, 80px) 0">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#E8541C"></rect><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"></path></svg>
+<span style="font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em">Voltholm</span>
+</a>
+<p style="margin: 0; max-width: 320px; color: #D2C9BB">Zero-CapEx battery energy storage for commercial, industrial and multifamily properties. A NOI Energy Inc. company.</p>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D2C9BB">Voltholm</p>
+<a class="vh-flink" href="/commercial-industrial-bess/" style="min-height: 44px; display: inline-flex; align-items: center">Commercial &amp; industrial BESS</a>
+<a class="vh-flink" href="/multifamily-battery-storage/" style="min-height: 44px; display: inline-flex; align-items: center">Multifamily battery storage</a>
+<a class="vh-flink" href="/battery-as-a-service/" style="min-height: 44px; display: inline-flex; align-items: center">Battery-as-a-Service</a>
+<a class="vh-flink" href="/calculator/" style="min-height: 44px; display: inline-flex; align-items: center">Savings calculator</a>
+<a class="vh-flink" href="/utilities/" style="min-height: 44px; display: inline-flex; align-items: center">Utility grid services</a>
+<a class="vh-flink" href="/#noi" style="min-height: 44px; display: inline-flex; align-items: center">About</a>
+<a class="vh-flink" href="/estimate/" style="min-height: 44px; display: inline-flex; align-items: center">Contact</a>
+</nav>
+</div>
+<p style="margin: 0; padding-top: 28px; border-top: 1px solid rgba(244,239,230,.16); color: #D2C9BB; line-height: 1.6"><strong style="color: #F4EFE6">Part of NOI Energy Inc.</strong> <a class="vh-flink" href="https://noi.ventures" style="color: #F8C9B4">noi.ventures</a> &middot; Our companies work toward one goal: making energy cleaner, more affordable and owned by the people and properties that use it.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #D2C9BB">&copy; 2026 NOI Energy Inc. All rights reserved.</p>
+</div>
+<p aria-hidden="true" style="margin: clamp(32px, 3cqw, 48px) 0 0; font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 16.4cqw; line-height: 0.78; letter-spacing: -0.03em; text-transform: uppercase; text-align: center; white-space: nowrap; color: #F4EFE6; padding-bottom: 0.06em">Voltholm</p>
+</footer>
+</div>
+<script src="/site.js?v=d5eef52573" defer></script>
+</body>
+</html>

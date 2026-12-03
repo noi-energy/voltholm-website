@@ -48,6 +48,86 @@
     window.requestAnimationFrame(draw);
   }
 
+  // Savings calculator: runs in the browser on the visitor's own numbers. Nothing is sent
+  // unless they press "Send these numbers", which hands a summary to the estimate form.
+  var calc = document.getElementById('vh-calc');
+  if (calc) {
+    var $ = function (id) { return document.getElementById(id); };
+    var money = function (n, cents) {
+      return '$' + n.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+    };
+    var kw = function (n) { return n.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' kW'; };
+    var read = function (id) {
+      var raw = String($(id).value || '').replace(/[$,\s]/g, '');
+      if (raw === '') { return null; }
+      var n = Number(raw);
+      return isFinite(n) && n >= 0 ? n : NaN;
+    };
+    var summary = '';
+    var run = function () {
+      var peak = read('c-peak'), rate = read('c-rate'), cut = read('c-cut'), months = read('c-months');
+      var vpp = read('c-vpp'), vppkw = read('c-vppkw');
+      var bad = [peak, rate, cut, months, vpp, vppkw].some(function (v) { return v !== null && isNaN(v); });
+      ['c-peak', 'c-rate', 'c-cut', 'c-months', 'c-vpp', 'c-vppkw'].forEach(function (id) {
+        if (isNaN(read(id))) { $(id).setAttribute('aria-invalid', 'true'); } else { $(id).removeAttribute('aria-invalid'); }
+      });
+      var ready = !bad && peak > 0 && rate > 0 && cut > 0;
+      $('vh-calc-empty').hidden = ready;
+      $('vh-calc-res').hidden = !ready;
+      if (!ready) {
+        $('vh-calc-empty').textContent = bad
+          ? 'Use numbers only, such as 420 or 18.50.'
+          : 'Enter your peak demand, demand charge and peak reduction to see the estimate.';
+        return;
+      }
+      if (months === null || months === 0) { months = 12; }
+      months = Math.min(months, 12);
+      var warn = '';
+      if (cut > peak) { warn = 'Peak reduction is larger than your peak, so the estimate uses your full peak of ' + kw(peak) + '.'; cut = peak; }
+      var after = peak - cut;
+      var nowMonth = peak * rate, afterMonth = after * rate, saveMonth = cut * rate;
+      var saveYear = saveMonth * months;
+      var useVpp = vpp !== null && vpp > 0;
+      var enrolled = useVpp ? (vppkw !== null && vppkw > 0 ? vppkw : cut) : 0;
+      var vppYear = enrolled * (useVpp ? vpp : 0);
+      var total = saveYear + vppYear;
+      $('r-total').textContent = money(total);
+      $('r-now').textContent = money(nowMonth) + ' a month';
+      $('r-after').textContent = money(afterMonth) + ' a month';
+      $('r-dc').textContent = money(saveYear) + ' a year';
+      $('r-vpp-row').hidden = !useVpp;
+      $('r-vpp').textContent = money(vppYear) + ' a year';
+      $('b-new').style.width = (peak ? (after / peak) * 100 : 0).toFixed(1) + '%';
+      $('t-now').textContent = kw(peak);
+      $('t-new').textContent = kw(after);
+      var lines = [
+        kw(peak) + ' × ' + money(rate, true) + ' = ' + money(nowMonth) + ' demand charge a month today',
+        kw(cut) + ' × ' + money(rate, true) + ' × ' + months + ' months = ' + money(saveYear) + ' a year'
+      ];
+      if (useVpp) { lines.push(kw(enrolled) + ' × ' + money(vpp, true) + ' = ' + money(vppYear) + ' VPP payments a year'); }
+      if (useVpp) { lines.push(money(saveYear) + ' + ' + money(vppYear) + ' = ' + money(total) + ' a year'); }
+      var ol = $('r-math');
+      ol.textContent = '';
+      lines.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+      $('r-warn').hidden = !warn;
+      $('r-warn').textContent = warn;
+      var type = (calc.querySelector('input[name="type"]:checked') || {}).value || '';
+      summary = 'Calculator estimate (my inputs):\nBuilding type: ' + type + '\nPeak demand: ' + kw(peak) +
+        '\nDemand charge: ' + money(rate, true) + ' per kW per month\nPeak reduction: ' + kw(cut) +
+        '\nMonths per year: ' + months + (useVpp ? '\nVPP payment: ' + money(vpp, true) + ' per kW per year on ' + kw(enrolled) : '') +
+        '\nEstimated value: ' + money(total) + ' a year';
+      calc.setAttribute('data-type', type);
+    };
+    calc.addEventListener('input', run);
+    calc.addEventListener('change', run);
+    calc.addEventListener('submit', function (e) { e.preventDefault(); });
+    $('vh-calc-send').addEventListener('click', function () {
+      try { sessionStorage.setItem('vh-calc', JSON.stringify({ type: calc.getAttribute('data-type') || '', text: summary })); } catch (e) { /* storage blocked: the form still opens */ }
+      location.href = '/estimate/';
+    });
+    run();
+  }
+
   // Ambient clips do not play under reduced motion.
   if (reduce) {
     Array.prototype.forEach.call(document.querySelectorAll('video.vh-ambient'), function (v) {
@@ -61,6 +141,16 @@
   var status = form.querySelector('.vh-status');
   var button = form.querySelector('button[type="submit"]');
   var mailto = form.getAttribute('data-mailto') || '';
+
+  // Prefill from the savings calculator, if the visitor came from it.
+  try {
+    var carried = JSON.parse(sessionStorage.getItem('vh-calc') || 'null');
+    if (carried && carried.text) {
+      if (form.elements.message && !form.elements.message.value) { form.elements.message.value = carried.text; }
+      if (carried.type && form.elements.interest) { form.elements.interest.value = carried.type; }
+      sessionStorage.removeItem('vh-calc');
+    }
+  } catch (e) { /* storage blocked: nothing to prefill */ }
 
   function say(kind, text) {
     status.setAttribute('data-kind', kind);
