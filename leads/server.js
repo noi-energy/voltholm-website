@@ -13,6 +13,7 @@ const SENDER = process.env.SENDER || '';
 const RECIPIENTS = (process.env.RECIPIENTS || 'hello@voltholm.com').split(',').map(s => s.trim()).filter(Boolean);
 const ORIGINS = new Set((process.env.ALLOWED_ORIGINS || 'https://voltholm.com,https://www.voltholm.com').split(',').map(s => s.trim()));
 const DRY_RUN = process.env.DRY_RUN === '1';
+const MODE = process.env.MODE === 'send' ? 'send' : 'insert';
 
 const FIELDS = { name: 120, email: 200, company: 200, role: 120, address: 240, interest: 120, message: 5000, page: 1000 };
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
@@ -44,7 +45,7 @@ async function gmailToken() {
   if (cached.token && Date.now() < cached.exp - 60000) return cached.token;
   const meta = await getJson('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token', { headers: { 'Metadata-Flavor': 'Google' } });
   const now = Math.floor(Date.now() / 1000);
-  const claims = { iss: SA_EMAIL, sub: SENDER, scope: 'https://www.googleapis.com/auth/gmail.send', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 };
+  const claims = { iss: SA_EMAIL, sub: SENDER, scope: `https://www.googleapis.com/auth/gmail.${MODE}`, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 };
   const signed = await getJson(`https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${encodeURIComponent(SA_EMAIL)}:signJwt`, {
     method: 'POST', headers: { Authorization: `Bearer ${meta.access_token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ payload: JSON.stringify(claims) })
@@ -72,6 +73,7 @@ function mime(lead) {
     `To: ${RECIPIENTS.join(', ')}`,
     `Reply-To: ${oneLine(lead.email)}`,
     `Subject: ${enc(subject)}`,
+    `Date: ${new Date().toUTCString().replace('GMT', '+0000')}`,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64', '',
@@ -83,9 +85,15 @@ function mime(lead) {
 async function send(lead) {
   if (DRY_RUN) return 'dry-run';
   const token = await gmailToken();
-  const out = await getJson('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+  // insert: place the note straight into SENDER's inbox as unread. Used when the
+  // recipient is an alias of SENDER, where a sent copy only lands in Sent.
+  const url = MODE === 'insert'
+    ? 'https://gmail.googleapis.com/gmail/v1/users/me/messages?internalDateSource=dateHeader'
+    : 'https://gmail.googleapis.com/gmail/v1/users/me/messages/send';
+  const body = MODE === 'insert' ? { raw: mime(lead), labelIds: ['INBOX', 'UNREAD'] } : { raw: mime(lead) };
+  const out = await getJson(url, {
     method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ raw: mime(lead) })
+    body: JSON.stringify(body)
   });
   return out.id;
 }
