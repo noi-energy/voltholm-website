@@ -94,11 +94,11 @@
     if (value('website')) { say('ok', 'Thank you. Your message is on its way.'); form.reset(); return; }
     var data = {
       name: value('name'), email: value('email'), company: value('company'), role: value('role'),
-      interest: value('interest'), message: value('message'), page: location.href.slice(0, 1000)
+      address: value('address'), interest: value('interest'), message: value('message'), page: location.href.slice(0, 1000)
     };
     if (!endpoint) {
       var body = 'Name: ' + data.name + '\nCompany: ' + data.company + '\nRole: ' + data.role +
-        '\nEmail: ' + data.email + '\nNeed: ' + data.interest + '\n\n' + data.message;
+        '\nEmail: ' + data.email + '\nProperty address: ' + data.address + '\nNeed: ' + data.interest + '\n\n' + data.message;
       location.href = 'mailto:' + mailto + '?subject=' + encodeURIComponent('Voltholm quote request from ' + data.company) +
         '&body=' + encodeURIComponent(body);
       say('ok', 'Your email app should open with the message. If it does not, email ' + mailto + '.');
