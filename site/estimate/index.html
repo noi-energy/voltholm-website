@@ -23,19 +23,22 @@
 <body>
 <a class="vh-skip" href="#main">Skip to content</a>
 <div class="vh-root" style="container-type: inline-size; container-name: vhpage; width: 100%; background: #F4EFE6; color: #1A1714; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: clip">
-<header class="vh-dark vh-header" style="background: #1A1714; color: #F4EFE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 5.5cqw, 80px)">
+<header class="vh-dark vh-header" id="vh-header" style="background: #1A1714; color: #F4EFE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 5.5cqw, 80px)">
 <a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
 <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#E8541C"></rect><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"></path></svg>
 <span style="font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em; color: #F4EFE6">Voltholm</span>
 </a>
-<nav class="vh-navpill" aria-label="Main" style="display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(244,239,230,.16); border-radius: 999px; background: rgba(36,32,28,.85); font-size: 15px; font-weight: 500">
+<nav class="vh-navpill" aria-label="Main" id="vh-nav" style="display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(244,239,230,.16); border-radius: 999px; background: rgba(36,32,28,.85); font-size: 15px; font-weight: 500">
 <a class="vh-navlink" href="/commercial-industrial-bess/">Commercial &amp; industrial</a>
 <a class="vh-navlink" href="/multifamily-battery-storage/">Multifamily</a>
-<a class="vh-navlink" href="/battery-as-a-service/">BaaS</a>
+<a class="vh-navlink" href="/battery-as-a-service/">Zero upfront</a>
 <a class="vh-navlink" href="/calculator/">Calculator</a>
+<a class="vh-navlink" href="/markets/">Markets</a>
+<a class="vh-navlink" href="/blog/">Blog</a>
 <a class="vh-navlink" href="/utility-partners/">Utilities</a>
 </nav>
-<a class="vh-headbtn vh-btn-t" href="/estimate/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244,239,230,.6); background: transparent; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap">Get an estimate</a>
+<a class="vh-headbtn vh-btn-t" href="/estimate/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244,239,230,.6); background: transparent; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap"><span class="vh-hide-xs">Get an estimate</span><span class="vh-show-xs">Estimate</span></a>
+<button class="vh-menubtn" type="button" aria-expanded="false" aria-controls="vh-nav" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="vh-mb-open" d="M4 7h16M4 12h16M4 17h16"></path><path class="vh-mb-close" d="M6 6l12 12M18 6 6 18"></path></svg><span class="vh-sr">Menu</span></button>
 </header>
 <main id="main">
 <section id="contact" aria-labelledby="contact-h" style="background: #EBE3D4; padding: clamp(72px, 9cqw, 136px) clamp(20px, 5.5cqw, 80px)">
@@ -43,7 +46,7 @@
 <div style="display: flex; flex-direction: column; gap: 24px; ">
 <p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #5C544A">Contact</p>
 <h1 id="contact-h" style="margin: 0; font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: clamp(36px, 5.4cqw, 76px); line-height: 0.96; letter-spacing: -0.02em; text-transform: uppercase; text-wrap: balance">Estimate your <span style="color: #B83A0F">building's savings.</span></h1>
-<p style="margin: 0; max-width: 460px; font-size: clamp(18px, 1.6cqw, 22px); line-height: 1.5; text-wrap: pretty">Tell us about your building and your utility bills. We will size a battery system and estimate the savings. If you can, have your recent utility bills or 15-minute interval data ready. Your message goes to the Voltholm team at NOI Energy Inc.</p>
+<p style="margin: 0; max-width: 460px; font-size: clamp(18px, 1.6cqw, 22px); line-height: 1.5; text-wrap: pretty">Tell us about your building and your utility bills. We will size a battery system and estimate the savings. If you can, have your recent utility bills or 15-minute interval data ready. Your message goes to the Voltholm team.</p>
 <ol class="vh-next"><li>Send us your building details and utility bills.</li><li>We analyze your load and size a battery system.</li><li>You get a savings estimate and a proposal.</li></ol>
 <p style="margin: 0">Or email <a href="mailto:hello@voltholm.com" style="font-weight: 600; text-underline-offset: 4px">hello@voltholm.com</a></p>
 </div>

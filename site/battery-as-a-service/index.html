@@ -23,25 +23,28 @@
 <body>
 <a class="vh-skip" href="#main">Skip to content</a>
 <div class="vh-root" style="container-type: inline-size; container-name: vhpage; width: 100%; background: #F4EFE6; color: #1A1714; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: clip">
-<header class="vh-dark vh-header" style="background: #1A1714; color: #F4EFE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 5.5cqw, 80px)">
+<header class="vh-dark vh-header" id="vh-header" style="background: #1A1714; color: #F4EFE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 5.5cqw, 80px)">
 <a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
 <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#E8541C"></rect><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"></path></svg>
 <span style="font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em; color: #F4EFE6">Voltholm</span>
 </a>
-<nav class="vh-navpill" aria-label="Main" style="display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(244,239,230,.16); border-radius: 999px; background: rgba(36,32,28,.85); font-size: 15px; font-weight: 500">
+<nav class="vh-navpill" aria-label="Main" id="vh-nav" style="display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(244,239,230,.16); border-radius: 999px; background: rgba(36,32,28,.85); font-size: 15px; font-weight: 500">
 <a class="vh-navlink" href="/commercial-industrial-bess/">Commercial &amp; industrial</a>
 <a class="vh-navlink" href="/multifamily-battery-storage/">Multifamily</a>
-<a class="vh-navlink" href="/battery-as-a-service/">BaaS</a>
+<a class="vh-navlink" href="/battery-as-a-service/" aria-current="page">Zero upfront</a>
 <a class="vh-navlink" href="/calculator/">Calculator</a>
+<a class="vh-navlink" href="/markets/">Markets</a>
+<a class="vh-navlink" href="/blog/">Blog</a>
 <a class="vh-navlink" href="/utility-partners/">Utilities</a>
 </nav>
-<a class="vh-headbtn vh-btn-t" href="/estimate/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244,239,230,.6); background: transparent; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap">Get an estimate</a>
+<a class="vh-headbtn vh-btn-t" href="/estimate/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244,239,230,.6); background: transparent; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap"><span class="vh-hide-xs">Get an estimate</span><span class="vh-show-xs">Estimate</span></a>
+<button class="vh-menubtn" type="button" aria-expanded="false" aria-controls="vh-nav" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="vh-mb-open" d="M4 7h16M4 12h16M4 17h16"></path><path class="vh-mb-close" d="M6 6l12 12M18 6 6 18"></path></svg><span class="vh-sr">Menu</span></button>
 </header>
 <main id="main">
 <section class="vh-dark" style="position: relative; background-color: #1A1714; background-image: linear-gradient(rgba(244,239,230,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(244,239,230,.045) 1px, transparent 1px); background-size: 72px 72px; color: #F4EFE6; display: flex; flex-direction: column">
 <div class="vh-pagehero">
-<p class="vh-eye" style="color: #F8C9B4">Battery-as-a-Service</p>
-<h1 class="vh-h1p">Zero-CapEx <span style="color: #E8541C">Battery-as-a-Service (BaaS)</span></h1>
+<p class="vh-eye" style="color: #F8C9B4">Battery-as-a-Service (BaaS)</p>
+<h1 class="vh-h1p">Battery storage with <span style="color: #E8541C">zero upfront capital.</span></h1>
 <p class="vh-lead" style="color: #D2C9BB">Keep your capital for core real estate. Voltholm arranges the financing, then installs, insures and operates the battery system under a shared-savings or fixed-service agreement.</p>
 <div class="vh-ctas">
 <a class="vh-cta vh-btn" href="/estimate/">Get a savings estimate
@@ -61,17 +64,16 @@
 <article class="vh-tile"><p class="vh-eye">Battery-as-a-Service</p><h3 class="vh-h3">Zero CapEx</h3><p>No upfront capital. Voltholm installs, insures and operates the system under a shared-savings or fixed-service agreement, monetizing the 30% federal Section 48E credit and regional Virtual Power Plant (VPP) programs.</p></article>
 <article class="vh-tile"><p class="vh-eye">CapEx purchase</p><h3 class="vh-h3">Own the system</h3><p>Buy the system outright and claim the Section 48E Investment Tax Credit yourself, where your project is eligible.</p></article>
 </div>
-<p class="vh-note">Tax rules as we understand them on December 2, 2026. Eligibility depends on your project and on current law. Confirm with your tax advisor.</p>
 </div>
 </section>
 <section class="vh-sec vh-ink vh-dark" id="how">
 <div class="vh-in">
 <div class="vh-head">
-<p class="vh-eye">How Zero-CapEx BaaS works</p>
-<h2 class="vh-h2">No upfront CapEx. <em>Immediate net operating income lift.</em></h2>
+<p class="vh-eye">How Battery-as-a-Service works</p>
+<h2 class="vh-h2">No upfront CapEx. <em>Savings that flow to net operating income.</em></h2>
 </div>
 <div class="vh-grid">
-<div class="vh-row"><span class="vh-num">Step 01</span><h3 class="vh-h3">Load audit and sizing</h3><p class="vh-muted">We analyze 15-minute utility interval data to size an optimal 2- to 4-hour LFP battery system.</p></div>
+<div class="vh-row"><span class="vh-num">Step 01</span><h3 class="vh-h3">Load audit and sizing</h3><p class="vh-muted">We analyze 15-minute utility interval data to size an optimal 2- to 4-hour lithium iron phosphate (LFP) battery system.</p></div>
 <div class="vh-row"><span class="vh-num">Step 02</span><h3 class="vh-h3">Turnkey permitting and install</h3><p class="vh-muted">Voltholm handles engineering, utility interconnection, NFPA 855 fire permitting and outdoor NEMA 3R installation.</p></div>
 <div class="vh-row"><span class="vh-num">Step 03</span><h3 class="vh-h3">AI dispatch and revenue share</h3><p class="vh-muted">Our Energy Management System (EMS) shaves monthly peaks and dispatches into utility VPP events, splitting net savings and grid payouts with you.</p></div>
 </div>

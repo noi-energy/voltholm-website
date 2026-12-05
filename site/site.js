@@ -2,6 +2,26 @@
 (function () {
   'use strict';
 
+  // Header menu button on narrow screens. Without this script the menu stays visible.
+  var header = document.getElementById('vh-header');
+  var menuBtn = header && header.querySelector('.vh-menubtn');
+  if (menuBtn) {
+    header.classList.add('vh-js');
+    menuBtn.hidden = false;
+    var setMenu = function (open) {
+      header.classList.toggle('vh-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.querySelector('.vh-sr').textContent = open ? 'Close menu' : 'Menu';
+    };
+    menuBtn.addEventListener('click', function () { setMenu(!header.classList.contains('vh-open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('vh-open')) { setMenu(false); menuBtn.focus(); }
+    });
+    Array.prototype.forEach.call(header.querySelectorAll('.vh-navlink'), function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+  }
+
   // Rotating line in the hero. Static under reduced motion.
   var typed = document.getElementById('vh-typed');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,9 +63,31 @@
       cText.setAttribute('x', Math.max(70, Math.min(890, x)).toFixed(1));
       cText.textContent = (hour % 12 || 12) + (hour < 12 ? ' AM' : ' PM');
       cursor.setAttribute('opacity', f < 1 ? '1' : '0');
-      window.requestAnimationFrame(draw);
+      // Stop after three sweeps, on the full chart.
+      if (now - start >= 3 * (SWEEP + HOLD) - HOLD) { stopChart(); return; }
+      if (running) { frame = window.requestAnimationFrame(draw); }
     };
-    window.requestAnimationFrame(draw);
+    var running = true, frame = 0;
+    var root = document.querySelector('.vh-root');
+    var animBtn = document.querySelector('.vh-anim');
+    var stopChart = function () {
+      running = false;
+      if (frame) { window.cancelAnimationFrame(frame); }
+      clip.setAttribute('width', '848');
+      cursor.setAttribute('opacity', '0');
+    };
+    frame = window.requestAnimationFrame(draw);
+    // Pause control: stops the chart sweep and the ticker below the hero.
+    if (animBtn && root) {
+      animBtn.hidden = false;
+      animBtn.addEventListener('click', function () {
+        var paused = animBtn.getAttribute('aria-pressed') !== 'true';
+        animBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        animBtn.textContent = paused ? 'Play animation' : 'Pause animation';
+        root.classList.toggle('vh-still', paused);
+        if (paused) { stopChart(); } else if (!running) { running = true; start = 0; frame = window.requestAnimationFrame(draw); }
+      });
+    }
   }
 
   // Savings calculator: runs in the browser on the visitor's own numbers. Nothing is sent
