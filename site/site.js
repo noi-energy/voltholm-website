@@ -135,6 +135,135 @@
     });
   }
 
+  // Utility page: one feeder, four sites, a fleet that charges overnight and discharges at the peak.
+  var feeder = document.getElementById('vh-feeder');
+  if (feeder) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var el = function (tag, attrs, parent) {
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs) { n.setAttribute(k, attrs[k]); }
+      if (parent) { parent.appendChild(n); }
+      return n;
+    };
+    var wire = document.getElementById('vh-fwire');
+    var wlen = wire.getTotalLength();
+    var batts = document.getElementById('vh-batts');
+    var wp = document.getElementById('vh-wpulses');
+    var siteX = [380, 630, 868, 1094];
+    var BT = 322, BH = 56, TOPY = 152;
+    var sites = siteX.map(function (x) {
+      var g = el('g', {}, batts);
+      el('line', { x1: x, y1: TOPY, x2: x, y2: BT, stroke: '#F4EFE6', 'stroke-width': 1, 'stroke-dasharray': '3 5', 'stroke-opacity': 0.6 }, g);
+      el('rect', { x: x - 18, y: BT, width: 36, height: BH, rx: 6, fill: '#1A1714', stroke: '#F4EFE6', 'stroke-width': 2 }, g);
+      el('rect', { x: x - 6, y: BT - 5, width: 12, height: 5, rx: 1.5, fill: '#F4EFE6' }, g);
+      var lvl = el('rect', { x: x - 12, y: BT + 6, width: 24, height: BH - 12, rx: 2, fill: '#E8541C' }, g);
+      var dots = [0, 1, 2].map(function () { return el('circle', { r: 4, fill: '#E8541C', cx: x, cy: TOPY, opacity: 0 }, g); });
+      return { x: x, lvl: lvl, dots: dots };
+    });
+    var pulses = [0, 1, 2, 3, 4].map(function () { return el('circle', { r: 4.5, fill: '#E8541C', opacity: 0 }, wp); });
+    var clock = document.getElementById('vh-fclock'), stat = document.getElementById('vh-fstat'), sub = document.getElementById('vh-fsub');
+    var gfill = document.getElementById('vh-gfill'), gstate = document.getElementById('vh-gstate');
+    var chips = feeder.querySelectorAll('[data-jump]');
+    var play = document.getElementById('vh-fplay');
+    var lerp = function (a, b, f) { return a + (b - a) * Math.max(0, Math.min(1, f)); };
+    var ease = function (f) { f = Math.max(0, Math.min(1, f)); return f * f * (3 - 2 * f); };
+    var hourLabel = function (h) { h = Math.floor(((h % 24) + 24) % 24); return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); };
+    var CYCLE = 18000;
+
+    // p runs 0..1 through one day. Returns everything the frame needs.
+    var stateAt = function (p) {
+      if (p < 0.38) {            // overnight: charge
+        var f = p / 0.38;
+        return { phase: 0, hour: lerp(23, 30, f), level: lerp(0.18, 1, ease(f)), load: 0.34, flow: 1,
+          stat: 'OFF-PEAK', sub: 'FLEET CHARGING FROM SPARE CAPACITY', g: 'BELOW LIMIT' };
+      }
+      if (p < 0.56) {            // day: load climbs
+        var f2 = (p - 0.38) / 0.18;
+        return { phase: 1, hour: lerp(10, 16.9, f2), level: 1, load: lerp(0.34, 0.97, ease(f2)), flow: 0,
+          stat: 'LOAD RISING', sub: f2 > 0.7 ? 'FEEDER NEAR ITS LIMIT' : 'BATTERIES FULL AND STANDING BY', g: f2 > 0.7 ? 'NEAR LIMIT' : 'RISING' };
+      }
+      if (p < 0.9) {             // peak: dispatch
+        var f3 = (p - 0.56) / 0.34;
+        return { phase: 2, hour: lerp(17, 21.9, f3), level: lerp(1, 0.18, ease(f3)), load: lerp(0.97, 0.74, ease(f3 * 4)), flow: -1,
+          stat: 'PEAK EVENT', sub: f3 < 0.18 ? 'UTILITY DISPATCHES THE FLEET' : 'BATTERIES SERVE THEIR BUILDINGS', g: 'HELD UNDER LIMIT' };
+      }
+      var f4 = (p - 0.9) / 0.1; // evening wind-down
+      return { phase: 3, hour: lerp(22, 23, f4), level: 0.18, load: lerp(0.74, 0.34, ease(f4)), flow: 0,
+        stat: 'PEAK PASSED', sub: 'METERED RESULTS SENT TO THE UTILITY', g: 'BELOW LIMIT' };
+    };
+
+    var render = function (p, now) {
+      var s = stateAt(p);
+      feeder.setAttribute('data-phase', ['charge', 'rising', 'peak', 'after'][s.phase]);
+      clock.textContent = hourLabel(s.hour);
+      stat.textContent = s.stat; sub.textContent = s.sub; gstate.textContent = s.g;
+      gfill.setAttribute('width', (360 * s.load).toFixed(1));
+      gfill.setAttribute('fill', s.load > 0.85 ? '#E8541C' : (s.phase === 2 ? '#F8C9B4' : '#ADA392'));
+      wire.style.stroke = s.load > 0.85 ? '#E8541C' : '';
+      var inner = BH - 12;
+      sites.forEach(function (st, i) {
+        var h = inner * s.level;
+        st.lvl.setAttribute('height', h.toFixed(1));
+        st.lvl.setAttribute('y', (BT + 6 + inner - h).toFixed(1));
+        st.dots.forEach(function (d, j) {
+          if (!s.flow) { d.setAttribute('opacity', 0); return; }
+          var t = ((now / 1400) + j / 3 + i * 0.13) % 1;
+          if (s.flow < 0) { t = 1 - t; }
+          d.setAttribute('cy', (TOPY + (BT - TOPY) * t).toFixed(1));
+          d.setAttribute('opacity', (Math.sin(Math.PI * t) * 0.95).toFixed(2));
+        });
+      });
+      pulses.forEach(function (d, k) {
+        if (s.phase === 2 || s.phase === 3) { d.setAttribute('opacity', 0); return; }
+        var t = ((now / 5200) + k / pulses.length) % 1;
+        var pt = wire.getPointAtLength(wlen * t);
+        d.setAttribute('cx', pt.x.toFixed(1)); d.setAttribute('cy', pt.y.toFixed(1));
+        d.setAttribute('opacity', s.phase === 1 ? 1 : 0.85);
+      });
+      for (var c = 0; c < chips.length; c++) {
+        var on = (s.phase === 0 && c === 0) || (s.phase === 1 && c === 1) || (s.phase >= 2 && c === 2);
+        chips[c].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    };
+
+    var running = !reduce, offset = 0, pausedAt = reduce ? 0.7 : 0, last = 0;
+    var frame = function (now) {
+      last = now;
+      var p = running ? ((now - offset) % CYCLE) / CYCLE : pausedAt;
+      render(p, running ? now : 600);
+      if (running) { window.requestAnimationFrame(frame); }
+    };
+    var setPlay = function (on) {
+      running = on;
+      play.textContent = on ? 'Pause' : 'Play';
+      play.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) { offset = performance.now() - pausedAt * CYCLE; window.requestAnimationFrame(frame); }
+      else { frame(last); }
+    };
+    play.addEventListener('click', function () {
+      if (running) { pausedAt = ((performance.now() - offset) % CYCLE) / CYCLE; }
+      setPlay(!running);
+    });
+    for (var c2 = 0; c2 < chips.length; c2++) {
+      chips[c2].addEventListener('click', function () {
+        var j = parseFloat(this.getAttribute('data-jump'));
+        pausedAt = j + (j === 0 ? 0.3 : j < 0.5 ? 0.12 : 0.12);
+        if (running) { offset = performance.now() - pausedAt * CYCLE; } else { frame(last); }
+      });
+    }
+    if (reduce) { play.textContent = 'Play'; play.setAttribute('aria-pressed', 'false'); }
+    // Pause off-screen to save battery.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting && running) { pausedAt = ((performance.now() - offset) % CYCLE) / CYCLE; running = false; feeder._auto = true; }
+          else if (e.isIntersecting && feeder._auto) { feeder._auto = false; setPlay(true); }
+        });
+      }).observe(feeder);
+    }
+    window.requestAnimationFrame(frame);
+  }
+
   // Contact form: posts JSON to data-endpoint, or opens the visitor's email app when none is set.
   var form = document.querySelector('form.vh-lead');
   if (!form) { return; }
@@ -151,6 +280,11 @@
       sessionStorage.removeItem('vh-calc');
     }
   } catch (e) { /* storage blocked: nothing to prefill */ }
+
+  // Prefill from a link such as /estimate/?interest=utility.
+  if (/[?&]interest=utility\b/.test(location.search) && form.elements.interest) {
+    form.elements.interest.value = 'Utility grid services';
+  }
 
   function say(kind, text) {
     status.setAttribute('data-kind', kind);

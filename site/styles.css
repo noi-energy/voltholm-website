@@ -238,3 +238,35 @@ a{color:inherit}a:hover{color:inherit}
 .vh-offices address{font-style:normal;color:#D2C9BB;line-height:1.55}
 .vh-offices strong{display:block;margin-bottom:4px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#F8C9B4}
 @container vhpage (max-width:960px){.vh-art{grid-template-columns:minmax(0,1fr)}.vh-art>aside{position:static}}
+
+/* Utility partners: feeder scene, benefits, dispatch-day chart. */
+.vh-feeder{margin:0;width:100%;max-width:1440px;align-self:center;padding:0 clamp(12px,3cqw,48px) clamp(28px,3cqw,48px);display:flex;flex-direction:column;gap:12px}
+.vh-fscene{display:block;width:100%;height:auto}
+.vh-fclock{font-family:"Tomato Grotesk Web",Inter,sans-serif;font-weight:600;font-size:40px;letter-spacing:-.01em;fill:#F4EFE6;font-variant-numeric:tabular-nums}
+#vh-feeder[data-phase="peak"] #vh-fstat,#vh-feeder[data-phase="rising"] #vh-fstat{fill:#E8541C}
+#vh-fwire{transition:stroke .4s ease}
+#vh-gfill{transition:fill .4s ease}
+.vh-fcap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:0 clamp(8px,2cqw,32px)}
+.vh-fctrl{display:flex;flex-wrap:wrap;gap:8px}
+.vh-chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(244,239,230,.35);background:transparent;color:#F4EFE6;font:500 15px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease}
+.vh-chip:hover{background:rgba(244,239,230,.12)}
+.vh-chip[aria-pressed="true"]{background:#E8541C;border-color:#E8541C;color:#1A1714}
+.vh-chip-play,.vh-chip-play[aria-pressed]{background:transparent;color:#F8C9B4;border-color:#F8C9B4}
+.vh-chip-play[aria-pressed]:hover{background:rgba(248,201,180,.14)}
+.vh-feeder .vh-note{color:#ADA392}
+.vh-icon{width:36px;height:36px;fill:none;stroke:#B83A0F;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vh-ticks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;border-top:1px solid #E5DCC8;padding-top:16px}
+.vh-ticks li{position:relative;padding-left:26px}
+.vh-ticks li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid #B83A0F;border-bottom:2px solid #B83A0F;transform:rotate(-45deg)}
+.vh-day{margin:0;padding:clamp(16px,2cqw,28px);border:1px solid rgba(244,239,230,.16);border-radius:16px;background:#24201C;display:flex;flex-direction:column;gap:16px}
+.vh-day svg{display:block;width:100%;height:auto}
+.vh-legend{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font-size:15px;color:#D2C9BB}
+.vh-legend span{display:inline-flex;align-items:center;gap:10px}
+.vh-legend i{display:inline-block;width:28px;height:3px;border-radius:2px}
+.vh-legend .vh-note{margin-left:auto}
+.vh-ustats strong{font-variant-numeric:tabular-nums}
+@container vhpage (max-width:860px){
+.vh-fclock{font-size:48px}
+.vh-legend .vh-note{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){#vh-fwire,#vh-gfill,.vh-chip{transition:none}}
