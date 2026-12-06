@@ -387,3 +387,7 @@ a{color:inherit}a:hover{color:inherit}
 .vh-ring2{opacity:0}
 .vh-g-fill,.vh-itile,.vh-glist a{transition:none}
 }
+/* Logo: custom Linked VOLTHOLM wordmark (img/brand). Header and footer at 26px tall; giant footer mark spans the footer. */
+.vh-logo{display:block;height:26px;width:auto}
+.vh-bigmark{display:block;width:100%;height:auto;margin:clamp(32px,3cqw,48px) 0 0;padding-bottom:clamp(12px,1.2cqw,20px)}
+@media (max-width:420px){.vh-logo{height:20px}}
