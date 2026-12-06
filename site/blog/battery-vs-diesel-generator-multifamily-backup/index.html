@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery vs Generator for Multifamily Backup | Voltholm</title>
+<meta name="description" content="Battery vs diesel generator for multifamily backup: runtime, EPA limits on emergency engines, NYC filing rules, and when a battery or a hybrid makes sense.">
+<link rel="canonical" href="https://voltholm.com/blog/battery-vs-diesel-generator-multifamily-backup/">
+<meta name="theme-color" content="#1A1714">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Voltholm">
+<meta property="og:title" content="Battery vs Generator for Multifamily Backup | Voltholm">
+<meta property="og:description" content="Battery vs diesel generator for multifamily backup: runtime, EPA limits on emergency engines, NYC filing rules, and when a battery or a hybrid makes sense.">
+<meta property="og:url" content="https://voltholm.com/blog/battery-vs-diesel-generator-multifamily-backup/">
+<meta property="og:image" content="https://voltholm.com/img/og.png">
+<meta property="og:image:alt" content="Voltholm: battery storage for commercial and multifamily buildings">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/tomato-grotesk-semibold.bac6e684.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=d5eef52573">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://voltholm.com/#org", "name": "Voltholm", "url": "https://voltholm.com/", "description": "Voltholm provides behind-the-meter battery energy storage systems (BESS) and Battery-as-a-Service for commercial, industrial and multifamily properties. A NOI Energy Inc. company.", "parentOrganization": {"@type": "Organization", "name": "NOI Energy Inc.", "url": "https://noi.ventures/"}, "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "State", "name": "New York"}, {"@type": "State", "name": "Massachusetts"}, {"@type": "State", "name": "Connecticut"}, {"@type": "State", "name": "Florida"}], "knowsAbout": ["Battery energy storage systems", "Battery-as-a-Service", "Peak shaving", "Demand charge reduction", "Virtual power plants"], "logo": {"@type": "ImageObject", "url": "https://voltholm.com/img/logo.png", "width": 512, "height": 512}, "image": "https://voltholm.com/img/og.png", "email": "hello@voltholm.com", "address": {"@type": "PostalAddress", "streetAddress": "249 Castle Ave", "addressLocality": "Fairfield", "addressRegion": "CT", "postalCode": "06825", "addressCountry": "US"}, "location": [{"@type": "Place", "name": "Voltholm Connecticut headquarters", "address": {"@type": "PostalAddress", "streetAddress": "249 Castle Ave", "addressLocality": "Fairfield", "addressRegion": "CT", "postalCode": "06825", "addressCountry": "US"}}, {"@type": "Place", "name": "Voltholm Florida office", "address": {"@type": "PostalAddress", "streetAddress": "1200 N Federal Hwy, Suite 300", "addressLocality": "Boca Raton", "addressRegion": "FL", "postalCode": "33432", "addressCountry": "US"}}, {"@type": "Place", "name": "Voltholm California office", "address": {"@type": "PostalAddress", "streetAddress": "4210 Del Rey Ave", "addressLocality": "Marina Del Rey", "addressRegion": "CA", "postalCode": "90292", "addressCountry": "US"}}]}, {"@type": "BlogPosting", "headline": "Battery or Diesel Generator? Backup Power Options for Multifamily Buildings", "description": "Battery vs diesel generator for multifamily backup: runtime, EPA limits on emergency engines, NYC filing rules, and when a battery or a hybrid makes sense.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Voltholm", "url": "https://voltholm.com/"}, "publisher": {"@id": "https://voltholm.com/#org"}, "mainEntityOfPage": "https://voltholm.com/blog/battery-vs-diesel-generator-multifamily-backup/", "image": "https://voltholm.com/img/og.png", "articleSection": "Multifamily", "inLanguage": "en-US"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a battery replace a backup generator in an apartment building?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes, for short outages and a defined set of critical loads. For multi-day outages or code-required life-safety loads, most buildings keep a generator, and your engineer decides what a battery may serve."}}, {"@type": "Question", "name": "Can a diesel generator be used to lower demand charges?", "acceptedAnswer": {"@type": "Answer", "text": "Not as an emergency unit. Federal rules at 40 CFR 60.4211(f) and 63.6640(f) bar emergency engines from peak shaving, and NYC DEP says generators in peak shaving or demand response programs are not emergency units."}}, {"@type": "Question", "name": "How long can a battery back up a building?", "acceptedAnswer": {"@type": "Answer", "text": "Usable battery energy in kWh divided by the backed-up load in kW. Larger loads shorten the time."}}, {"@type": "Question", "name": "Does a generator need a permit in New York City?", "acceptedAnswer": {"@type": "Answer", "text": "Per DEP's filing sheet revised March 2026, emergency generators of 40 kW or more must register, and stationary generators of 450 kW or more need a work permit and certificate to operate."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://voltholm.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://voltholm.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Battery vs Generator for Multifamily Backup", "item": "https://voltholm.com/blog/battery-vs-diesel-generator-multifamily-backup/"}]}]}</script>
+</head>
+<body>
+<a class="vh-skip" href="#main">Skip to content</a>
+<div class="vh-root" style="container-type: inline-size; container-name: vhpage; width: 100%; background: #F4EFE6; color: #1A1714; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: clip">
+<header class="vh-dark vh-header" id="vh-header" style="background: #1A1714; color: #F4EFE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 5.5cqw, 80px)">
+<a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#E8541C"></rect><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"></path></svg>
+<span style="font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em; color: #F4EFE6">Voltholm</span>
+</a>
+<nav class="vh-navpill" aria-label="Main" id="vh-nav" style="display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(244,239,230,.16); border-radius: 999px; background: rgba(36,32,28,.85); font-size: 15px; font-weight: 500">
+<a class="vh-navlink" href="/commercial-industrial-bess/">Commercial &amp; industrial</a>
+<a class="vh-navlink" href="/multifamily-battery-storage/">Multifamily</a>
+<a class="vh-navlink" href="/battery-as-a-service/">Zero upfront</a>
+<a class="vh-navlink" href="/calculator/">Calculator</a>
+<a class="vh-navlink" href="/markets/">Markets</a>
+<a class="vh-navlink" href="/blog/" aria-current="page">Blog</a>
+<a class="vh-navlink" href="/utility-partners/">Utilities</a>
+</nav>
+<a class="vh-headbtn vh-btn-t" href="/estimate/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244,239,230,.6); background: transparent; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap"><span class="vh-hide-xs">Get an estimate</span><span class="vh-show-xs">Estimate</span></a>
+<button class="vh-menubtn" type="button" aria-expanded="false" aria-controls="vh-nav" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="vh-mb-open" d="M4 7h16M4 12h16M4 17h16"></path><path class="vh-mb-close" d="M6 6l12 12M18 6 6 18"></path></svg><span class="vh-sr">Menu</span></button>
+</header>
+<main id="main">
+<section class="vh-dark" style="position: relative; background-color: #1A1714; background-image: linear-gradient(rgba(244,239,230,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(244,239,230,.045) 1px, transparent 1px); background-size: 72px 72px; color: #F4EFE6; display: flex; flex-direction: column">
+<div class="vh-pagehero">
+<nav class="vh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Battery vs Generator for Multifamily Backup</li></ol></nav>
+<p class="vh-eye" style="color: #F8C9B4">Multifamily</p>
+<h1 class="vh-h1p">Battery or Diesel Generator? Backup Power Options for Multifamily Buildings</h1>
+<p class="vh-lead" style="color: #D2C9BB">Most multifamily owners think of backup power as a generator in the basement. A battery can do part of that job, and it can lower the electric bill the rest of the year. Here is how the two compare, and where each one fits.</p>
+<p class="vh-meta">December 6, 2026 &middot; 7 min read &middot; Voltholm team</p>
+
+</div>
+</section>
+<section class="vh-sec vh-paper" style="padding-top: clamp(48px, 6cqw, 88px)">
+<div class="vh-in">
+<div class="vh-art">
+<article class="vh-post">
+<div class="vh-take"><p>Key takeaways</p><ul><li>A generator runs as long as it has fuel. A battery runs as long as its stored energy lasts, so it suits short outages and critical loads unless it is sized large or paired with solar or a generator.</li><li>Under federal rules, an emergency diesel engine may run up to 100 hours a year for maintenance and testing, and may not be used for peak shaving. A battery can shave peaks every day.</li><li>In New York City, emergency generators of 40 kW or more must register with DEP, per DEP's filing sheet revised March 2026.</li><li>Code-required life-safety power has its own rules. Your engineer decides what a battery may serve and what must stay on a generator.</li></ul></div>
+<p>Backup power for an apartment or condo building usually means keeping a few things running: hallway and stair lighting, an elevator, water pumps, boiler controls, security and the fire alarm panel. For decades the default answer has been a diesel generator. Batteries now offer a second option, with different strengths. This guide compares them in plain terms and lists the rules that shape the choice in our markets.</p>
+<h2>What each one does well</h2>
+<div class="vh-tablewrap"><table><thead><tr><th>Question</th><th>Diesel generator</th><th>Battery</th></tr></thead><tbody>
+<tr><td>How long it runs</td><td>As long as fuel lasts and is resupplied</td><td>As long as stored energy lasts, unless recharged by solar or a generator</td></tr>
+<tr><td>How fast it responds</td><td>Starts after the outage is detected, then transfers</td><td>Can respond almost immediately, depending on the system design</td></tr>
+<tr><td>Use on normal days</td><td>Sits idle apart from testing</td><td>Can cut demand charges and join utility programs</td></tr>
+<tr><td>On site</td><td>Fuel storage, exhaust, noise and regular test runs</td><td>No fuel or exhaust; fire code clearances and permits</td></tr>
+<tr><td>Upkeep</td><td>Exercise runs, fuel care, engine service</td><td>Monitoring, software and periodic inspection</td></tr>
+</tbody></table></div>
+<p>The short version: a generator is built for long outages. A battery is built to work every day and cover shorter outages or a defined set of critical loads. Many buildings are best served by both.</p>
+<h2>The rule that keeps generators idle</h2>
+<p>A battery's everyday value comes from <a href="/blog/peak-shaving-vs-load-shifting/">peak shaving</a>: discharging during the building's busiest minutes to lower the demand charge. A diesel emergency generator cannot do that job under federal rules.</p>
+<p>The EPA's rules for stationary emergency engines, at 40 CFR 60.4211(f) and 63.6640(f), say there is "no time limit on the use of emergency stationary ICE in emergency situations." Outside emergencies, the engine may run up to 100 hours per calendar year for maintenance checks and readiness testing. Up to 50 hours a year of non-emergency use are allowed, but they count within the 100, and they may not be used for peak shaving or non-emergency demand response, with a narrow exception for dispatch by the local grid operator to prevent local voltage collapse or line overloads. New York City's DEP adds its own line: "Generators that participate in demand response or peak shaving programs are not defined as emergency units."</p>
+<p>So a generator is insurance you pay for and rarely use. A battery can earn its keep between outages, which is why it changes the backup conversation.</p>
+<h2>How long a battery can back up a building</h2>
+<p>Runtime is simple arithmetic: usable kWh divided by the load in kW. The hard part is choosing the load.</p>
+<p>In formula terms: backup hours = usable battery energy (kWh) / critical load (kW). Add an elevator or a large pump to the critical load, and the hours fall. Back up only lighting, controls and security, and they rise.</p>
+<p>Three trade-offs follow:</p>
+<ul>
+<li><strong>Energy held for backup is energy not used for peak shaving.</strong> The controls keep a reserve, and a larger reserve means lower bill savings. See our post on <a href="/blog/battery-sizing-2-hour-vs-4-hour-demand-charges/">battery sizing</a>.</li>
+<li><strong>Critical loads need their own wiring.</strong> Usually a separate panel that the battery can island when the grid is down.</li>
+<li><strong>Long outages need a recharge source.</strong> Solar or a generator can recharge a battery during a multi-day outage. A battery alone cannot.</li>
+</ul>
+<aside class="vh-leadbox" aria-label="Get a savings estimate">
+<p class="vh-lbh">Could a battery cut your bill and back up your common areas?</p>
+<p class="vh-lbt">Enter three numbers from your utility bill. The calculator runs in your browser. Or send us your bills and we size the system for you, with zero upfront capital under Battery-as-a-Service.</p>
+<div class="vh-ctas">
+<a class="vh-cta vh-btn" href="/calculator/">Calculate your savings
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="vh-cta2" href="/estimate/">Get a savings estimate</a>
+</div>
+</aside>
+<h2>Code-required emergency power is a separate question</h2>
+<p>Some backup loads are optional. Others are required by the building or fire code, such as emergency lighting and fire alarm power in many buildings. Required systems must meet specific standards, and they are tested and inspected on a schedule.</p>
+<p>In New York City, for example, the Fire Code says emergency power systems "shall be maintained in accordance with NFPA 110", as modified by the code, "and NFPA 111", and tested under load. NFPA 110 covers emergency and standby generator systems. NFPA 111 covers stored electrical energy systems, which is where batteries fall. Whether a battery may serve a required load in your building depends on the code path your engineer uses and what the authority having jurisdiction accepts. Do not assume a battery replaces an existing life-safety generator. Assume it adds to it, until your engineer says otherwise.</p>
+<h2>Permits and filings</h2>
+<p><strong>Generators in New York City.</strong> DEP's filing sheet, revised March 2026, says emergency and portable generators of 40 kW or more must register, and stationary generators of 450 kW or more need a work permit and certificate to operate. Generators under 40 kW (50 hp) do not file. Registration lasts up to three years and requires a smoke test, and the sheet lists registration fees of $110 for 40 to under 100 kW, $190 for 100 to under 280 kW and $345 for 280 to under 1,000 kW per unit. Fuel storage carries its own fire code rules.</p>
+<p><strong>Batteries.</strong> Outdoor and indoor battery systems are permitted under the state or city fire code, which in our markets draws on NFPA 855 or the International Fire Code. In New York City, each battery product needs an FDNY Certificate of Approval, and larger systems need FDNY inspection and an operating permit. Our <a href="/blog/nfpa-855-fire-code-commercial-battery-permitting/">NFPA 855 permitting guide</a> covers the steps.</p>
+<p>A note for Florida readers: an older Florida statute once required certain multifamily buildings of 75 feet or more to have an elevator able to run on alternate power. The current text of that section, section 553.509 of the 2026 Florida Statutes, no longer contains that requirement. Check your local code and your insurer's requirements before you plan around any rule.</p>
+<h2>When a battery, a generator or both makes sense</h2>
+<ul>
+<li><strong>Battery first:</strong> your common-area meter has a demand charge, outages are usually short, and the loads you most need are lighting, controls, security and small pumps.</li>
+<li><strong>Generator first:</strong> you need multi-day coverage for large loads such as elevators and domestic water pumps, and your bill offers little for a battery to cut.</li>
+<li><strong>Both:</strong> keep or install a generator for long outages and code-required loads, and add a battery to cut bills every day and carry the critical panel through short outages without starting the engine.</li>
+</ul>
+<p>Our post <a href="/blog/multifamily-battery-storage-common-area-backup/">Should your multifamily building add battery storage?</a> covers the bill questions in detail.</p>
+<h2>How Voltholm helps and what to do next</h2>
+<p>Voltholm installs and operates behind-the-meter batteries for <a href="/multifamily-battery-storage/">multifamily</a> and <a href="/commercial-industrial-bess/">commercial</a> properties, with zero upfront capital under <a href="/battery-as-a-service/">Battery-as-a-Service</a>. We start with your bills and a list of the loads you want covered, and we tell you in writing whether a battery, a generator or both fits. Try the <a href="/calculator/">savings calculator</a>, or <a href="/estimate/">request a savings estimate</a>.</p>
+<h2>Frequently asked questions</h2>
+<div class="vh-faqs">
+<details class="vh-faq"><summary>Can a battery replace a backup generator in an apartment building?</summary><p>Sometimes, for short outages and a defined set of critical loads. For multi-day outages or code-required life-safety loads, most buildings keep a generator, and your engineer decides what a battery may serve.</p></details>
+<details class="vh-faq"><summary>Can a diesel generator be used to lower demand charges?</summary><p>Not as an emergency unit. Federal rules at 40 CFR 60.4211(f) and 63.6640(f) bar emergency engines from peak shaving, and NYC DEP says generators in peak shaving or demand response programs are not emergency units.</p></details>
+<details class="vh-faq"><summary>How long can a battery back up a building?</summary><p>Usable battery energy in kWh divided by the backed-up load in kW. Larger loads shorten the time.</p></details>
+<details class="vh-faq"><summary>Does a generator need a permit in New York City?</summary><p>Per DEP's filing sheet revised March 2026, emergency generators of 40 kW or more must register, and stationary generators of 450 kW or more need a work permit and certificate to operate.</p></details>
+</div>
+<h2>Sources</h2>
+<ol class="vh-src">
+<li><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-IIII/section-60.4211" rel="noopener">eCFR, 40 CFR 60.4211, Subpart IIII</a>. eCFR current as of December 1, 2026; section last amended August 10, 2022</li>
+<li><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-ZZZZ/section-63.6640" rel="noopener">eCFR, 40 CFR 63.6640, Subpart ZZZZ</a>. eCFR current as of December 1, 2026; section last amended August 10, 2022</li>
+<li><a href="https://www.nyc.gov/assets/dep/downloads/pdf/air/cats/cats-engines-generators-turbines-determination-filing-requirements-nyc.pdf" rel="noopener">NYC DEP, engines, generators and turbines: filing requirements</a>. Revised March 2026</li>
+<li><a href="https://www.nyc.gov/assets/fdny/downloads/pdf/about/chapter-6-2022.pdf" rel="noopener">FDNY, Fire Code Chapter 6, 2022 edition</a>. Sections FC 604.2 and 604.4</li>
+<li><a href="https://www.nyc.gov/assets/fdny/downloads/pdf/business/ess-equipment-approval-installation-guide.pdf" rel="noopener">FDNY, energy storage systems equipment approval and installation guide</a>. Guide issued April 25, 2025</li>
+<li><a href="https://www.flsenate.gov/Laws/Statutes/2026/553.509" rel="noopener">Florida Statutes 2026, section 553.509</a>. Compared with the 2010 text of the same section</li>
+</ol>
+<p class="vh-note">Written by the Voltholm team. Rules as we understand them on December 6, 2026. This is general information, not engineering or legal advice. Confirm with a licensed engineer and the authority having jurisdiction before you rely on it.</p>
+</article>
+<aside aria-label="Next steps">
+<div class="vh-side">
+<p class="vh-eye">Zero upfront capital</p>
+<p class="vh-h3">See your savings in two minutes.</p>
+<p class="vh-muted">Use the numbers on your own bill. Nothing is sent unless you choose to.</p>
+<a class="vh-cta vh-btn" href="/calculator/">Calculate your savings <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="vh-tlink" href="/estimate/">Or request an estimate <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<section class="vh-sec vh-deep">
+<div class="vh-in">
+<div class="vh-head">
+<p class="vh-eye">Keep reading</p>
+<h2 class="vh-h2">More guides <em>for owners.</em></h2>
+</div>
+<div class="vh-grid">
+<article class="vh-tile vh-postcard">
+<span class="vh-pill">Multifamily</span>
+<h3 class="vh-h3"><a href="/blog/multifamily-battery-storage-common-area-backup/">Should Your Multifamily Building Add Battery Storage? Three Questions to Ask</a></h3>
+<p class="vh-muted">Should your multifamily building add battery storage? Three questions on rates, demand charges and backup power, plus LL97 and BERDO context.</p>
+<p class="vh-meta">December 3, 2026 &middot; 4 min read</p>
+</article>
+<article class="vh-tile vh-postcard">
+<span class="vh-pill">Demand charges</span>
+<h3 class="vh-h3"><a href="/blog/florida-commercial-battery-storage/">Florida Commercial Battery Storage: Demand Charges, Hurricanes and Backup Power</a></h3>
+<p class="vh-muted">Florida commercial battery storage: FPL, Duke Energy Florida and TECO demand charges, hurricane backup, assisted living rules and incentives.</p>
+<p class="vh-meta">December 3, 2026 &middot; 4 min read</p>
+</article>
+<article class="vh-tile vh-postcard">
+<span class="vh-pill">Multifamily</span>
+<h3 class="vh-h3"><a href="/blog/multifamily-ev-charging-battery-buffer/">EV Charging at Multifamily Properties: How a Battery Buffers the Load</a></h3>
+<p class="vh-muted">Adding EV chargers at a multifamily property? See how a battery can buffer charger load, where it may avoid a service upgrade, and the 30C credit end date.</p>
+<p class="vh-meta">December 3, 2026 &middot; 4 min read</p>
+</article>
+</div>
+</div>
+</section>
+<section class="vh-sec vh-deep">
+<div class="vh-in" style="gap: 32px">
+<h2 class="vh-h2">Pay less for power. <em>Start with your bills.</em></h2>
+<ul class="vh-proof">
+<li><strong>Zero upfront capital</strong><span>Under Battery-as-a-Service</span></li>
+<li><strong>Installed and operated</strong><span>By Voltholm, end to end</span></li>
+<li><strong>Built for your asset class</strong><span>Commercial, industrial and multifamily</span></li>
+</ul>
+<div class="vh-ctas">
+<a class="vh-cta vh-btn" href="/estimate/">Get a savings estimate
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="vh-cta2" href="/calculator/">Calculate your savings</a>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="vh-dark" style="background: #1A1714; color: #F4EFE6; padding: clamp(56px, 6cqw, 88px) clamp(20px, 5.5cqw, 80px) 0">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#E8541C"></rect><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"></path></svg>
+<span style="font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em">Voltholm</span>
+</a>
+<p style="margin: 0; max-width: 320px; color: #D2C9BB">Zero-CapEx battery energy storage for commercial, industrial and multifamily properties. A NOI Energy Inc. company.</p>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D2C9BB">Voltholm</p>
+<a class="vh-flink" href="/commercial-industrial-bess/" style="min-height: 44px; display: inline-flex; align-items: center">Commercial &amp; industrial BESS</a>
+<a class="vh-flink" href="/multifamily-battery-storage/" style="min-height: 44px; display: inline-flex; align-items: center">Multifamily battery storage</a>
+<a class="vh-flink" href="/battery-as-a-service/" style="min-height: 44px; display: inline-flex; align-items: center">Battery-as-a-Service</a>
+<a class="vh-flink" href="/calculator/" style="min-height: 44px; display: inline-flex; align-items: center">Savings calculator</a>
+<a class="vh-flink" href="/markets/" style="min-height: 44px; display: inline-flex; align-items: center">Markets</a>
+<a class="vh-flink" href="/blog/" style="min-height: 44px; display: inline-flex; align-items: center">Blog</a>
+<a class="vh-flink" href="/#faq" style="min-height: 44px; display: inline-flex; align-items: center">FAQ</a>
+<a class="vh-flink" href="/utility-partners/" style="min-height: 44px; display: inline-flex; align-items: center">For utilities</a>
+<a class="vh-flink" href="/#noi" style="min-height: 44px; display: inline-flex; align-items: center">About</a>
+<a class="vh-flink" href="/estimate/" style="min-height: 44px; display: inline-flex; align-items: center">Contact</a>
+</nav>
+</div>
+<div class="vh-offices" aria-label="Offices">
+<address><strong>Connecticut headquarters</strong>249 Castle Ave<br>Fairfield, CT 06825</address>
+<address><strong>Florida office</strong>1200 N Federal Hwy, Suite 300<br>Boca Raton, FL 33432</address>
+<address><strong>California office</strong>4210 Del Rey Ave<br>Marina Del Rey, CA 90292</address>
+</div>
+<p style="margin: 0; color: #D2C9BB; line-height: 1.6"><strong style="color: #F4EFE6">Part of NOI Energy Inc.</strong> <a class="vh-flink" href="https://noi.ventures" style="color: #F8C9B4">noi.ventures</a> &middot; We lower what properties pay for energy, turn the savings into operating profit and show the math behind every number.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #D2C9BB">&copy; 2026 NOI Energy Inc. All rights reserved.</p>
+</div>
+<p aria-hidden="true" style="margin: clamp(32px, 3cqw, 48px) 0 0; font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 16.4cqw; line-height: 0.78; letter-spacing: -0.03em; text-transform: uppercase; text-align: center; white-space: nowrap; color: #F4EFE6; padding-bottom: 0.06em">Voltholm</p>
+</footer>
+</div>
+<script src="/site.js?v=d5eef52573" defer></script>
+</body>
+</html>
+
