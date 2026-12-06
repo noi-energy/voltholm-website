@@ -387,3 +387,5 @@ a{color:inherit}a:hover{color:inherit}
 .vh-ring2{opacity:0}
 .vh-g-fill,.vh-itile,.vh-glist a{transition:none}
 }
+/* Wordmark: the logo is the word, set exactly like the giant footer VOLTHOLM (Tomato Grotesk 600, caps, -0.03em). */
+.vh-wordmark{font-family:"Tomato Grotesk Web",Inter,sans-serif;font-weight:600;font-size:26px;line-height:1;letter-spacing:-.03em;text-transform:uppercase;color:#F4EFE6}
