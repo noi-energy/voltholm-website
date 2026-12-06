@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-Hour vs 4-Hour Batteries for Demand Charges | Voltholm</title>
+<meta name="description" content="How to size a commercial battery for demand charges: kW vs kWh, why peak width decides duration, and when a 2-hour or 4-hour system fits.">
+<link rel="canonical" href="https://voltholm.com/blog/battery-sizing-2-hour-vs-4-hour-demand-charges/">
+<meta name="theme-color" content="#1A1714">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Voltholm">
+<meta property="og:title" content="2-Hour vs 4-Hour Batteries for Demand Charges | Voltholm">
+<meta property="og:description" content="How to size a commercial battery for demand charges: kW vs kWh, why peak width decides duration, and when a 2-hour or 4-hour system fits.">
+<meta property="og:url" content="https://voltholm.com/blog/battery-sizing-2-hour-vs-4-hour-demand-charges/">
+<meta property="og:image" content="https://voltholm.com/img/og.png">
+<meta property="og:image:alt" content="Voltholm: battery storage for commercial and multifamily buildings">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/tomato-grotesk-semibold.bac6e684.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=d5eef52573">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://voltholm.com/#org", "name": "Voltholm", "url": "https://voltholm.com/", "description": "Voltholm provides behind-the-meter battery energy storage systems (BESS) and Battery-as-a-Service for commercial, industrial and multifamily properties. A NOI Energy Inc. company.", "parentOrganization": {"@type": "Organization", "name": "NOI Energy Inc.", "url": "https://noi.ventures/"}, "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "State", "name": "New York"}, {"@type": "State", "name": "Massachusetts"}, {"@type": "State", "name": "Connecticut"}, {"@type": "State", "name": "Florida"}], "knowsAbout": ["Battery energy storage systems", "Battery-as-a-Service", "Peak shaving", "Demand charge reduction", "Virtual power plants"], "logo": {"@type": "ImageObject", "url": "https://voltholm.com/img/logo.png", "width": 512, "height": 512}, "image": "https://voltholm.com/img/og.png", "email": "hello@voltholm.com", "address": {"@type": "PostalAddress", "streetAddress": "249 Castle Ave", "addressLocality": "Fairfield", "addressRegion": "CT", "postalCode": "06825", "addressCountry": "US"}, "location": [{"@type": "Place", "name": "Voltholm Connecticut headquarters", "address": {"@type": "PostalAddress", "streetAddress": "249 Castle Ave", "addressLocality": "Fairfield", "addressRegion": "CT", "postalCode": "06825", "addressCountry": "US"}}, {"@type": "Place", "name": "Voltholm Florida office", "address": {"@type": "PostalAddress", "streetAddress": "1200 N Federal Hwy, Suite 300", "addressLocality": "Boca Raton", "addressRegion": "FL", "postalCode": "33432", "addressCountry": "US"}}, {"@type": "Place", "name": "Voltholm California office", "address": {"@type": "PostalAddress", "streetAddress": "4210 Del Rey Ave", "addressLocality": "Marina Del Rey", "addressRegion": "CA", "postalCode": "90292", "addressCountry": "US"}}]}, {"@type": "BlogPosting", "headline": "2-Hour or 4-Hour Battery? Sizing Storage to Cut Demand Charges", "description": "How to size a commercial battery for demand charges: kW vs kWh, why peak width decides duration, and when a 2-hour or 4-hour system fits.", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "Voltholm", "url": "https://voltholm.com/"}, "publisher": {"@id": "https://voltholm.com/#org"}, "mainEntityOfPage": "https://voltholm.com/blog/battery-sizing-2-hour-vs-4-hour-demand-charges/", "image": "https://voltholm.com/img/og.png", "articleSection": "Planning", "inLanguage": "en-US"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a 2-hour battery mean?", "acceptedAnswer": {"@type": "Answer", "text": "Its energy rating in kWh is about twice its power rating in kW, so it can deliver full power for about two hours. A 4-hour battery can deliver the same power for about four hours."}}, {"@type": "Question", "name": "Is a 4-hour battery better for demand charges?", "acceptedAnswer": {"@type": "Answer", "text": "Only if your peaks are wide. For short, sharp peaks, power matters more than hours, and extra energy may sit unused."}}, {"@type": "Question", "name": "What happens if the battery runs out during a peak?", "acceptedAnswer": {"@type": "Answer", "text": "The next interval records the higher load and can set the billed peak, so most of that month's demand saving can be lost."}}, {"@type": "Question", "name": "Can you size a battery from my bills?", "acceptedAnswer": {"@type": "Answer", "text": "Bills give a first read on demand charges. Sizing needs 15-minute interval data, because it shows how wide and how frequent your peaks are."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://voltholm.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://voltholm.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "2-Hour vs 4-Hour Batteries for Demand Charges", "item": "https://voltholm.com/blog/battery-sizing-2-hour-vs-4-hour-demand-charges/"}]}]}</script>
+</head>
+<body>
+<a class="vh-skip" href="#main">Skip to content</a>
+<div class="vh-root" style="container-type: inline-size; container-name: vhpage; width: 100%; background: #F4EFE6; color: #1A1714; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: clip">
+<header class="vh-dark vh-header" id="vh-header" style="background: #1A1714; color: #F4EFE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 5.5cqw, 80px)">
+<a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#E8541C"></rect><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"></path></svg>
+<span style="font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em; color: #F4EFE6">Voltholm</span>
+</a>
+<nav class="vh-navpill" aria-label="Main" id="vh-nav" style="display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(244,239,230,.16); border-radius: 999px; background: rgba(36,32,28,.85); font-size: 15px; font-weight: 500">
+<a class="vh-navlink" href="/commercial-industrial-bess/">Commercial &amp; industrial</a>
+<a class="vh-navlink" href="/multifamily-battery-storage/">Multifamily</a>
+<a class="vh-navlink" href="/battery-as-a-service/">Zero upfront</a>
+<a class="vh-navlink" href="/calculator/">Calculator</a>
+<a class="vh-navlink" href="/markets/">Markets</a>
+<a class="vh-navlink" href="/blog/" aria-current="page">Blog</a>
+<a class="vh-navlink" href="/utility-partners/">Utilities</a>
+</nav>
+<a class="vh-headbtn vh-btn-t" href="/estimate/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244,239,230,.6); background: transparent; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap"><span class="vh-hide-xs">Get an estimate</span><span class="vh-show-xs">Estimate</span></a>
+<button class="vh-menubtn" type="button" aria-expanded="false" aria-controls="vh-nav" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="vh-mb-open" d="M4 7h16M4 12h16M4 17h16"></path><path class="vh-mb-close" d="M6 6l12 12M18 6 6 18"></path></svg><span class="vh-sr">Menu</span></button>
+</header>
+<main id="main">
+<section class="vh-dark" style="position: relative; background-color: #1A1714; background-image: linear-gradient(rgba(244,239,230,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(244,239,230,.045) 1px, transparent 1px); background-size: 72px 72px; color: #F4EFE6; display: flex; flex-direction: column">
+<div class="vh-pagehero">
+<nav class="vh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">2-Hour vs 4-Hour Batteries for Demand Charges</li></ol></nav>
+<p class="vh-eye" style="color: #F8C9B4">Planning</p>
+<h1 class="vh-h1p">2-Hour or 4-Hour Battery? Sizing Storage to Cut Demand Charges</h1>
+<p class="vh-lead" style="color: #D2C9BB">A battery has two sizes: how fast it can deliver power and how long it can keep going. For demand charges, the shape of your peak decides both. Here is how to think about 2-hour and 4-hour systems.</p>
+<p class="vh-meta">December 6, 2026 &middot; 6 min read &middot; Voltholm team</p>
+
+</div>
+</section>
+<section class="vh-sec vh-paper" style="padding-top: clamp(48px, 6cqw, 88px)">
+<div class="vh-in">
+<div class="vh-art">
+<article class="vh-post">
+<div class="vh-take"><p>Key takeaways</p><ul><li>Power (kW) sets how far a battery can lower a peak. Energy (kWh) sets how long it can hold it down. Duration is energy divided by power.</li><li>The width of your peaks, read from 15-minute interval data, decides whether a 2-hour or 4-hour system fits.</li><li>A battery that runs out before the peak ends saves little that month, because the demand charge bills the highest interval.</li><li>Voltholm sizes 2- to 4-hour lithium iron phosphate systems from interval data. Bills alone are not enough to size.</li></ul></div>
+<p>Battery quotes often lead with one number, such as "500 kWh". That number alone does not tell you whether the battery will cut your demand charge. A commercial battery has two ratings, and the one that matters depends on the shape of your load. This guide explains both, shows how peak width drives the choice between a 2-hour and a 4-hour system, and lists what we need to size one properly.</p>
+<h2>Power and energy: the two sizes of a battery</h2>
+<ul>
+<li><strong>Power, in kilowatts (kW):</strong> how much the battery can deliver at once. This sets how far it can push a peak down.</li>
+<li><strong>Energy, in kilowatt-hours (kWh):</strong> how much it stores. This sets how long it can keep delivering that power.</li>
+</ul>
+<p>Duration is simply energy divided by power. A battery rated 250 kW and 500 kWh is a 2-hour battery: it can deliver 250 kW for about two hours. A 250 kW, 1,000 kWh battery is a 4-hour battery. Same power, twice the staying time.</p>
+<p>Usable energy is less than the label in practice. Batteries keep a reserve to protect cell life, and some energy is lost going in and out. As one reference point, the New York City Department of Buildings uses 85% round-trip efficiency in its Local Law 97 storage deduction for 2024 to 2029. Your equipment's specification sheet and warranty set the real figures for your system.</p>
+<h2>Why peak width decides duration</h2>
+<p>A demand charge bills your highest interval of the month, commonly 15 or 30 minutes depending on your rate. Our <a href="/blog/demand-charges-explained/">demand charges guide</a> explains how. That rule has a hard consequence for sizing: the battery must hold the load below the target for the whole time the building would have exceeded it. If it runs out ten minutes early, the next interval sets the peak, and most of that month's saving is gone.</p>
+<p>So the question is not "how big is the peak?" It is "how big, and for how long?" Two buildings with the same peak can need very different batteries:</p>
+<ul>
+<li><strong>A narrow peak.</strong> A production line start-up or a morning heating spike that lasts under an hour above the target. Power matters most. A shorter-duration battery can often do the job.</li>
+<li><strong>A wide peak.</strong> An afternoon cooling plateau that sits above the target for three or four hours. Energy matters most. A short-duration battery would run out mid-plateau.</li>
+</ul>
+<p>Here is the arithmetic with illustrative numbers, not from any real site. Say interval data shows load above a chosen target by up to 200 kW, for a total of 2.5 hours on the worst day. The battery needs at least 200 kW of power and enough usable energy to cover the area above the target on that day. If the excess averages 120 kW over those 2.5 hours, that is 120 x 2.5 = 300 kWh usable, before reserve and losses. Moving the target down raises both numbers. Moving it up lowers them. Sizing is choosing that target.</p>
+<aside class="vh-leadbox" aria-label="Get a savings estimate">
+<p class="vh-lbh">What would a battery save at your building?</p>
+<p class="vh-lbt">Enter three numbers from your utility bill. The calculator runs in your browser. Or send us your bills and we size the system for you, with zero upfront capital under Battery-as-a-Service.</p>
+<div class="vh-ctas">
+<a class="vh-cta vh-btn" href="/calculator/">Calculate your savings
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="vh-cta2" href="/estimate/">Get a savings estimate</a>
+</div>
+</aside>
+<h2>2-hour vs 4-hour: when each fits</h2>
+<div class="vh-tablewrap"><table><thead><tr><th>Site pattern</th><th>Often points to</th><th>Why</th></tr></thead><tbody>
+<tr><td>Short, sharp, predictable peaks</td><td>Shorter duration, around 2 hours</td><td>Power does the work. Extra kWh would sit unused most days.</td></tr>
+<tr><td>Long afternoon or evening plateaus</td><td>Longer duration, around 4 hours</td><td>The battery must last the whole plateau to move the billed peak.</td></tr>
+<tr><td>Time-of-use energy prices with a long on-peak window</td><td>Longer duration</td><td>Shifting more kWh out of the on-peak window adds energy value.</td></tr>
+<tr><td>Program events of fixed length</td><td>Match the event window</td><td>Payments are usually based on performance across the whole event.</td></tr>
+<tr><td>Backup for critical loads</td><td>Depends on the loads and hours you need</td><td>Every kWh held for backup is a kWh not used for peak shaving.</td></tr>
+</tbody></table></div>
+<p>These are tendencies, not rules. Many sites land between the two, and the right answer comes from running a year of interval data through a dispatch model, not from a rule of thumb. Our post on <a href="/blog/peak-shaving-vs-load-shifting/">peak shaving vs load shifting</a> covers how the same battery serves both uses.</p>
+<h2>What else limits the size</h2>
+<ul>
+<li><strong>Your demand ratchet, if any.</strong> Some rates bill a share of an earlier peak for months afterward. A battery that misses one peak can carry the cost forward. See <a href="/blog/demand-ratchets-explained/">demand ratchets explained</a>.</li>
+<li><strong>Switchgear and service.</strong> The inverter rating has to fit where the battery connects. Our post on <a href="/blog/battery-vs-electrical-service-upgrade/">battery vs service upgrade</a> covers what we check.</li>
+<li><strong>Space and fire code.</strong> Outdoor cabinets need clearances and permits that vary by state and city. See our <a href="/blog/nfpa-855-fire-code-commercial-battery-permitting/">guide to NFPA 855 permitting</a>.</li>
+<li><strong>Interconnection.</strong> The utility reviews the battery before it may operate. Larger systems can face longer studies.</li>
+<li><strong>Program rules.</strong> Where a state or utility program pays for battery performance, its event length and season can favor a longer duration.</li>
+</ul>
+<h2>Why a bigger battery is not always better</h2>
+<p>Each added kWh costs money. Past a point, it shaves only the rare worst day. A good sizing study plots savings against size and stops where the next increment adds little. It also tests the result against the months that matter most on your rate, such as summer on many commercial tariffs or winter mornings in electrically heated buildings.</p>
+<p>Under <a href="/battery-as-a-service/">Battery-as-a-Service</a>, that trade-off is still yours to understand, because the savings model drives the agreement. Ask any provider to show you the target, the worst day and how often the battery would have run out in the past year.</p>
+<h2>What we need to size your battery</h2>
+<ol>
+<li>Twelve months of bills, for a first read on demand charges and rate class.</li>
+<li>Twelve months of 15-minute interval data from your utility. See <a href="/blog/get-15-minute-interval-data-utility/">how to get your interval data</a>.</li>
+<li>Your rate schedule, so the model bills the right demand interval, windows and any ratchet.</li>
+<li>A site walk of the electrical room and the likely battery location.</li>
+</ol>
+<h2>How Voltholm helps and what to do next</h2>
+<p>Voltholm analyzes 15-minute interval data to size 2- to 4-hour lithium iron phosphate battery systems for <a href="/commercial-industrial-bess/">commercial and industrial</a> and <a href="/multifamily-battery-storage/">multifamily</a> properties, then installs and operates them. Start with the <a href="/calculator/">savings calculator</a>, or <a href="/estimate/">request a savings estimate</a> and we will tell you in writing which size fits, including when the answer is none.</p>
+<h2>Frequently asked questions</h2>
+<div class="vh-faqs">
+<details class="vh-faq"><summary>What does a 2-hour battery mean?</summary><p>Its energy rating in kWh is about twice its power rating in kW, so it can deliver full power for about two hours. A 4-hour battery can deliver the same power for about four hours.</p></details>
+<details class="vh-faq"><summary>Is a 4-hour battery better for demand charges?</summary><p>Only if your peaks are wide. For short, sharp peaks, power matters more than hours, and extra energy may sit unused.</p></details>
+<details class="vh-faq"><summary>What happens if the battery runs out during a peak?</summary><p>The next interval records the higher load and can set the billed peak, so most of that month's demand saving can be lost.</p></details>
+<details class="vh-faq"><summary>Can you size a battery from my bills?</summary><p>Bills give a first read on demand charges. Sizing needs 15-minute interval data, because it shows how wide and how frequent your peaks are.</p></details>
+</div>
+<h2>Sources</h2>
+<ol class="vh-src">
+<li><a href="https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2025-014.pdf" rel="noopener">NYC Department of Buildings, Buildings Bulletin 2025-014</a>. Bulletin dated December 8, 2025; 85% round-trip efficiency for 2024 to 2029</li>
+<li><a href="https://voltholm.com/battery-as-a-service/" rel="noopener">Voltholm, Battery-as-a-Service</a>. Our sizing approach as published on December 6, 2026</li>
+</ol>
+<p class="vh-note">Written by the Voltholm team. The worked example uses illustrative numbers, not data from a real site. Rules as we understand them on December 6, 2026. Confirm with your utility and equipment supplier before you rely on them.</p>
+</article>
+<aside aria-label="Next steps">
+<div class="vh-side">
+<p class="vh-eye">Zero upfront capital</p>
+<p class="vh-h3">See your savings in two minutes.</p>
+<p class="vh-muted">Use the numbers on your own bill. Nothing is sent unless you choose to.</p>
+<a class="vh-cta vh-btn" href="/calculator/">Calculate your savings <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="vh-tlink" href="/estimate/">Or request an estimate <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<section class="vh-sec vh-deep">
+<div class="vh-in">
+<div class="vh-head">
+<p class="vh-eye">Keep reading</p>
+<h2 class="vh-h2">More guides <em>for owners.</em></h2>
+</div>
+<div class="vh-grid">
+<article class="vh-tile vh-postcard">
+<span class="vh-pill">Demand charges</span>
+<h3 class="vh-h3"><a href="/blog/demand-charges-explained/">Demand Charges Explained: The Bill Line a Battery Can Lower</a></h3>
+<p class="vh-muted">What demand charges are, what sets your peak, how to read them on a bill and how a battery can lower them, with examples from published utility rates.</p>
+<p class="vh-meta">December 3, 2026 &middot; 5 min read</p>
+</article>
+<article class="vh-tile vh-postcard">
+<span class="vh-pill">Demand charges</span>
+<h3 class="vh-h3"><a href="/blog/read-commercial-utility-bill-demand-charges/">How to Read Your Commercial Utility Bill to See What a Battery Could Cut</a></h3>
+<p class="vh-muted">Learn which lines on a commercial utility bill show what a battery could cut, from the rate schedule to billed demand, and what we need from you.</p>
+<p class="vh-meta">December 3, 2026 &middot; 4 min read</p>
+</article>
+<article class="vh-tile vh-postcard">
+<span class="vh-pill">Planning</span>
+<h3 class="vh-h3"><a href="/blog/battery-vs-electrical-service-upgrade/">Battery or Service Upgrade? What to Check Before You Add Load</a></h3>
+<p class="vh-muted">Can a commercial battery delay or shrink an electrical service upgrade? What to check in your switchgear first, and what a battery cannot fix.</p>
+<p class="vh-meta">December 3, 2026 &middot; 4 min read</p>
+</article>
+</div>
+</div>
+</section>
+<section class="vh-sec vh-deep">
+<div class="vh-in" style="gap: 32px">
+<h2 class="vh-h2">Pay less for power. <em>Start with your bills.</em></h2>
+<ul class="vh-proof">
+<li><strong>Zero upfront capital</strong><span>Under Battery-as-a-Service</span></li>
+<li><strong>Installed and operated</strong><span>By Voltholm, end to end</span></li>
+<li><strong>Built for your asset class</strong><span>Commercial, industrial and multifamily</span></li>
+</ul>
+<div class="vh-ctas">
+<a class="vh-cta vh-btn" href="/estimate/">Get a savings estimate
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="vh-cta2" href="/calculator/">Calculate your savings</a>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="vh-dark" style="background: #1A1714; color: #F4EFE6; padding: clamp(56px, 6cqw, 88px) clamp(20px, 5.5cqw, 80px) 0">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#E8541C"></rect><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"></path></svg>
+<span style="font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.01em">Voltholm</span>
+</a>
+<p style="margin: 0; max-width: 320px; color: #D2C9BB">Zero-CapEx battery energy storage for commercial, industrial and multifamily properties. A NOI Energy Inc. company.</p>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D2C9BB">Voltholm</p>
+<a class="vh-flink" href="/commercial-industrial-bess/" style="min-height: 44px; display: inline-flex; align-items: center">Commercial &amp; industrial BESS</a>
+<a class="vh-flink" href="/multifamily-battery-storage/" style="min-height: 44px; display: inline-flex; align-items: center">Multifamily battery storage</a>
+<a class="vh-flink" href="/battery-as-a-service/" style="min-height: 44px; display: inline-flex; align-items: center">Battery-as-a-Service</a>
+<a class="vh-flink" href="/calculator/" style="min-height: 44px; display: inline-flex; align-items: center">Savings calculator</a>
+<a class="vh-flink" href="/markets/" style="min-height: 44px; display: inline-flex; align-items: center">Markets</a>
+<a class="vh-flink" href="/blog/" style="min-height: 44px; display: inline-flex; align-items: center">Blog</a>
+<a class="vh-flink" href="/#faq" style="min-height: 44px; display: inline-flex; align-items: center">FAQ</a>
+<a class="vh-flink" href="/utility-partners/" style="min-height: 44px; display: inline-flex; align-items: center">For utilities</a>
+<a class="vh-flink" href="/#noi" style="min-height: 44px; display: inline-flex; align-items: center">About</a>
+<a class="vh-flink" href="/estimate/" style="min-height: 44px; display: inline-flex; align-items: center">Contact</a>
+</nav>
+</div>
+<div class="vh-offices" aria-label="Offices">
+<address><strong>Connecticut headquarters</strong>249 Castle Ave<br>Fairfield, CT 06825</address>
+<address><strong>Florida office</strong>1200 N Federal Hwy, Suite 300<br>Boca Raton, FL 33432</address>
+<address><strong>California office</strong>4210 Del Rey Ave<br>Marina Del Rey, CA 90292</address>
+</div>
+<p style="margin: 0; color: #D2C9BB; line-height: 1.6"><strong style="color: #F4EFE6">Part of NOI Energy Inc.</strong> <a class="vh-flink" href="https://noi.ventures" style="color: #F8C9B4">noi.ventures</a> &middot; We lower what properties pay for energy, turn the savings into operating profit and show the math behind every number.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #D2C9BB">&copy; 2026 NOI Energy Inc. All rights reserved.</p>
+</div>
+<p aria-hidden="true" style="margin: clamp(32px, 3cqw, 48px) 0 0; font-family: 'Tomato Grotesk Web', Inter, sans-serif; font-weight: 600; font-size: 16.4cqw; line-height: 0.78; letter-spacing: -0.03em; text-transform: uppercase; text-align: center; white-space: nowrap; color: #F4EFE6; padding-bottom: 0.06em">Voltholm</p>
+</footer>
+</div>
+<script src="/site.js?v=d5eef52573" defer></script>
+</body>
+</html>
+
