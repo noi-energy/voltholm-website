@@ -42,14 +42,72 @@
     }
   }
 
-  // Hero chart: sweeps a 24-hour cursor across the example day. Static (full chart) under reduced motion.
+  // Shared pause control: every .vh-anim button pauses or resumes all motion on the page.
+  var root = document.querySelector('.vh-root');
+  var pauseHooks = [];
+  var isPaused = function () { return !!(root && root.classList.contains('vh-still')); };
+  var animBtns = document.querySelectorAll('.vh-anim');
+  if (!reduce && root) {
+    Array.prototype.forEach.call(animBtns, function (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var paused = !isPaused();
+        root.classList.toggle('vh-still', paused);
+        Array.prototype.forEach.call(animBtns, function (b) {
+          b.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          b.textContent = paused ? 'Play animation' : 'Pause animation';
+        });
+        pauseHooks.forEach(function (fn) { fn(paused); });
+      });
+    });
+  }
+
+  // Scroll reveals. Skipped under reduced motion and where IntersectionObserver is missing.
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('vh-motion');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('vh-seen'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    Array.prototype.forEach.call(document.querySelectorAll('.vh-rv'), function (el) { io.observe(el); });
+  }
+
+  // Illustrated scenes: overnight the battery charges, at the peak it covers the building. Static under reduced motion.
+  Array.prototype.forEach.call(document.querySelectorAll('.vh-scene2'), function (sc) {
+    if (reduce) { return; }
+    var cells = sc.querySelectorAll('.vh-cell');
+    var level = 2, phase = 'night', tick = 0;
+    var paint = function () {
+      for (var i = 0; i < cells.length; i += 1) { cells[i].classList.toggle('on', i < level); }
+    };
+    sc.classList.add('vh-live');
+    sc.setAttribute('data-phase', phase);
+    paint();
+    setInterval(function () {
+      if (document.hidden || isPaused()) { return; }
+      tick += 1;
+      if (phase === 'night') { if (level < cells.length) { level += 1; } } else if (level > 1) { level -= 1; }
+      if (tick >= 6) { tick = 0; phase = phase === 'night' ? 'peak' : 'night'; sc.setAttribute('data-phase', phase); }
+      paint();
+    }, 1000);
+  });
+
+  // Day chart: sweeps a 24-hour cursor across the example day once it scrolls into view, three times.
+  // Static (full chart) under reduced motion or when paused.
   var clip = document.getElementById('vh-chart-clip');
   var cursor = document.getElementById('vh-chart-cursor');
   if (clip && cursor && !reduce && window.requestAnimationFrame) {
     var level = [262.1, 267, 269.5, 271.3, 268.2, 255.9, 228.2, 200.5, 172.8, 151.2, 132.7, 132.7, 132.7, 132.7, 132.7,
       132.7, 132.7, 132.7, 132.7, 132.7, 132.7, 175.8, 219, 246.7, 262.1];
     var cLine = cursor.querySelector('line'), cDot = cursor.querySelector('circle'), cText = cursor.querySelector('text');
-    var start = 0, SWEEP = 10000, HOLD = 3000;
+    var start = 0, SWEEP = 10000, HOLD = 3000, running = false, frame = 0;
+    var stopChart = function () {
+      running = false;
+      if (frame) { window.cancelAnimationFrame(frame); }
+      clip.setAttribute('width', '848');
+      cursor.setAttribute('opacity', '0');
+    };
     var draw = function (now) {
       if (!start) { start = now; }
       var t = (now - start) % (SWEEP + HOLD);
@@ -63,31 +121,20 @@
       cText.setAttribute('x', Math.max(70, Math.min(890, x)).toFixed(1));
       cText.textContent = (hour % 12 || 12) + (hour < 12 ? ' AM' : ' PM');
       cursor.setAttribute('opacity', f < 1 ? '1' : '0');
-      // Stop after three sweeps, on the full chart.
       if (now - start >= 3 * (SWEEP + HOLD) - HOLD) { stopChart(); return; }
       if (running) { frame = window.requestAnimationFrame(draw); }
     };
-    var running = true, frame = 0;
-    var root = document.querySelector('.vh-root');
-    var animBtn = document.querySelector('.vh-anim');
-    var stopChart = function () {
-      running = false;
-      if (frame) { window.cancelAnimationFrame(frame); }
-      clip.setAttribute('width', '848');
-      cursor.setAttribute('opacity', '0');
+    var startChart = function () {
+      if (running || isPaused()) { return; }
+      running = true; start = 0; frame = window.requestAnimationFrame(draw);
     };
-    frame = window.requestAnimationFrame(draw);
-    // Pause control: stops the chart sweep and the ticker below the hero.
-    if (animBtn && root) {
-      animBtn.hidden = false;
-      animBtn.addEventListener('click', function () {
-        var paused = animBtn.getAttribute('aria-pressed') !== 'true';
-        animBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        animBtn.textContent = paused ? 'Play animation' : 'Pause animation';
-        root.classList.toggle('vh-still', paused);
-        if (paused) { stopChart(); } else if (!running) { running = true; start = 0; frame = window.requestAnimationFrame(draw); }
-      });
-    }
+    pauseHooks.push(function (paused) { if (paused) { stopChart(); } else { startChart(); } });
+    if ('IntersectionObserver' in window) {
+      var cio = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { cio.disconnect(); startChart(); }
+      }, { threshold: 0.35 });
+      cio.observe(clip.ownerSVGElement);
+    } else { startChart(); }
   }
 
   // Savings calculator: runs in the browser on the visitor's own numbers. Nothing is sent
