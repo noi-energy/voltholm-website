@@ -314,3 +314,76 @@ a{color:inherit}a:hover{color:inherit}
 .vh-anim:hover{background:#EBE3D4}
 .vh-still .vh-ticker,.vh-still .vh-chart-dot{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.vh-anim{display:none}}
+
+/* Visual pass (December 2026): illustrated scenes, scroll reveals, icon tiles, illustrated steps, state tile map.
+   All motion is off under reduced motion and stops with the Pause button (.vh-still on .vh-root). */
+.vh-scene2{margin:0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.vh-scene2 svg{display:block;width:100%;height:auto;overflow:visible}
+.vh-sc-flow{stroke-dasharray:2 14;animation:vh-flow .9s linear infinite}
+@keyframes vh-flow{to{stroke-dashoffset:-16}}
+.vh-scene2[data-phase="peak"] .vh-sc-batt{animation-direction:reverse}
+.vh-scene2[data-phase="peak"] .vh-sc-grid{opacity:.35;animation-duration:2.6s}
+.vh-sun,.vh-moon,.vh-stars,.vh-win,.vh-st-night,.vh-st-peak,.vh-g-ghost,.vh-cell,.vh-sc-grid{transition:opacity 1s ease}
+.vh-g-fill{transform-box:fill-box;transform-origin:left center;transform:scaleX(.7);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.vh-scene2[data-phase="night"] .vh-sun,.vh-scene2[data-phase="night"] .vh-st-peak,.vh-scene2[data-phase="night"] .vh-g-ghost{opacity:0}
+.vh-scene2[data-phase="peak"] .vh-moon,.vh-scene2[data-phase="peak"] .vh-stars,.vh-scene2[data-phase="peak"] .vh-st-night{opacity:0}
+.vh-scene2[data-phase="night"] .vh-win{opacity:.12}
+.vh-scene2[data-phase="peak"] .vh-win{opacity:.55}
+.vh-scene2[data-phase="night"] .vh-g-fill{transform:scaleX(.42)}
+.vh-live .vh-cell{opacity:.15}
+.vh-live .vh-cell.on{opacity:1}
+.vh-bolt,.vh-pulse2{animation:vh-glow 1.8s ease-in-out infinite}
+@keyframes vh-glow{50%{opacity:.35}}
+.vh-anim-dark{border-color:rgba(244,239,230,.3);color:#F4EFE6}
+.vh-anim-dark:hover{background:rgba(244,239,230,.12)}
+@container vhpage (max-width:640px){
+.vh-scene2 .vh-gauge text{font-size:20px}
+.vh-scene2 .vh-st-night,.vh-scene2 .vh-st-peak{font-size:22px}
+}
+.vh-motion .vh-rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 120ms)}
+.vh-motion .vh-rv.vh-seen{opacity:1;transform:none}
+.vh-motion .vh-draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease;transition-delay:calc(var(--i,0) * 220ms + var(--d,0) * 120ms + 250ms)}
+.vh-motion .vh-d2{transition-delay:calc(var(--d,0) * 120ms + 1.1s)}
+.vh-motion .vh-seen .vh-draw{stroke-dashoffset:0}
+.vh-motion .vh-fade{opacity:0;transition:opacity .6s ease calc(var(--d,0) * 120ms + 1.2s)}
+.vh-motion .vh-seen .vh-fade{opacity:1}
+.vh-motion .vh-grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 45ms + var(--d,0) * 120ms + 200ms)}
+.vh-motion .vh-seen .vh-grow{transform:none}
+.vh-arcsec{position:relative;overflow:hidden}
+.vh-arcsec::after{content:"";position:absolute;right:-240px;bottom:-240px;width:620px;height:620px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 48px,rgba(232,84,28,.16) 48px 49px);pointer-events:none}
+.vh-arcsec>.vh-in{position:relative;z-index:1}
+.vh-igrid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.vh-itile{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.4cqw,32px);border:1px solid rgba(244,239,230,.16);border-radius:16px;background:#24201C;transition:border-color .25s ease,transform .25s ease,opacity .8s ease}
+.vh-itile p{margin:0}
+.vh-itile:hover,.vh-motion .vh-itile.vh-seen:hover{border-color:#E8541C;transform:translateY(-4px)}
+.vh-icon{display:block}
+.vh-steps{list-style:none;margin:0;padding:0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.vh-step{display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2cqw,28px);background:#FBF8F1;border:1px solid #D8CFBE;border-radius:16px}
+.vh-step p{margin:0}
+.vh-stepart{display:block;width:100%;height:auto;margin-bottom:6px;background:#F4EFE6;border-radius:10px}
+#day .vh-chart{box-shadow:0 18px 40px -28px rgba(26,23,20,.25)!important}
+.vh-mapwrap{display:grid;gap:clamp(32px,4cqw,64px);grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));align-items:center}
+.vh-tilemap{display:block;width:100%;height:auto}
+.vh-tile-on{cursor:pointer;outline:none}
+.vh-tile-on rect:not(.vh-ring2),.vh-tile-on text{transition:fill .2s ease}
+.vh-tile-on:hover rect:not(.vh-ring2),.vh-tile-on:focus-visible rect:not(.vh-ring2){fill:#1A1714}
+.vh-tile-on:hover text,.vh-tile-on:focus-visible text{fill:#F4EFE6}
+.vh-ring2{transform-box:fill-box;transform-origin:center;animation:vh-ring2 2.6s ease-out infinite;animation-delay:calc(var(--i,0) * 160ms)}
+@keyframes vh-ring2{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+.vh-motion .vh-tilemap .vh-tile-off,.vh-motion .vh-tilemap .vh-tile-on{opacity:0;transition:opacity .5s ease;transition-delay:calc(var(--i,0) * 45ms)}
+.vh-motion .vh-seen .vh-tilemap .vh-tile-off,.vh-motion .vh-seen .vh-tilemap .vh-tile-on{opacity:1}
+.vh-glist{list-style:none;margin:0;padding:0;border-top:2px solid #1A1714}
+.vh-glist a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:20px 8px;border-bottom:1px solid #D8CFBE;text-decoration:none;transition:padding .2s ease,background .2s ease}
+.vh-glist strong{font-family:"Tomato Grotesk Web",Inter,sans-serif;font-weight:600;font-size:clamp(22px,2.2cqw,30px);line-height:1.1;text-transform:uppercase}
+.vh-glist span{grid-column:1;color:#5C544A;font-size:15px}
+.vh-glist svg{grid-column:2;grid-row:1/span 2;color:#B83A0F}
+.vh-glist a:hover{padding-left:16px;background:#FBF8F1}
+.vh-pagehero-art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(32px,4cqw,64px);align-items:center}
+.vh-pagehero-art>div{display:flex;flex-direction:column;gap:clamp(18px,2cqw,28px);min-width:0}
+.vh-still .vh-sc-flow,.vh-still .vh-bolt,.vh-still .vh-pulse2,.vh-still .vh-ring2{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+.vh-sc-flow{animation:none;stroke-dasharray:none}
+.vh-bolt,.vh-pulse2,.vh-ring2{animation:none}
+.vh-ring2{opacity:0}
+.vh-g-fill,.vh-itile,.vh-glist a{transition:none}
+}
