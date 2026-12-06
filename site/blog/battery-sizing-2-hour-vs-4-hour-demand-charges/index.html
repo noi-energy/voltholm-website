@@ -62,7 +62,7 @@
 <li><strong>Power, in kilowatts (kW):</strong> how much the battery can deliver at once. This sets how far it can push a peak down.</li>
 <li><strong>Energy, in kilowatt-hours (kWh):</strong> how much it stores. This sets how long it can keep delivering that power.</li>
 </ul>
-<p>Duration is simply energy divided by power. A battery rated 250 kW and 500 kWh is a 2-hour battery: it can deliver 250 kW for about two hours. A 250 kW, 1,000 kWh battery is a 4-hour battery. Same power, twice the staying time.</p>
+<p>Duration is simply energy divided by power: duration (hours) = energy (kWh) / power (kW). A battery whose kWh rating is twice its kW rating is a 2-hour battery. One whose kWh rating is four times its kW rating is a 4-hour battery. Same power, twice the staying time.</p>
 <p>Usable energy is less than the label in practice. Batteries keep a reserve to protect cell life, and some energy is lost going in and out. As one reference point, the New York City Department of Buildings uses 85% round-trip efficiency in its Local Law 97 storage deduction for 2024 to 2029. Your equipment's specification sheet and warranty set the real figures for your system.</p>
 <h2>Why peak width decides duration</h2>
 <p>A demand charge bills your highest interval of the month, commonly 15 or 30 minutes depending on your rate. Our <a href="/blog/demand-charges-explained/">demand charges guide</a> explains how. That rule has a hard consequence for sizing: the battery must hold the load below the target for the whole time the building would have exceeded it. If it runs out ten minutes early, the next interval sets the peak, and most of that month's saving is gone.</p>
@@ -71,7 +71,7 @@
 <li><strong>A narrow peak.</strong> A production line start-up or a morning heating spike that lasts under an hour above the target. Power matters most. A shorter-duration battery can often do the job.</li>
 <li><strong>A wide peak.</strong> An afternoon cooling plateau that sits above the target for three or four hours. Energy matters most. A short-duration battery would run out mid-plateau.</li>
 </ul>
-<p>Here is the arithmetic with illustrative numbers, not from any real site. Say interval data shows load above a chosen target by up to 200 kW, for a total of 2.5 hours on the worst day. The battery needs at least 200 kW of power and enough usable energy to cover the area above the target on that day. If the excess averages 120 kW over those 2.5 hours, that is 120 x 2.5 = 300 kWh usable, before reserve and losses. Moving the target down raises both numbers. Moving it up lowers them. Sizing is choosing that target.</p>
+<p>Here is the method. Pick a target: the highest demand you want the meter to record. From a year of interval data, find every interval where load would exceed it. Then: required power (kW) = the largest amount by which load exceeds the target in any interval. Required usable energy (kWh) = the sum, across the worst day, of the excess in each interval x the interval length in hours. Add reserve and losses on top. Moving the target down raises both numbers. Moving it up lowers them. Sizing is choosing that target.</p>
 <aside class="vh-leadbox" aria-label="Get a savings estimate">
 <p class="vh-lbh">What would a battery save at your building?</p>
 <p class="vh-lbt">Enter three numbers from your utility bill. The calculator runs in your browser. Or send us your bills and we size the system for you, with zero upfront capital under Battery-as-a-Service.</p>
@@ -123,7 +123,7 @@
 <li><a href="https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2025-014.pdf" rel="noopener">NYC Department of Buildings, Buildings Bulletin 2025-014</a>. Bulletin dated December 8, 2025; 85% round-trip efficiency for 2024 to 2029</li>
 <li><a href="https://voltholm.com/battery-as-a-service/" rel="noopener">Voltholm, Battery-as-a-Service</a>. Our sizing approach as published on December 6, 2026</li>
 </ol>
-<p class="vh-note">Written by the Voltholm team. The worked example uses illustrative numbers, not data from a real site. Rules as we understand them on December 6, 2026. Confirm with your utility and equipment supplier before you rely on them.</p>
+<p class="vh-note">Written by the Voltholm team. Rules as we understand them on December 6, 2026. Confirm with your utility and equipment supplier before you rely on them.</p>
 </article>
 <aside aria-label="Next steps">
 <div class="vh-side">
