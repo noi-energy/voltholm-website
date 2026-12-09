@@ -409,6 +409,11 @@
       name: value('name'), email: value('email'), company: value('company'), role: value('role'),
       address: value('address'), interest: value('interest'), message: value('message'), page: location.href.slice(0, 1000)
     };
+    // Optional quick-estimate fields ride along in the message, so the leads service needs no change.
+    var extra = [];
+    if (value('utility')) { extra.push('Electric utility: ' + value('utility')); }
+    if (value('bill')) { extra.push('Typical monthly electric bill: ' + value('bill')); }
+    if (extra.length) { data.message = extra.join('\n') + (data.message ? '\n\n' + data.message : ''); }
     if (!endpoint) {
       var body = 'Name: ' + data.name + '\nCompany: ' + data.company + '\nRole: ' + data.role +
         '\nEmail: ' + data.email + '\nProperty address: ' + data.address + '\nNeed: ' + data.interest + '\n\n' + data.message;
