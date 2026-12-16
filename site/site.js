@@ -245,11 +245,11 @@
       el('line', { x1: x, y1: TOPY, x2: x, y2: BT, stroke: '#F4EFE6', 'stroke-width': 1, 'stroke-dasharray': '3 5', 'stroke-opacity': 0.6 }, g);
       el('rect', { x: x - 18, y: BT, width: 36, height: BH, rx: 6, fill: '#1A1714', stroke: '#F4EFE6', 'stroke-width': 2 }, g);
       el('rect', { x: x - 6, y: BT - 5, width: 12, height: 5, rx: 1.5, fill: '#F4EFE6' }, g);
-      var lvl = el('rect', { x: x - 12, y: BT + 6, width: 24, height: BH - 12, rx: 2, fill: '#E8541C' }, g);
-      var dots = [0, 1, 2].map(function () { return el('circle', { r: 4, fill: '#E8541C', cx: x, cy: TOPY, opacity: 0 }, g); });
+      var lvl = el('rect', { x: x - 12, y: BT + 6, width: 24, height: BH - 12, rx: 2, fill: '#FF4900' }, g);
+      var dots = [0, 1, 2].map(function () { return el('circle', { r: 4, fill: '#FF4900', cx: x, cy: TOPY, opacity: 0 }, g); });
       return { x: x, lvl: lvl, dots: dots };
     });
-    var pulses = [0, 1, 2, 3, 4].map(function () { return el('circle', { r: 4.5, fill: '#E8541C', opacity: 0 }, wp); });
+    var pulses = [0, 1, 2, 3, 4].map(function () { return el('circle', { r: 4.5, fill: '#FF4900', opacity: 0 }, wp); });
     var clock = document.getElementById('vh-fclock'), stat = document.getElementById('vh-fstat'), sub = document.getElementById('vh-fsub');
     var gfill = document.getElementById('vh-gfill'), gstate = document.getElementById('vh-gstate');
     var chips = feeder.querySelectorAll('[data-jump]');
@@ -287,8 +287,8 @@
       clock.textContent = hourLabel(s.hour);
       stat.textContent = s.stat; sub.textContent = s.sub; gstate.textContent = s.g;
       gfill.setAttribute('width', (360 * s.load).toFixed(1));
-      gfill.setAttribute('fill', s.load > 0.85 ? '#E8541C' : (s.phase === 2 ? '#F8C9B4' : '#ADA392'));
-      wire.style.stroke = s.load > 0.85 ? '#E8541C' : '';
+      gfill.setAttribute('fill', s.load > 0.85 ? '#FF4900' : (s.phase === 2 ? '#F8C9B4' : '#ADA392'));
+      wire.style.stroke = s.load > 0.85 ? '#FF4900' : '';
       var inner = BH - 12;
       sites.forEach(function (st, i) {
         var h = inner * s.level;
