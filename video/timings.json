@@ -1,79 +1,79 @@
 {
   "voice": "en-US-Chirp3-HD-Charon",
   "rate": 1,
-  "total": 81.92,
+  "total": 77.92,
   "scenes": [
     {
       "id": "gap",
       "start": 0,
       "voiceStart": 0.5,
-      "voice": 6.16,
-      "length": 7.56,
+      "voice": 6.32,
+      "length": 7.72,
       "text": "On a commercial electric bill, demand charges are billed on your highest peak, not on your total use."
     },
     {
       "id": "two-sides",
-      "start": 7.56,
-      "voiceStart": 8.06,
-      "voice": 5.56,
-      "length": 6.96,
+      "start": 7.72,
+      "voiceStart": 8.22,
+      "voice": 5.08,
+      "length": 6.48,
       "text": "Voltholm installs and operates a battery at commercial, industrial and multifamily buildings."
     },
     {
       "id": "bess",
-      "start": 14.52,
-      "voiceStart": 15.02,
-      "voice": 11.64,
-      "length": 13.04,
+      "start": 14.2,
+      "voiceStart": 14.7,
+      "voice": 12.88,
+      "length": 14.28,
       "text": "It is a battery energy storage system, or BESS. The battery charges when energy is low-cost and discharges during peak spikes, so the utility sees a lower peak, and your electric bill drops."
     },
     {
       "id": "baas",
-      "start": 27.56,
-      "voiceStart": 28.06,
-      "voice": 7.28,
-      "length": 8.68,
-      "text": "With Battery-as-a-Service, you pay nothing upfront. Voltholm arranges the financing, then installs, insures and operates the battery."
+      "start": 28.48,
+      "voiceStart": 28.98,
+      "voice": 6.92,
+      "length": 8.32,
+      "text": "With Battery-as-a-Service, you pay nothing upfront. Voltholm owns, installs, insures and operates the battery."
     },
     {
       "id": "vpp",
-      "start": 36.24,
-      "voiceStart": 36.74,
-      "voice": 8.68,
-      "length": 10.08,
-      "text": "Our energy management system also dispatches the battery into utility virtual power plant events, and splits net savings and grid payouts with you."
+      "start": 36.8,
+      "voiceStart": 37.3,
+      "voice": 6.76,
+      "length": 8.16,
+      "text": "Our software also dispatches the battery into utility virtual power plant events, and splits savings and grid payments with you."
     },
     {
       "id": "microgrid",
-      "start": 46.32,
-      "voiceStart": 46.82,
-      "voice": 7.92,
-      "length": 9.32,
+      "start": 44.96,
+      "voiceStart": 45.46,
+      "voice": 6.8,
+      "length": 8.2,
       "text": "Adding EV chargers? On-site batteries buffer peak charger draw, using your existing electrical service."
     },
     {
       "id": "recap",
-      "start": 55.64,
-      "voiceStart": 56.14,
-      "voice": 9.68,
-      "length": 11.08,
-      "text": "Cut peak demand charges. Zero upfront capital. Add EV charging. Earn VPP revenue. One battery, four ways it pays."
+      "start": 53.16,
+      "voiceStart": 53.66,
+      "voice": 8.92,
+      "length": 10.32,
+      "text": "Cut peak demand charges. Nothing upfront. Add EV charging. Earn VPP revenue. One battery, four ways it pays."
     },
     {
       "id": "group",
-      "start": 66.72,
-      "voiceStart": 67.22,
-      "voice": 7.76,
-      "length": 9.16,
+      "start": 63.48,
+      "voiceStart": 63.98,
+      "voice": 7.56,
+      "length": 8.96,
       "text": "Voltholm is part of NOI Energy Inc. We lower what properties pay for energy, and turn the savings into operating profit."
     },
     {
       "id": "close",
-      "start": 75.88,
-      "voiceStart": 76.38,
-      "voice": 4.64,
-      "length": 6.04,
-      "text": "Cut your peak demand charges. Get a savings estimate at voltholm.com."
+      "start": 72.44,
+      "voiceStart": 72.94,
+      "voice": 4.08,
+      "length": 5.48,
+      "text": "Cut your peak demand charges. Get an estimate at voltholm.com."
     }
   ]
 }

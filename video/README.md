@@ -1,6 +1,6 @@
 # Voltholm explainer video
 
-A 1:31 animated explainer with voiceover (1920x1080, 30 fps). Nothing in this folder deploys. The site workflow only watches `site/`.
+A 1:18 animated explainer with voiceover (1920x1080, 30 fps). Nothing in this folder deploys. The site workflow only watches `site/`.
 
 ## Files
 - `script.json`: approved narration (November 29, 2026), the voice and the speaking rate. It's the single source for the voiceover and the captions.
@@ -19,7 +19,7 @@ node render.mjs --captions  # out/voltholm-explainer-captions.mp4
 Every render also writes `out/voltholm-explainer.srt`.
 
 ## Versions
-- Voltholm, BESS and Battery-as-a-Service (current, December 3, 2026): `script.json`. Output goes on the homepage as `site/media/voltholm-bess-explainer.mp4`.
+- Voltholm, BESS and Battery-as-a-Service (current, December 16, 2026: Voltholm owns the battery, plain wording, sharper orange `#FF4900`, Voltholm logo; first cut December 3, 2026): `script.json`. Output goes on the homepage as `site/media/voltholm-bess-explainer.mp4`.
 - Voltholm grid services (November 29, 2026): the earlier cut with the line sensor and drone scenes. Its MP4 stays on `/utilities/` as `site/media/voltholm-explainer.mp4`; the script is in git history (`git show eb110e6:video/script.json`). The scene code still renders it when a script has a `faults` scene.
 
 ## NOI version
