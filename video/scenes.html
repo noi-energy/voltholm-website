@@ -11,9 +11,10 @@
 @font-face{font-family:"Tomato Grotesk Web";src:url(../site/fonts/tomato-grotesk-semibold.bac6e684.woff2) format("woff2");font-weight:600}
 @font-face{font-family:Inter;src:url(../site/fonts/inter-latin-var.woff2) format("woff2");font-weight:100 900}
 @font-face{font-family:"JetBrains Mono";src:url(../site/fonts/jetbrains-mono-latin-var.woff2) format("woff2");font-weight:100 800}
-:root{--ink:#1A1714;--ink2:#24201C;--ink3:#2E2924;--paper:#F4EFE6;--paperdeep:#EBE3D4;--card:#FBF8F1;--solar:#E8541C;--solartext:#B83A0F;--soft:#F8C9B4;--green:#2F6F4E;--stone:#ADA392;--stone2:#8A8175;--muted:#6B6256;--line:#D2C9BB}
+:root{--ink:#1A1714;--ink2:#24201C;--ink3:#2E2924;--paper:#F4EFE6;--paperdeep:#EBE3D4;--card:#FBF8F1;--solar:#FF4900;--solartext:#B83A0F;--soft:#F8C9B4;--green:#2F6F4E;--stone:#ADA392;--stone2:#8A8175;--muted:#6B6256;--line:#D2C9BB}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ink)}
+.noi{--solar:#E8541C}
 #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ink);font-family:Inter,system-ui,sans-serif;color:var(--paper)}
 .scene{position:absolute;inset:0;visibility:hidden;opacity:0}
 .scene>svg{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
@@ -46,14 +47,15 @@ svg text{font-family:"JetBrains Mono",monospace;font-weight:500;letter-spacing:.
 <body>
 <div id="stage">
   <svg id="bg" width="1920" height="1080" style="position:absolute;inset:0"></svg>
-  <div id="brand"><svg viewBox="0 0 32 32" width="44" height="44"><rect width="32" height="32" rx="7.5" fill="#E8541C"/><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" transform="translate(4 4)" fill="#1A1714"/></svg>Voltholm</div>
+  <div id="brand"><svg style="height:34px;width:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="-8 -20 4344 640" role="img" aria-label="Voltholm"><g fill="#F4EFE6"><polygon points="0.0,0.0 250.0,0.0 335.0,209.9 420.0,0.0 670.0,0.0 427.0,600.0 243.0,600.0"/><path fill-rule="evenodd" d="M518,300.0a312,312 0 1,0 624,0a312,312 0 1,0 -624,0zM706,300.0a124,124 0 1,1 248,0a124,124 0 1,1 -248,0z"/><rect x="1146.0" y="0.0" width="206.0" height="600.0"/><rect x="1146.0" y="430.0" width="368.0" height="170.0"/><rect x="1366.0" y="0.0" width="570.0" height="170.0"/><rect x="1528.0" y="0.0" width="206.0" height="600.0"/><rect x="1896.0" y="0.0" width="206.0" height="600.0"/><rect x="2260.0" y="0.0" width="206.0" height="600.0"/><rect x="1896.0" y="215.0" width="570.0" height="170.0"/><path fill-rule="evenodd" d="M2470,300.0a312,312 0 1,0 624,0a312,312 0 1,0 -624,0zM2658,300.0a124,124 0 1,1 248,0a124,124 0 1,1 -248,0z"/><rect x="3098.0" y="0.0" width="206.0" height="600.0"/><rect x="3098.0" y="430.0" width="470.0" height="170.0"/><rect x="3528.0" y="0.0" width="206.0" height="600.0"/><rect x="4122.0" y="0.0" width="206.0" height="600.0"/><polygon points="3528.0,0.0 3790.0,0.0 3928.0,254.8 4066.0,0.0 4328.0,0.0 4003.0,600.0 3853.0,600.0"/></g></svg></div>
   <div id="cap"></div>
 </div>
 <script src="node_modules/gsap/dist/gsap.min.js"></script>
 <script>
 (async () => {
 const NS = "http://www.w3.org/2000/svg";
-const C = { ink:"#1A1714", ink2:"#24201C", ink3:"#2E2924", paper:"#F4EFE6", card:"#FBF8F1", deep:"#EBE3D4", solar:"#E8541C", soft:"#F8C9B4", green:"#2F6F4E", stone:"#ADA392", stone2:"#8A8175", muted:"#6B6256", line:"#D2C9BB" };
+const C = { ink:"#1A1714", ink2:"#24201C", ink3:"#2E2924", paper:"#F4EFE6", card:"#FBF8F1", deep:"#EBE3D4", solar:(new URLSearchParams(location.search).get("brand") === "noi" ? "#E8541C" : "#FF4900"), soft:"#F8C9B4", green:"#2F6F4E", stone:"#ADA392", stone2:"#8A8175", muted:"#6B6256", line:"#D2C9BB" };
+const WORDMARK = "<svg style=\"height:84px;width:auto;display:block\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-8 -20 4344 640\" role=\"img\" aria-label=\"Voltholm\"><g fill=\"#F4EFE6\"><polygon points=\"0.0,0.0 250.0,0.0 335.0,209.9 420.0,0.0 670.0,0.0 427.0,600.0 243.0,600.0\"/><path fill-rule=\"evenodd\" d=\"M518,300.0a312,312 0 1,0 624,0a312,312 0 1,0 -624,0zM706,300.0a124,124 0 1,1 248,0a124,124 0 1,1 -248,0z\"/><rect x=\"1146.0\" y=\"0.0\" width=\"206.0\" height=\"600.0\"/><rect x=\"1146.0\" y=\"430.0\" width=\"368.0\" height=\"170.0\"/><rect x=\"1366.0\" y=\"0.0\" width=\"570.0\" height=\"170.0\"/><rect x=\"1528.0\" y=\"0.0\" width=\"206.0\" height=\"600.0\"/><rect x=\"1896.0\" y=\"0.0\" width=\"206.0\" height=\"600.0\"/><rect x=\"2260.0\" y=\"0.0\" width=\"206.0\" height=\"600.0\"/><rect x=\"1896.0\" y=\"215.0\" width=\"570.0\" height=\"170.0\"/><path fill-rule=\"evenodd\" d=\"M2470,300.0a312,312 0 1,0 624,0a312,312 0 1,0 -624,0zM2658,300.0a124,124 0 1,1 248,0a124,124 0 1,1 -248,0z\"/><rect x=\"3098.0\" y=\"0.0\" width=\"206.0\" height=\"600.0\"/><rect x=\"3098.0\" y=\"430.0\" width=\"470.0\" height=\"170.0\"/><rect x=\"3528.0\" y=\"0.0\" width=\"206.0\" height=\"600.0\"/><rect x=\"4122.0\" y=\"0.0\" width=\"206.0\" height=\"600.0\"/><polygon points=\"3528.0,0.0 3790.0,0.0 3928.0,254.8 4066.0,0.0 4328.0,0.0 4003.0,600.0 3853.0,600.0\"/></g></svg>";
 const BOLT = "M13 2 4 14h7l-1 8 9-12h-7l1-8z";
 
 // ---------- timings ----------
@@ -88,7 +90,9 @@ function logo(p, x, y, size, fill = C.solar, boltFill = C.ink) {
   const g = S("g", { transform: `translate(${x} ${y}) scale(${size / 32})` }, p);
   S("rect", { width: 32, height: 32, rx: 7.5, fill }, g);
   if (NOI) S("path", { d: BOLT, transform: "translate(4 4)", fill: "none", stroke: "#FFFFFF", "stroke-width": 2.4, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
-  else S("path", { d: BOLT, transform: "translate(4 4)", fill: boltFill }, g);
+  else { const vo = S("g", { transform: "scale(0.03125) translate(133.1 312.9) scale(0.6635)" }, g);
+    S("polygon", { points: "0,0 250,0 335,209.9 420,0 670,0 427,600 243,600", fill: boltFill }, vo);
+    S("path", { d: "M518,300a312,312 0 1,0 624,0a312,312 0 1,0 -624,0zM706,300a124,124 0 1,1 248,0a124,124 0 1,1 -248,0z", "fill-rule": "evenodd", fill: boltFill }, vo); }
   return g;
 }
 
@@ -396,7 +400,7 @@ if (T.baas) {
   const h = head(layer, id, 4, "Battery-as-a-Service", ["Pay nothing upfront."], 120, 110);
   const big = H("div", "h1", '<span class="o">$0</span>', layer, { left: "120px", top: "360px", fontSize: "300px", lineHeight: "1" });
   const up = H("div", "k", "Upfront capital", layer, { left: "132px", top: "690px", color: "#F8C9B4" });
-  const steps = [["FINANCING", "financing"], ["INSTALL", "installs"], ["INSURE", "insures"], ["OPERATE", "operates"]];
+  const steps = [["OWN", "owns"], ["INSTALL", "installs"], ["INSURE", "insures"], ["OPERATE", "operates"]];
   const chips = steps.map(([t], i) => { const g = S("g", {}, art), x = 840, y = 360 + i * 150;
     S("rect", { x, y, width: 960, height: 120, rx: 22, fill: C.ink2, stroke: C.paper, "stroke-opacity": .12, "stroke-width": 2 }, g);
     S("circle", { cx: x + 70, cy: y + 60, r: 28, fill: C.solar }, g); tx(g, x + 70, y + 68, String(i + 1), "mk", "middle", { "font-size": 24 });
@@ -412,8 +416,8 @@ if (T.baas) {
 // 04 VPP + chart B (grid evening peak flattened by many batteries)
 if (T.vpp) {
   const id = "vpp", s = T[id], { art, layer } = scene(id);
-  const h = head(layer, id, 4, "Virtual power plant (VPP)", V2 ? ["Grid payouts,", "shared with you."] : ["Many batteries.", "One power plant."], 120, 110);
-  const VQ = V2 ? { con: "Our energy", tog: "dispatches", vp: "virtual power", del: "and splits" } : { con: "Connect", tog: "work together", vp: "virtual power", del: "delivering" };
+  const h = head(layer, id, 4, "Virtual power plant (VPP)", V2 ? ["Grid payments,", "shared with you."] : ["Many batteries.", "One power plant."], 120, 110);
+  const VQ = V2 ? { con: "Our software", tog: "dispatches", vp: "virtual power", del: "and splits" } : { con: "Connect", tog: "work together", vp: "virtual power", del: "delivering" };
   const sites = [[220, 520], [420, 470], [620, 540], [260, 740], [470, 700], [690, 760]];
   const hub = [460, 900];
   const net = S("g", {}, art);
@@ -570,7 +574,7 @@ if (NOI) {
   for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) wins.push(S("rect", { x: bx + 40 + c * 100, y: by + 50 + r * 115, width: 60, height: 70, rx: 4, fill: C.paper, "fill-opacity": .16 }, bld));
   const defs = S("defs", {}, art.ownerSVGElement);
   const rg = S("radialGradient", { id: "heat" }, defs);
-  S("stop", { offset: "0", "stop-color": "#E8541C", "stop-opacity": .95 }, rg); S("stop", { offset: ".55", "stop-color": "#F8C9B4", "stop-opacity": .45 }, rg); S("stop", { offset: "1", "stop-color": "#F8C9B4", "stop-opacity": 0 }, rg);
+  S("stop", { offset: "0", "stop-color": C.solar, "stop-opacity": .95 }, rg); S("stop", { offset: ".55", "stop-color": "#F8C9B4", "stop-opacity": .45 }, rg); S("stop", { offset: "1", "stop-color": "#F8C9B4", "stop-opacity": 0 }, rg);
   const spots = [[bx + 170, by + 85, 80], [bx + 470, by + 200, 95], [bx + 270, by + 430, 85], [bx + bw - 30, by + 10, 90]].map(([x, y, r]) => S("circle", { cx: x, cy: y, r, fill: "url(#heat)" }, art));
   const drone = iconDrone(art, 1.1);
   const beam = S("path", { d: "M-30 0 L30 0 L150 300 L-150 300 Z", fill: C.soft, "fill-opacity": .12 }, drone); drone.insertBefore(beam, drone.firstChild);
@@ -587,7 +591,7 @@ if (NOI) {
 if (V2) {
   const id = "recap", s = T[id], { art, layer } = scene(id);
   const k = H("div", "k", `${String(NUM[id]).padStart(2, "0")} &middot; Four ways it pays`, layer, { left: "120px", top: "110px" });
-  const items = [["PEAK", "Cut demand charges", "Cut peak"], ["BaaS", "Zero upfront", "Zero upfront"], ["EV", "Add EV charging", "Add EV"], ["VPP", "Earn VPP revenue", "Earn VPP"]];
+  const items = [["PEAK", "Cut demand charges", "Cut peak"], ["BaaS", "Nothing upfront", "Nothing upfront"], ["EV", "Add EV charging", "Add EV"], ["VPP", "Earn VPP revenue", "Earn VPP"]];
   const tiles = items.map(([m, t], i) => { const x = 120 + i * 430, g = S("g", {}, art);
     S("rect", { x, y: 200, width: 400, height: 400, rx: 26, fill: C.ink2, stroke: C.paper, "stroke-opacity": .12, "stroke-width": 2 }, g);
     tx(g, x + 36, 260, m, "m", "start", { fill: C.soft });
@@ -614,8 +618,8 @@ if (!V2) {
     else if (i === 0) iconBESS(g, x + 40, 300, 220, 110); if (!NOI && i === 1) { for (let j = 0; j < 5; j++) { S("rect", { x: x + 40 + j * 56, y: 330, width: 40, height: 60, rx: 6, fill: "none", stroke: C.paper, "stroke-width": 3 }, g); S("rect", { x: x + 48 + j * 56, y: 346, width: 24, height: 36, rx: 3, fill: C.solar }, g); } }
     if (!NOI && i === 2) { S("circle", { cx: x + 140, cy: 360, r: 70, fill: "none", stroke: C.soft, "stroke-width": 4, "stroke-dasharray": "12 10" }, g); logo(g, x + 118, 338, 44); }
     tx(g, x + 40, 490, t, "ti"); return g; });
-  const b1 = H("div", "big", '<span style="color:#E8541C">&#10003;</span>&nbsp; ' + (NOI ? "Lower energy costs" : "Lower costs for customers"), layer, { left: "120px", top: "600px" });
-  const b2 = H("div", "big", '<span style="color:#E8541C">&#10003;</span>&nbsp; ' + (NOI ? "The whole building, one system" : "Less load on the grid"), layer, { left: "120px", top: "680px" });
+  const b1 = H("div", "big", '<span style="color:' + C.solar + '">&#10003;</span>&nbsp; ' + (NOI ? "Lower energy costs" : "Lower costs for customers"), layer, { left: "120px", top: "600px" });
+  const b2 = H("div", "big", '<span style="color:' + C.solar + '">&#10003;</span>&nbsp; ' + (NOI ? "The whole building, one system" : "Less load on the grid"), layer, { left: "120px", top: "680px" });
   const one = S("g", {}, art); logo(one, 120, 820, 120); const oneT = H("div", "h1", "One partner.", layer, { left: "280px", top: "826px" });
   rise(k, s.start + .2);
   const q = NOI ? ["Cut the waste", "Generate", "Store", "Lower energy", "and one partner", "one partner"] : ["BESS", "Virtual", "Microgrids", "Lower costs", "less load", "One partner"];
@@ -666,11 +670,11 @@ if (!V2) {
 {
   const id = "close", s = T[id], { art, layer } = scene(id);
   const h1 = H("div", "h1", NOI ? 'Start with one <span class="o">utility bill.</span>' : V2 ? 'Cut your <span class="o">peak demand charges.</span>' : 'Close the <span class="o">energy gap.</span>', layer, { left: "0", width: "1920px", textAlign: "center", top: "300px", fontSize: V2 ? "96px" : "120px" });
-  const lg = S("g", {}, art); logo(lg, NOI ? 640 : 700, 520, 110);
-  const wm = H("div", "h2", NOI ? "NOI" : "Voltholm", layer, NOI ? { left: "780px", top: "522px", fontSize: "120px", fontWeight: 600, letterSpacing: "-.03em" } : { left: "840px", top: "538px", fontSize: "96px" });
-  const url = H("div", "big", NOI ? '<span style="color:#E8541C">noisun.com</span>&nbsp;&nbsp;&middot;&nbsp;&nbsp;(203) 903-4091' : '<span style="color:#E8541C">voltholm.com</span>&nbsp;&nbsp;&middot;&nbsp;&nbsp;hello@voltholm.com', layer, { left: "0", width: "1920px", textAlign: "center", top: "720px" });
-  const co = H("div", "k", NOI ? "Free energy audit &middot; hello@noisun.com" : V2 ? "Get a savings estimate &middot; A NOI Energy Inc. company" : "A NOI Energy Inc. company", layer, { left: "0", width: "1920px", textAlign: "center", top: "820px", color: "#ADA392" });
-  rise(h1, s.voiceStart - .2); const q = NOI ? ["Get your", "noisun.com"] : V2 ? ["Get a savings", "voltholm.com"] : ["Talk to", "voltholm.com"];
+  const lg = S("g", {}, art); logo(lg, NOI ? 640 : 605, 520, 110);
+  const wm = H("div", "h2", NOI ? "NOI" : WORDMARK, layer, NOI ? { left: "780px", top: "522px", fontSize: "120px", fontWeight: 600, letterSpacing: "-.03em" } : { left: "745px", top: "533px" });
+  const url = H("div", "big", NOI ? '<span style="color:#E8541C">noisun.com</span>&nbsp;&nbsp;&middot;&nbsp;&nbsp;(203) 903-4091' : '<span style="color:' + C.solar + '">voltholm.com</span>&nbsp;&nbsp;&middot;&nbsp;&nbsp;hello@voltholm.com', layer, { left: "0", width: "1920px", textAlign: "center", top: "720px" });
+  const co = H("div", "k", NOI ? "Free energy audit &middot; hello@noisun.com" : V2 ? "Get an estimate &middot; A NOI Energy Inc. company" : "A NOI Energy Inc. company", layer, { left: "0", width: "1920px", textAlign: "center", top: "820px", color: "#ADA392" });
+  rise(h1, s.voiceStart - .2); const q = NOI ? ["Get your", "noisun.com"] : V2 ? ["Get an estimate", "voltholm.com"] : ["Talk to", "voltholm.com"];
   pop(lg, cue(id, q[0], -.3)); rise(wm, cue(id, q[0], -.1)); rise(url, cue(id, q[1], -.2)); rise(co, cue(id, q[1], .2));
   tl.to("#brand", { autoAlpha: 0, duration: .4 }, s.start);
 }

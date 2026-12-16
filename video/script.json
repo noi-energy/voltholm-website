@@ -1,6 +1,6 @@
 {
   "title": "Voltholm explainer",
-  "approved": "December 3, 2026",
+  "approved": "December 16, 2026",
   "voice": "en-US-Chirp3-HD-Charon",
   "speakingRate": 1.0,
   "pronounce": {
@@ -27,12 +27,12 @@
     {
       "id": "baas",
       "title": "Battery-as-a-Service",
-      "text": "With Battery-as-a-Service, you pay nothing upfront. Voltholm arranges the financing, then installs, insures and operates the battery."
+      "text": "With Battery-as-a-Service, you pay nothing upfront. Voltholm owns, installs, insures and operates the battery."
     },
     {
       "id": "vpp",
       "title": "Virtual power plant (VPP)",
-      "text": "Our energy management system also dispatches the battery into utility virtual power plant events, and splits net savings and grid payouts with you."
+      "text": "Our software also dispatches the battery into utility virtual power plant events, and splits savings and grid payments with you."
     },
     {
       "id": "microgrid",
@@ -42,7 +42,7 @@
     {
       "id": "recap",
       "title": "Four ways it pays",
-      "text": "Cut peak demand charges. Zero upfront capital. Add EV charging. Earn VPP revenue. One battery, four ways it pays."
+      "text": "Cut peak demand charges. Nothing upfront. Add EV charging. Earn VPP revenue. One battery, four ways it pays."
     },
     {
       "id": "group",
@@ -52,7 +52,7 @@
     {
       "id": "close",
       "title": "Close",
-      "text": "Cut your peak demand charges. Get a savings estimate at voltholm.com."
+      "text": "Cut your peak demand charges. Get an estimate at voltholm.com."
     }
   ]
 }
