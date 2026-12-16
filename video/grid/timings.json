@@ -1,0 +1,87 @@
+{
+  "voice": "en-US-Chirp3-HD-Charon",
+  "rate": 1,
+  "total": 93.2,
+  "scenes": [
+    {
+      "id": "gap",
+      "start": 0,
+      "voiceStart": 0.5,
+      "voice": 3.88,
+      "length": 5.28,
+      "text": "Demand for power is growing. The grid is not keeping up."
+    },
+    {
+      "id": "two-sides",
+      "start": 5.28,
+      "voiceStart": 5.78,
+      "voice": 11.2,
+      "length": 12.6,
+      "text": "Voltholm helps commercial and industrial customers lower their energy costs. At the same time, we work closely with our utility partners to decentralize the load on grid infrastructure."
+    },
+    {
+      "id": "bess",
+      "start": 17.88,
+      "voiceStart": 18.38,
+      "voice": 16.76,
+      "length": 18.16,
+      "text": "It starts with a battery energy storage system, or BESS. On many commercial bills, part of the cost is set by the single busiest moment of the month: the peak. A battery charges when energy is low-cost and delivers it at the peak, so it lowers the peak power the site draws from the grid."
+    },
+    {
+      "id": "vpp",
+      "start": 36.04,
+      "voiceStart": 36.54,
+      "voice": 7.52,
+      "length": 8.92,
+      "text": "Connect batteries across many sites, and they can work together as a virtual power plant, delivering stored energy when the grid needs it most."
+    },
+    {
+      "id": "microgrid",
+      "start": 44.96,
+      "voiceStart": 45.46,
+      "voice": 7.44,
+      "length": 8.84,
+      "text": "Pair storage with on-site generation and controls, and a site becomes a microgrid: a local energy system that works with the grid."
+    },
+    {
+      "id": "faults",
+      "start": 53.8,
+      "voiceStart": 54.3,
+      "voice": 5.92,
+      "length": 7.32,
+      "text": "Sensors on overhead lines read the grid and flag a fault when it happens, with its location."
+    },
+    {
+      "id": "drones",
+      "start": 61.12,
+      "voiceStart": 61.62,
+      "voice": 3.56,
+      "length": 4.96,
+      "text": "Drones inspect the lines and install the sensors on them."
+    },
+    {
+      "id": "recap",
+      "start": 66.08,
+      "voiceStart": 66.58,
+      "voice": 8.24,
+      "length": 9.64,
+      "text": "BESS. Virtual power plants. Microgrids. Lower costs for customers, less load on the grid. One partner."
+    },
+    {
+      "id": "group",
+      "start": 75.72,
+      "voiceStart": 76.22,
+      "voice": 10.08,
+      "length": 11.48,
+      "text": "Voltholm is part of NOI Energy Inc., which designs and builds solar, battery and EV systems. Voltholm brings that work to utilities."
+    },
+    {
+      "id": "close",
+      "start": 87.2,
+      "voiceStart": 87.7,
+      "voice": 4.6,
+      "length": 6,
+      "text": "Close the energy gap. Talk to Voltholm at voltholm.com."
+    }
+  ]
+}

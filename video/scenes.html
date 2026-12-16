@@ -648,7 +648,7 @@ if (V2) {
 if (!V2) {
   const id = "group", s = T[id], { art, layer } = scene(id);
   const h = head(layer, id, 9, NOI ? "Our name" : "NOI Energy Inc.", [NOI ? 'Net <span class="o">operating</span> income.' : "Part of NOI Energy Inc."], 120, 110);
-  const sub = H("div", "body", NOI ? "Our name is the metric we build around." : "NOI Energy finances and builds", layer, { left: "120px", top: "330px" });
+  const sub = H("div", "body", NOI ? "Our name is the metric we build around." : "NOI Energy designs and builds", layer, { left: "120px", top: "330px" });
   const items = [["SOLAR", g => { iconSolar(g, 40, 70, .9); iconSun(g, 210, 50, 22); }], ["BATTERY", g => iconBESS(g, 30, 80, 220, 110)], ["EV", g => iconEV(g, 90, 50, 1)]].map(([t, f], i) => {
     const outer = S("g", {}, art), g = S("g", { transform: `translate(${120 + i * 400} 400)` }, outer);
     S("rect", { x: 0, y: 0, width: 340, height: 300, rx: 24, fill: C.ink2, stroke: C.paper, "stroke-opacity": .12, "stroke-width": 2 }, g);
@@ -659,7 +659,7 @@ if (!V2) {
   else { iconTower(util, 1630, 430, .9); tx(util, 1490, 670, "UTILITIES", "m", "start", { fill: C.soft }); }
   const vt = H("div", "big", NOI ? "Energy as an operating asset, not a disconnected project." : "Voltholm brings that work to utilities.", layer, { left: "120px", top: "800px" });
   rise(h.k, s.start + .2); rise(h.lines[0], s.voiceStart);
-  const q = NOI ? { sub: "Our name", it: ["NOI manages", "NOI manages", "NOI manages"], itOff: [0, .3, .6], go: "operating asset" } : { sub: "finances", it: ["solar", "battery", "EV"], itOff: [0, 0, 0], go: "brings" };
+  const q = NOI ? { sub: "Our name", it: ["NOI manages", "NOI manages", "NOI manages"], itOff: [0, .3, .6], go: "operating asset" } : { sub: "designs", it: ["solar", "battery", "EV"], itOff: [0, 0, 0], go: "brings" };
   rise(sub, cue(id, q.sub, NOI ? .2 : 0));
   items.forEach((it, i) => rise(it, cue(id, q.it[i], -.15 + q.itOff[i])));
   draw(arrow, cue(id, q.go), .5); rise(util, cue(id, q.go, .2)); rise(vt, cue(id, q.go, .3));
