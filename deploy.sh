@@ -50,6 +50,17 @@ for f in $other; do
   gcloud storage cp "$f" "$BUCKET/$f" -z "$GZ" --project "$PROJECT" --quiet \
     --cache-control="public, max-age=86400"
 done
+# "cp -z" also stores Cache-Control: no-transform, which makes the CDN hand raw gzip to clients that
+# do not ask for compression (some crawlers, link checkers and assistants). Reset it on every text file.
+reset_cache() { # $1 = Cache-Control value, rest = files
+  local cc="$1"; shift
+  [[ $# -gt 0 ]] || return 0
+  gcloud storage objects update "${@/#/$BUCKET/}" --cache-control="$cc" --project "$PROJECT" --quiet
+}
+reset_cache "public, max-age=300" $html
+reset_cache "public, max-age=31536000, immutable" $long
+reset_cache "public, max-age=86400" $other
+
 for f in $stale; do
   gcloud storage rm "$BUCKET/$f" --project "$PROJECT" --quiet
 done
