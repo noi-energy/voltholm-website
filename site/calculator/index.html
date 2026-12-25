@@ -24,6 +24,7 @@
 <a class="vh-skip" href="#main">Skip to content</a>
 <div class="vh-root" style="container-type: inline-size; container-name: vhpage; width: 100%; background: #F4EFE6; color: #1A1714; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: clip">
 <header class="vh-dark vh-header" id="vh-header" style="background: #1A1714; color: #F4EFE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 5.5cqw, 80px)">
+<script>document.getElementById('vh-header').classList.add('vh-js')</script>
 <a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
 <img class="vh-logo" src="/img/brand/voltholm-wordmark-paper.svg" alt="" width="177" height="26">
 </a>
@@ -136,7 +137,7 @@
 <p class="vh-eye">How the math works</p>
 <h2 class="vh-h2">Three lines <em>on your bill.</em></h2>
 </div>
-<img class="vh-photo vh-rv" src="/img/utility-bill-review.webp" alt="Person at a desk marking a printed bill with a line chart, with a laptop showing a graph beside it" width="1600" height="903" loading="lazy" style="height: auto; aspect-ratio: 16 / 7">
+<img class="vh-photo vh-rv" src="/img/utility-bill-review.webp" srcset="/img/utility-bill-review-800.webp 800w, /img/utility-bill-review.webp 1600w" sizes="(max-width: 1400px) 100vw, 1280px" alt="Person at a desk marking a printed bill with a line chart, with a laptop showing a graph beside it" width="1600" height="903" loading="lazy" style="height: auto; aspect-ratio: 16 / 7">
 <div class="vh-grid">
 <div class="vh-row"><span class="vh-num">01</span><h3 class="vh-h3">Demand charge today</h3><p class="vh-muted">Your peak demand in kW times your demand charge per kW. This is the part of the bill a battery targets.</p></div>
 <div class="vh-row"><span class="vh-num">02</span><h3 class="vh-h3">Demand charge with the battery</h3><p class="vh-muted">The battery discharges during your peaks, so the utility bills a lower one. Savings are the kW removed times the same rate.</p></div>

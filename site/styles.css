@@ -28,7 +28,7 @@ a{color:inherit}a:hover{color:inherit}
 .vh-btn:hover{background:#F8C9B4;color:#1A1714;transform:translateY(-1px)}
 .vh-headbtn:hover{background:#F4EFE6;color:#1A1714}
 .vh-btn-ink:hover{background:#B83A0F;color:#F4EFE6;transform:translateY(-1px)}
-.vh-flink{text-decoration:none}.vh-flink:hover{text-decoration:underline;text-underline-offset:4px}
+.vh-flink{text-decoration:none}footer p .vh-flink{text-decoration:underline;text-underline-offset:4px}.vh-flink:hover{text-decoration:underline;text-underline-offset:4px}
 .vh-card{transition:transform .25s ease,box-shadow .25s ease}
 .vh-card:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(0,0,0,.02),0 28px 48px -28px rgba(26,23,20,.35)}
 .vh-field{width:100%;min-height:48px;padding:12px 14px;border:1px solid #6B6256;border-radius:8px;background:#FBF8F1;color:#1A1714;font:400 16px/1.4 Inter,system-ui,sans-serif}

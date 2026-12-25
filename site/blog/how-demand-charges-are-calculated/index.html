@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Are Demand Charges Calculated? | Voltholm</title>
+<meta name="description" content="Demand charge = billed demand in kW x the price per kW on your rate. See each step, a worked example on a published rate and the tariff rules that change it.">
+<link rel="canonical" href="https://voltholm.com/blog/how-demand-charges-are-calculated/">
+<meta name="theme-color" content="#1A1714">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Voltholm">
+<meta property="og:title" content="How Are Demand Charges Calculated? | Voltholm">
+<meta property="og:description" content="Demand charge = billed demand in kW x the price per kW on your rate. See each step, a worked example on a published rate and the tariff rules that change it.">
+<meta property="og:url" content="https://voltholm.com/blog/how-demand-charges-are-calculated/">
+<meta property="og:image" content="https://voltholm.com/img/og.png?v=2">
+<meta property="og:image:alt" content="Voltholm: battery storage for commercial and multifamily buildings">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+<link rel="preload" href="/fonts/tomato-grotesk-semibold.bac6e684.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=d5eef52573">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://voltholm.com/#org", "name": "Voltholm", "url": "https://voltholm.com/", "description": "Voltholm provides behind-the-meter battery energy storage systems (BESS) and Battery-as-a-Service for commercial, industrial and multifamily properties. A NOI Energy Inc. company.", "parentOrganization": {"@type": "Organization", "name": "NOI Energy Inc.", "url": "https://noi.ventures/"}, "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "State", "name": "New York"}, {"@type": "State", "name": "Massachusetts"}, {"@type": "State", "name": "Connecticut"}, {"@type": "State", "name": "Florida"}, {"@type": "State", "name": "California"}], "knowsAbout": ["Battery energy storage systems", "Battery-as-a-Service", "Peak shaving", "Demand charge reduction", "Virtual power plants"], "logo": {"@type": "ImageObject", "url": "https://voltholm.com/img/logo.png", "width": 512, "height": 512}, "image": "https://voltholm.com/img/og.png?v=2", "email": "hello@voltholm.com", "address": {"@type": "PostalAddress", "streetAddress": "249 Castle Ave", "addressLocality": "Fairfield", "addressRegion": "CT", "postalCode": "06825", "addressCountry": "US"}, "location": [{"@type": "Place", "name": "Voltholm Connecticut headquarters", "address": {"@type": "PostalAddress", "streetAddress": "249 Castle Ave", "addressLocality": "Fairfield", "addressRegion": "CT", "postalCode": "06825", "addressCountry": "US"}}, {"@type": "Place", "name": "Voltholm Florida office", "address": {"@type": "PostalAddress", "streetAddress": "1200 N Federal Hwy, Suite 300", "addressLocality": "Boca Raton", "addressRegion": "FL", "postalCode": "33432", "addressCountry": "US"}}, {"@type": "Place", "name": "Voltholm California office", "address": {"@type": "PostalAddress", "streetAddress": "4210 Del Rey Ave", "addressLocality": "Marina Del Rey", "addressRegion": "CA", "postalCode": "90292", "addressCountry": "US"}}]}, {"@type": "BlogPosting", "headline": "How Are Demand Charges Calculated? The Formula, Step by Step", "description": "Demand charge = billed demand in kW x the price per kW on your rate. See each step, a worked example on a published rate and the tariff rules that change it.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Voltholm", "url": "https://voltholm.com/"}, "publisher": {"@id": "https://voltholm.com/#org"}, "mainEntityOfPage": "https://voltholm.com/blog/how-demand-charges-are-calculated/", "image": "https://voltholm.com/img/utility-bill-review.webp", "articleSection": "Demand charges", "inLanguage": "en-US"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a demand charge calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply your billed demand in kW by the demand price per kW on your rate. Billed demand is usually the highest average draw in any 15- or 30-minute interval of the billing month."}}, {"@type": "Question", "name": "How do I convert kWh to kW for a demand charge?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the kWh used in the interval by the interval length in hours. 75 kWh in 15 minutes is 75 / 0.25 = 300 kW."}}, {"@type": "Question", "name": "Is demand measured every 15 minutes or every 30?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the tariff. In the tariffs we read, National Grid Massachusetts uses 15 minutes, while Con Edison and the Florida utilities use 30."}}, {"@type": "Question", "name": "Can one busy interval raise the bill for the whole month?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The highest interval sets the demand charge for the month, and on rates with a ratchet it can count for later months too."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://voltholm.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://voltholm.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How Are Demand Charges Calculated?", "item": "https://voltholm.com/blog/how-demand-charges-are-calculated/"}]}]}</script>
+</head>
+<body>
+<a class="vh-skip" href="#main">Skip to content</a>
+<div class="vh-root" style="container-type: inline-size; container-name: vhpage; width: 100%; background: #F4EFE6; color: #1A1714; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow: clip">
+<header class="vh-dark vh-header" id="vh-header" style="background: #1A1714; color: #F4EFE6; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px clamp(20px, 5.5cqw, 80px)">
+<script>document.getElementById('vh-header').classList.add('vh-js')</script>
+<a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<img class="vh-logo" src="/img/brand/voltholm-wordmark-paper.svg" alt="" width="177" height="26">
+</a>
+<nav class="vh-navpill" aria-label="Main" id="vh-nav" style="display: flex; gap: 4px; padding: 4px; border: 1px solid rgba(244,239,230,.16); border-radius: 999px; background: rgba(36,32,28,.85); font-size: 15px; font-weight: 500">
+<a class="vh-navlink" href="/commercial-industrial-bess/">Commercial &amp; industrial</a>
+<a class="vh-navlink" href="/multifamily-battery-storage/">Multifamily</a>
+<a class="vh-navlink" href="/battery-as-a-service/">Zero upfront</a>
+<a class="vh-navlink" href="/calculator/">Calculator</a>
+<a class="vh-navlink" href="/markets/">Markets</a>
+<a class="vh-navlink" href="/blog/" aria-current="page">Blog</a>
+<a class="vh-navlink" href="/utility-partners/">Utilities</a>
+</nav>
+<a class="vh-headbtn vh-btn-t" href="/estimate/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid rgba(244,239,230,.6); background: transparent; color: #F4EFE6; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap"><span class="vh-hide-xs">Get an estimate</span><span class="vh-show-xs">Estimate</span></a>
+<button class="vh-menubtn" type="button" aria-expanded="false" aria-controls="vh-nav" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="vh-mb-open" d="M4 7h16M4 12h16M4 17h16"></path><path class="vh-mb-close" d="M6 6l12 12M18 6 6 18"></path></svg><span class="vh-sr">Menu</span></button>
+</header>
+<main id="main">
+<section class="vh-dark" style="position: relative; background-color: #1A1714; background-image: linear-gradient(rgba(244,239,230,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(244,239,230,.045) 1px, transparent 1px); background-size: 72px 72px; color: #F4EFE6; display: flex; flex-direction: column">
+<div class="vh-pagehero">
+<nav class="vh-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">How Are Demand Charges Calculated?</li></ol></nav>
+<p class="vh-eye" style="color: #F8C9B4">Demand charges</p>
+<h1 class="vh-h1p">How Are Demand Charges Calculated? The Formula, Step by Step</h1>
+<p class="vh-lead" style="color: #D2C9BB">Demand charge = billed demand (kW) x demand price ($ per kW). Billed demand is usually your highest average draw in any 15- or 30-minute interval of the billing month.</p>
+<p class="vh-meta">December 25, 2026 &middot; 3 min read &middot; Voltholm team</p>
+
+</div>
+</section>
+<section class="vh-sec vh-paper" style="padding-top: clamp(48px, 6cqw, 88px)">
+<div class="vh-in">
+<img class="vh-photo" src="/img/utility-bill-review.webp" srcset="/img/utility-bill-review-800.webp 800w, /img/utility-bill-review.webp 1600w" sizes="(max-width: 1400px) 100vw, 1280px" alt="Person at a desk marking a printed bill with a line chart, with a laptop showing a graph beside it" width="1600" height="903" loading="lazy" style="height: auto; aspect-ratio: 16 / 7">
+<div class="vh-art">
+<article class="vh-post">
+<div class="vh-take"><p>Key takeaways</p><ul><li>The utility averages your power draw over short intervals, commonly 15 or 30 minutes, and bills the highest one.</li><li>That one number, in kW, is multiplied by the demand price on your rate schedule.</li><li>Several bill lines can be priced per kW. Add them all up to see what a kW of peak really costs you.</li><li>Some tariffs look back at earlier months, so check for a ratchet or a minimum.</li></ul></div>
+<p>You can work out your own demand charge with one bill and a calculator. Here is each step, then an example on a published rate.</p>
+<h2>Step 1: the meter averages each interval</h2>
+<p>The meter does not bill a split-second spike. It averages your draw over a fixed interval set by the tariff. To turn energy into demand, divide the kWh used in the interval by the length of the interval in hours:</p>
+<ul>
+<li><strong>15-minute interval:</strong> 75 kWh / 0.25 hours = 300 kW.</li>
+<li><strong>30-minute interval:</strong> 150 kWh / 0.5 hours = 300 kW.</li>
+</ul>
+<h2>Step 2: the utility picks the highest interval</h2>
+<p>A 30-day month has 2,880 intervals of 15 minutes. The highest one sets your demand for the month. The other 2,879 do not count toward it. On some rates only intervals inside on-peak hours count, or on-peak and off-peak demand are priced separately.</p>
+<h2>Step 3: the tariff sets your billed demand</h2>
+<p>Billed demand can differ from what the meter read this month. These examples come from tariffs we read on December 6, 2026:</p>
+<div class="vh-tablewrap"><table><thead><tr><th>Utility and rate</th><th>Interval</th><th>Rule to know</th></tr></thead><tbody>
+<tr><td>National Grid Massachusetts, G-3</td><td>15 minutes</td><td>Demand is measured in peak hours only</td></tr>
+<tr><td>FPL, GSD-1</td><td>30 minutes</td><td>No lookback found in the tariff sheets we read</td></tr>
+<tr><td>Duke Energy Florida, GSDT-1</td><td>30 minutes</td><td>Base Demand uses the highest reading over the current and eleven previous billing periods</td></tr>
+<tr><td>Con Edison, SC 9</td><td>30 minutes</td><td>A minimum monthly charge is tied to the highest demand in the most recent 18 months</td></tr>
+</tbody></table></div>
+<p>A rule that reaches back to earlier months is often called a ratchet. See <a href="/blog/demand-ratchets-explained/">demand ratchets explained</a>.</p>
+<h2>Step 4: multiply by every price per kW</h2>
+<p>The line named "demand charge" may not be the only one billed on kW. Riders can be too. Here is the math for an example building with a 300 kW peak on FPL's GSD-1 rate, from the rates insert effective October 2026:</p>
+<div class="vh-tablewrap"><table><thead><tr><th>Line priced per kW</th><th>Price per kW</th><th>x 300 kW</th></tr></thead><tbody>
+<tr><td>Maximum demand charge</td><td>$12.70</td><td>$3,810.00</td></tr>
+<tr><td>Conservation charge</td><td>$0.49</td><td>$147.00</td></tr>
+<tr><td>Capacity charge</td><td>$0.16</td><td>$48.00</td></tr>
+<tr><td>Storm protection charge</td><td>$1.80</td><td>$540.00</td></tr>
+<tr><td>Transition credit</td><td>-$0.12</td><td>-$36.00</td></tr>
+<tr><td><strong>All lines priced per kW</strong></td><td><strong>$15.03</strong></td><td><strong>$4,509.00</strong></td></tr>
+</tbody></table></div>
+<p>This is arithmetic on an example, not a client's bill or a savings estimate. It leaves out the base charge, energy, fuel, the environmental charge, taxes and local fees. The tariff governs, and rates change.</p>
+<aside class="vh-leadbox" aria-label="Get an estimate">
+<p class="vh-lbh">What does your peak cost you?</p>
+<p class="vh-lbt">Enter three numbers from your utility bill. The calculator runs in your browser. Or send us your bills and we size the system for you, with zero upfront capital under Battery-as-a-Service.</p>
+<div class="vh-ctas">
+<a class="vh-cta vh-btn" href="/calculator/">Calculate your savings
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="vh-cta2" href="/estimate/">Get an estimate</a>
+</div>
+</aside>
+<h2>Same energy, different demand charge</h2>
+<p>Two example buildings each use 72,000 kWh in a 30-day month (720 hours), on the same $12.70 maximum demand charge:</p>
+<ul>
+<li><strong>Flat load.</strong> 72,000 kWh / 720 hours = a steady 100 kW. Demand charge: 100 x $12.70 = $1,270.</li>
+<li><strong>Peaky load.</strong> Same energy, with one 300 kW peak. Demand charge: 300 x $12.70 = $3,810.</li>
+</ul>
+<p>The second building pays three times the demand charge for the same energy. That gap is what peak shaving goes after.</p>
+<h2>Why is my demand charge so high?</h2>
+<p>Usually because several large loads ran together, even once. Common causes are equipment restarting after an outage, cooling on the hottest afternoon and vehicles charging at shift change. Your <a href="/blog/get-15-minute-interval-data-utility/">interval data</a> shows the day and the time. Then see <a href="/blog/reduce-peak-demand-charges-commercial-building/">how to reduce peak demand charges</a>.</p>
+<h2>Work out your own in five minutes</h2>
+<ol>
+<li>Find the rate code on your bill. Our guide to <a href="/blog/read-commercial-utility-bill-demand-charges/">reading a commercial bill</a> shows where.</li>
+<li>Find billed demand, in kW.</li>
+<li>Add up every price on the bill that is charged per kW.</li>
+<li>Multiply the two. Repeat for 12 months to see your seasons.</li>
+</ol>
+<p>Then put the numbers in our <a href="/calculator/">savings calculator</a>, or <a href="/estimate/">send us your bills</a>. Voltholm installs and runs batteries that cover the peak for <a href="/commercial-industrial-bess/">commercial and industrial</a> and <a href="/multifamily-battery-storage/">multifamily</a> buildings, with nothing upfront under <a href="/battery-as-a-service/">Battery-as-a-Service</a>.</p>
+<h2>Frequently asked questions</h2>
+<div class="vh-faqs">
+<details class="vh-faq"><summary>How is a demand charge calculated?</summary><p>Multiply your billed demand in kW by the demand price per kW on your rate. Billed demand is usually the highest average draw in any 15- or 30-minute interval of the billing month.</p></details>
+<details class="vh-faq"><summary>How do I convert kWh to kW for a demand charge?</summary><p>Divide the kWh used in the interval by the interval length in hours. 75 kWh in 15 minutes is 75 / 0.25 = 300 kW.</p></details>
+<details class="vh-faq"><summary>Is demand measured every 15 minutes or every 30?</summary><p>It depends on the tariff. In the tariffs we read, National Grid Massachusetts uses 15 minutes, while Con Edison and the Florida utilities use 30.</p></details>
+<details class="vh-faq"><summary>Can one busy interval raise the bill for the whole month?</summary><p>Yes. The highest interval sets the demand charge for the month, and on rates with a ratchet it can count for later months too.</p></details>
+</div>
+<h2>Sources</h2>
+<ol class="vh-src">
+<li><a href="https://www.fpl.com/content/dam/fplgp/us/en/rates/pdf/business-rates-oct2026.pdf" rel="noopener">FPL business rates insert, effective October 2026</a>. Checked December 25, 2026; the insert says the filed tariff prevails</li>
+<li><a href="https://www.nationalgridus.com/media/pdfs/billing-payments/tariffs/mae/meco_g3.pdf" rel="noopener">National Grid Massachusetts, Rate G-3 (M.D.P.U. No. 1591)</a>. Effective March 31, 2025; read December 6, 2026</li>
+<li><a href="https://www.duke-energy.com/_/media/pdfs/for-your-home/rates/rates-fl/pe-rates-gsdt-1.pdf" rel="noopener">Duke Energy Florida, Rate Schedule GSDT-1</a>. Sheet 6.181, effective January 1, 2026; read December 6, 2026</li>
+<li><a href="https://www.coned.com/-/media/files/coned/documents/rates/electric/psc-10/electric-tariff.pdf" rel="noopener">Con Edison, P.S.C. No. 10 electric tariff</a>. General Rule 10 and SC 9; read December 6, 2026</li>
+<li><a href="https://www.fpl.com/rates/pdf/electric-tariff-section8.pdf" rel="noopener">FPL, Electric Tariff Section 8, rate schedules</a>. Sheet 8.105, effective January 1, 2026; read December 6, 2026</li>
+</ol>
+<p class="vh-note">Written by the Voltholm team. FPL prices checked December 25, 2026; tariff rules as we understood them on December 6, 2026. The filed tariff governs. Confirm with your utility before you rely on them.</p>
+</article>
+<aside aria-label="Next steps">
+<div class="vh-side">
+<p class="vh-eye">Zero upfront capital</p>
+<p class="vh-h3">See your savings in two minutes.</p>
+<p class="vh-muted">Use the numbers on your own bill. Nothing is sent unless you choose to.</p>
+<a class="vh-cta vh-btn" href="/calculator/">Calculate your savings <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="vh-tlink" href="/estimate/">Or get an estimate <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</aside>
+</div>
+</div>
+</section>
+<section class="vh-sec vh-deep">
+<div class="vh-in">
+<div class="vh-head">
+<p class="vh-eye">Keep reading</p>
+<h2 class="vh-h2">More guides <em>for owners.</em></h2>
+</div>
+<div class="vh-grid">
+<article class="vh-tile vh-postcard">
+<img src="/img/warehouse-battery-cabinets-technician.webp" srcset="/img/warehouse-battery-cabinets-technician-800.webp 800w, /img/warehouse-battery-cabinets-technician.webp 1600w" sizes="(max-width: 640px) 100vw, 440px" alt="Technician at an open battery cabinet next to a second cabinet along a warehouse wall" width="1600" height="1205" loading="lazy">
+<span class="vh-pill">Demand charges</span>
+<h3 class="vh-h3"><a href="/blog/reduce-peak-demand-charges-commercial-building/">How to Reduce Peak Demand Charges in a Commercial Building: 7 Ways</a></h3>
+<p class="vh-muted">Seven ways to reduce peak demand charges in a commercial building, from free schedule changes to battery storage, with what each one can and cannot do.</p>
+<p class="vh-meta">December 25, 2026 &middot; 3 min read</p>
+</article>
+<article class="vh-tile vh-postcard">
+<img src="/img/utility-bill-review.webp" srcset="/img/utility-bill-review-800.webp 800w, /img/utility-bill-review.webp 1600w" sizes="(max-width: 640px) 100vw, 440px" alt="Person at a desk marking a printed bill with a line chart, with a laptop showing a graph beside it" width="1600" height="903" loading="lazy">
+<span class="vh-pill">Demand charges</span>
+<h3 class="vh-h3"><a href="/blog/demand-ratchets-explained/">Demand Ratchets Explained: When One Peak Sets Your Bill for a Year</a></h3>
+<p class="vh-muted">A demand ratchet bills a past peak for months afterward. How ratchets and minimum demand charges work, with Con Edison and Duke Energy Florida examples.</p>
+<p class="vh-meta">December 6, 2026 &middot; 7 min read</p>
+</article>
+<article class="vh-tile vh-postcard">
+<img src="/img/utility-bill-review.webp" srcset="/img/utility-bill-review-800.webp 800w, /img/utility-bill-review.webp 1600w" sizes="(max-width: 640px) 100vw, 440px" alt="Person at a desk marking a printed bill with a line chart, with a laptop showing a graph beside it" width="1600" height="903" loading="lazy">
+<span class="vh-pill">Demand charges</span>
+<h3 class="vh-h3"><a href="/blog/read-commercial-utility-bill-demand-charges/">How to Read Your Commercial Utility Bill to See What a Battery Could Cut</a></h3>
+<p class="vh-muted">Learn which lines on a commercial utility bill show what a battery could cut, from the rate schedule to billed demand, and what we need from you.</p>
+<p class="vh-meta">December 3, 2026 &middot; 4 min read</p>
+</article>
+</div>
+</div>
+</section>
+<section class="vh-sec vh-deep">
+<div class="vh-in" style="gap: 32px">
+<h2 class="vh-h2">Pay less for power. <em>Start with your bills.</em></h2>
+<ul class="vh-proof">
+<li><strong>Zero upfront capital</strong><span>Under Battery-as-a-Service</span></li>
+<li><strong>Installed and operated</strong><span>By Voltholm, end to end</span></li>
+<li><strong>Built for your asset class</strong><span>Commercial, industrial and multifamily</span></li>
+</ul>
+<div class="vh-ctas">
+<a class="vh-cta vh-btn" href="/estimate/">Get an estimate
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+</a>
+<a class="vh-cta2" href="/calculator/">Calculate your savings</a>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="vh-dark" style="background: #1A1714; color: #F4EFE6; padding: clamp(56px, 6cqw, 88px) clamp(20px, 5.5cqw, 80px) 0">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<a href="/" aria-label="Voltholm home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<img class="vh-logo" src="/img/brand/voltholm-wordmark-paper.svg" alt="" width="177" height="26">
+</a>
+<p style="margin: 0; max-width: 320px; color: #D2C9BB">Battery storage with nothing upfront for commercial, industrial and multifamily properties. A NOI Energy Inc. company.</p>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #D2C9BB">Voltholm</p>
+<a class="vh-flink" href="/commercial-industrial-bess/" style="min-height: 44px; display: inline-flex; align-items: center">Commercial &amp; industrial BESS</a>
+<a class="vh-flink" href="/multifamily-battery-storage/" style="min-height: 44px; display: inline-flex; align-items: center">Multifamily battery storage</a>
+<a class="vh-flink" href="/battery-as-a-service/" style="min-height: 44px; display: inline-flex; align-items: center">Battery-as-a-Service</a>
+<a class="vh-flink" href="/calculator/" style="min-height: 44px; display: inline-flex; align-items: center">Savings calculator</a>
+<a class="vh-flink" href="/markets/" style="min-height: 44px; display: inline-flex; align-items: center">Markets</a>
+<a class="vh-flink" href="/blog/" style="min-height: 44px; display: inline-flex; align-items: center">Blog</a>
+<a class="vh-flink" href="/#faq" style="min-height: 44px; display: inline-flex; align-items: center">FAQ</a>
+<a class="vh-flink" href="/utility-partners/" style="min-height: 44px; display: inline-flex; align-items: center">For utilities</a>
+<a class="vh-flink" href="/#noi" style="min-height: 44px; display: inline-flex; align-items: center">About</a>
+<a class="vh-flink" href="/estimate/" style="min-height: 44px; display: inline-flex; align-items: center">Contact</a>
+</nav>
+</div>
+<div class="vh-offices" aria-label="Offices">
+<address><strong>Connecticut headquarters</strong>249 Castle Ave<br>Fairfield, CT 06825</address>
+<address><strong>Florida office</strong>1200 N Federal Hwy, Suite 300<br>Boca Raton, FL 33432</address>
+<address><strong>California office</strong>4210 Del Rey Ave<br>Marina Del Rey, CA 90292</address>
+</div>
+<p style="margin: 0; color: #D2C9BB; line-height: 1.6"><strong style="color: #F4EFE6">Part of NOI Energy Inc.</strong> <a class="vh-flink" href="https://noi.ventures" style="color: #F8C9B4">noi.ventures</a> &middot; We lower what properties pay for energy, turn the savings into operating profit and show the math behind every number.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #D2C9BB">&copy; 2026 NOI Energy Inc. All rights reserved.</p>
+</div>
+<img class="vh-bigmark" src="/img/brand/voltholm-wordmark-paper.svg" alt="" aria-hidden="true" width="4344" height="640">
+</footer>
+</div>
+<script src="/site.js?v=d5eef52573" defer></script>
+</body>
+</html>
