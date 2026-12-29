@@ -212,6 +212,7 @@ a{color:inherit}a:hover{color:inherit}
 .vh-post a,.vh-src a,.vh-tile p a{color:#B83A0F;font-weight:600;text-underline-offset:4px}
 .vh-post strong{font-weight:650}
 .vh-tablewrap{overflow-x:auto;margin:0 0 20px}
+.vh-tablewrap table:has(th:nth-child(4)){min-width:520px}
 .vh-post table,.vh-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums;background:#FBF8F1;border:1px solid #D8CFBE;border-radius:12px}
 .vh-post th,.vh-table th{text-align:left;padding:12px 14px;background:#EBE3D4;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
 .vh-post td,.vh-table td{padding:12px 14px;border-top:1px solid #E5DCC8;vertical-align:top}
