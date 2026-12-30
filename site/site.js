@@ -429,6 +429,8 @@
         if (!res.ok) { throw new Error('status ' + res.status); }
         form.reset();
         say('ok', 'Thank you. Your message reached the Voltholm team.');
+        // Count the lead in Google Analytics; no form values are sent.
+        if (window.gtag) { gtag('event', 'generate_lead'); }
       })
       .catch(function () {
         say('error', 'We could not send your message. Please email ' + mailto + '.');
